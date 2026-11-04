@@ -5,7 +5,7 @@ l'interface). Il faut les deux pour utiliser l'application : le front affiche le
 une base PostgreSQL.
 
 ```
-navigateur ──> garage-web (http://localhost:4200) ──/api──> garage-api (http://localhost:8080) ──> PostgreSQL (port 5432, dans Docker)
+navigateur ──> garage-web (http://localhost:4200) ──/api──> garage-api (http://localhost:8080) ──> PostgreSQL (port 5442, dans Docker)
 ```
 
 ## 1. Ce qu'il faut installer
@@ -51,8 +51,9 @@ Dans un premier terminal, depuis le dossier `garage-api` :
    ```bash
    docker compose up -d
    ```
-   Cela crée un conteneur `garages-postgres` : base `garages`, utilisateur `garages`, mot de passe `garages`, port 5432
-   (accessible seulement depuis l'ordinateur). Les données sont gardées dans un volume Docker entre deux démarrages.
+   Au premier lancement, Docker télécharge l'image officielle `postgres:17`, puis crée la base `garages` (utilisateur
+   `garages`, mot de passe `garages`), joignable sur le port **5442** de l'ordinateur seulement. Les données sont gardées
+   entre deux démarrages (voir « Ce que l'application crée dans Docker » ci-dessous).
 
 2. Démarrer l'API avec le jeu de démonstration :
    ```bash
@@ -67,6 +68,33 @@ Dans un premier terminal, depuis le dossier `garage-api` :
    - n'envoie aucun e-mail : les e-mails (mot de passe oublié, messages aux locataires) sont **écrits dans ce terminal**.
 
 Laisser ce terminal ouvert tant qu'on utilise l'application.
+
+### Ce que l'application crée dans Docker
+
+Tout est préfixé par **`gestion-garages`**, pour ne pas se mélanger avec d'autres programmes qui tourneraient dans le même
+Docker :
+
+| Élément Docker | Nom | Rôle |
+| --- | --- | --- |
+| Projet Compose | `gestion-garages` | Regroupe les éléments de l'application dans Docker Desktop |
+| Conteneur | `gestion-garages-postgres` | La base PostgreSQL 17 |
+| Volume | `gestion-garages-pgdata` | Les données de la base (gardées quand le conteneur s'arrête) |
+| Réseau | `gestion-garages-net` | Réseau privé de l'application |
+| Image | `postgres:17` | Image officielle de PostgreSQL, partagée avec d'autres programmes s'ils l'utilisent |
+
+Pour voir uniquement ce qui appartient à l'application :
+```bash
+docker ps -a --filter "label=com.devnightgla.application=gestion-garages"
+docker volume ls --filter "name=gestion-garages"
+```
+
+**Si une version précédente de l'application a déjà tourné** sur l'ordinateur, elle avait créé un conteneur
+`garages-postgres` et un volume `garage-api_garages-pgdata`. Ils ne servent plus et peuvent être supprimés (les données
+de démonstration sont recréées au prochain lancement) :
+```bash
+docker rm -f garages-postgres
+docker volume rm garage-api_garages-pgdata
+```
 
 ## 4. Lancer le front-end (garage-web)
 
@@ -116,7 +144,7 @@ Les données de démonstration sont datées d'octobre 2026.
 | --- | --- |
 | <http://localhost:4200> | L'application (front) |
 | <http://localhost:8080/api/contexte> | Réponse de l'API sans connexion : utile pour vérifier que le back tourne |
-| `localhost:5432`, base `garages`, utilisateur `garages`, mot de passe `garages` | La base PostgreSQL, pour un client SQL (pgAdmin, DBeaver, l'onglet Database d'IntelliJ) |
+| `localhost:5442`, base `garages`, utilisateur `garages`, mot de passe `garages` | La base PostgreSQL, pour un client SQL (pgAdmin, DBeaver, l'onglet Database d'IntelliJ) |
 
 **E-mails en développement** : rien n'est envoyé. Le contenu des e-mails (lien « Mot de passe oublié », avis de loyer,
 relances, message libre) s'affiche dans le terminal de l'API. Pour le mot de passe oublié, copier le lien affiché dans
@@ -135,7 +163,7 @@ Configuration > Droits d'accès > Accès selon l'appareil).
 - Front : ouvrir le dossier `garage-web`, puis lancer le script npm `start` (fenêtre *npm* ou clic droit sur
   `package.json`).
 
-**Journal de la base** : `docker compose logs -f postgres` (dans `garage-api`).
+**Journal de la base** : `docker logs -f gestion-garages-postgres`.
 
 ## 8. Lancer les tests
 
@@ -147,7 +175,8 @@ Configuration > Droits d'accès > Accès selon l'appareil).
 | Symptôme | Cause probable | Solution |
 | --- | --- | --- |
 | `docker compose up -d` échoue, « Cannot connect to the Docker daemon » | Docker Desktop n'est pas démarré | Lancer Docker Desktop, attendre qu'il soit prêt, recommencer |
-| L'API s'arrête avec une erreur de port 5432 ou de connexion à la base | Un autre PostgreSQL occupe le port 5432, ou la base n'est pas démarrée | Arrêter l'autre PostgreSQL, ou lancer `docker compose up -d` |
+| L'API s'arrête avec une erreur de connexion à la base | La base n'est pas démarrée, ou un autre programme occupe le port 5442 | Lancer `docker compose up -d` dans `garage-api` ; si le port est pris, libérer le port 5442 |
+| `docker compose up -d` refuse de créer `gestion-garages-postgres` : le nom est déjà utilisé | Un ancien conteneur porte ce nom | `docker rm -f gestion-garages-postgres`, puis recommencer (les données sont dans le volume, pas dans le conteneur) |
 | L'API refuse de démarrer, « release version 25 not supported » | Mauvaise version de Java | Installer le JDK 25 et vérifier `java -version` |
 | `./mvnw: Permission denied` (macOS, Linux) | Le lanceur n'est pas exécutable | `chmod +x mvnw` |
 | Port 8080 ou 4200 déjà utilisé | Une autre application l'occupe | La fermer, ou arrêter l'ancienne instance de l'API ou du front |
