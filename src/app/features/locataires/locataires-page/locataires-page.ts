@@ -212,8 +212,28 @@ export class LocatairesPage {
     this.form.set({ locataire });
   }
 
-  protected formSaved(): void {
+  /**
+   * Un locataire créé n'a encore aucune location : l'API le renvoie « Sans location » (RG-LOCT-10). La liste
+   * bascule sur son statut et abandonne la recherche qui pourrait le masquer, comme pour une location (RG-LOC-15) ;
+   * « Tous » le montre déjà. Une modification ne change jamais le statut : filtre et recherche restent.
+   */
+  protected formSaved(saved: LocataireDTO): void {
+    const created = this.form()?.locataire === null;
     this.form.set(null);
+    if (created) {
+      const target: LocataireFilter = this.filter() === 'TOUS' ? 'TOUS' : saved.statut;
+      const searchCleared = this.search() !== '';
+      if (target !== this.filter() || searchCleared || this.page() !== 0) {
+        this.filter.set(target);
+        this.search.set('');
+        this.page.set(0);
+        // La liste se recharge d'elle-même (ses paramètres changent) ; les compteurs seulement si la recherche change.
+        if (!searchCleared) {
+          this.counters.reload();
+        }
+        return;
+      }
+    }
     this.refresh();
   }
 

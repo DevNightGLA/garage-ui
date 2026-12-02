@@ -110,7 +110,7 @@
   <app-garage-form
     [garage]="current.garage"
     [readOnly]="droits.isReadOnly()"
-    (saved)="formSaved()"
+    (saved)="formSaved($event)"
     (closed)="form.set(null)"
   />
 }

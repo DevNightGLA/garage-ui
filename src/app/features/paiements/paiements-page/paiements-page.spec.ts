@@ -425,6 +425,96 @@ describe('PaiementsPage', () => {
       await flushReload();
     });
 
+    /** Filtre cliqué (0 À payer, 1 Partiel, 2 Payé, 3 Tous) puis liste servie, avant d'ouvrir la fiche. */
+    const showFilter = async (index: number, rows: PaiementDTO[], total = rows.length) => {
+      click(root.querySelectorAll('.fb__btn')[index]);
+      http.expectOne(isList).flush(pageOf(rows, total));
+      await settle();
+    };
+
+    it('payer en totalité depuis « À payer » bascule sur « Payé », page 1', async () => {
+      await open('GESTIONNAIRE', [paiement()], 25);
+      await showFilter(0, [paiement()], 25);
+      click(root.querySelectorAll('.pg__btn')[2]);
+      http.expectOne((r) => isList(r) && r.params.get('page') === '1').flush(pageOf([paiement()], 25, 1));
+      await settle();
+
+      click(root.querySelectorAll('tbody tr .actions .icon-btn')[0]);
+      submit();
+      http.expectOne((r) => r.method === 'POST').flush(paiementPaye({ locationId: 1 }));
+      render();
+      const list = http.expectOne(isList);
+      expect(list.request.params.get('statut')).toBe('PAYE');
+      expect(list.request.params.get('page')).toBe('0');
+      list.flush(pageOf([paiementPaye({ locationId: 1 })]));
+      http.expectOne(isSummary).flush(SYNTHESE);
+      await settle();
+      expect(text(root.querySelector('.fb__btn.is-active'))).toBe('Payé (4)');
+      expect(root.querySelector('app-paiement-form')).toBeNull();
+    });
+
+    it('un paiement partiel depuis « À payer » bascule sur « Partiel »', async () => {
+      await open('GESTIONNAIRE', [paiement()]);
+      await showFilter(0, [paiement()]);
+      click(root.querySelectorAll('tbody tr .actions .icon-btn')[1]);
+      type('montant', '30');
+      submit();
+      http.expectOne((r) => r.method === 'POST').flush(paiementPartiel({ locationId: 1 }));
+      render();
+      const list = http.expectOne(isList);
+      expect(list.request.params.get('statut')).toBe('PARTIEL');
+      list.flush(pageOf([paiementPartiel({ locationId: 1 })]));
+      http.expectOne(isSummary).flush(SYNTHESE);
+      await settle();
+      expect(text(root.querySelector('.fb__btn.is-active'))).toBe('Partiel (1)');
+    });
+
+    it('un paiement partiel depuis « Partiel » reste sur « Partiel », à la même page', async () => {
+      await open('GESTIONNAIRE', [paiement()], 25);
+      await showFilter(1, [paiementPartiel()], 25);
+      click(root.querySelectorAll('.pg__btn')[2]);
+      http.expectOne((r) => isList(r) && r.params.get('page') === '1').flush(pageOf([paiementPartiel()], 25, 1));
+      await settle();
+
+      click(root.querySelectorAll('tbody tr .actions .icon-btn')[1]);
+      type('montant', '10');
+      submit();
+      http.expectOne((r) => r.method === 'POST').flush(paiementPartiel());
+      render();
+      const list = http.expectOne(isList);
+      expect(list.request.params.get('statut')).toBe('PARTIEL');
+      expect(list.request.params.get('page')).toBe('1');
+      list.flush(pageOf([paiementPartiel()], 25, 1));
+      http.expectOne(isSummary).flush(SYNTHESE);
+      await settle();
+      expect(text(root.querySelector('.fb__btn.is-active'))).toBe('Partiel (1)');
+    });
+
+    it('la bascule garde la recherche en cours : la ligne payée y répondait déjà', async () => {
+      await open('GESTIONNAIRE', [paiement()]);
+      const search = root.querySelector<HTMLInputElement>('app-search-input input')!;
+      search.value = 'dupont';
+      search.dispatchEvent(new Event('input'));
+      search.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+      render();
+      http.expectOne(isList).flush(pageOf([paiement()]));
+      http.expectOne(isSummary).flush(SYNTHESE);
+      await settle();
+      await showFilter(0, [paiement()]);
+
+      click(root.querySelectorAll('tbody tr .actions .icon-btn')[0]);
+      submit();
+      http.expectOne((r) => r.method === 'POST').flush(paiementPaye({ locationId: 1 }));
+      render();
+      const list = http.expectOne(isList);
+      expect(list.request.params.get('statut')).toBe('PAYE');
+      expect(list.request.params.get('q')).toBe('dupont');
+      list.flush(pageOf([paiementPaye({ locationId: 1 })]));
+      http.expectOne(isSummary).flush(SYNTHESE);
+      await settle();
+      expect(root.querySelector<HTMLInputElement>('app-search-input input')!.value).toBe('dupont');
+    });
+
     it('Paiement partiel : surligne le montant vide sans rien envoyer', async () => {
       await open('GESTIONNAIRE', [paiement()]);
       click(root.querySelectorAll('tbody tr .actions .icon-btn')[1]);

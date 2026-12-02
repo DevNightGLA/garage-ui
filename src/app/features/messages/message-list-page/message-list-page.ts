@@ -330,7 +330,7 @@ export class MessageListPage {
         this.included.set(null);
         const n = result.envoyes;
         this.toasts.show(this.translate.instant(`messages.${this.view}.envoyes.${n > 1 ? 'n' : 'un'}`, { n }));
-        this.refresh();
+        this.showDone(n > 0);
       },
       error: (err: unknown) => this.sendError.set(this.errors.text(toApiError(err))),
     });
@@ -347,7 +347,23 @@ export class MessageListPage {
   protected contactSaved(): void {
     this.contact.set(null);
     this.toasts.show(this.translate.instant(`messages.${this.view}.contactEnregistre`));
-    this.refresh();
+    this.showDone(true);
+  }
+
+  /**
+   * Les lignes envoyées ou contactées quittent l'onglet « à faire » : la liste bascule sur « Faits », page 1, pour les
+   * montrer. La recherche reste : ces lignes y répondaient déjà. Rien n'a bougé (aucun envoi) : on recharge seulement.
+   */
+  private showDone(moved: boolean): void {
+    if (!moved || this.tab() === 'FAITS') {
+      this.refresh();
+      return;
+    }
+    this.tab.set('FAITS');
+    this.page.set(0);
+    // La liste se recharge d'elle-même (ses paramètres changent) ; compteurs et lignes à envoyer ne dépendent pas de l'onglet.
+    this.counters.reload();
+    this.todo.reload();
   }
 
   protected refresh(): void {

@@ -138,7 +138,7 @@
     [paiement]="current.paiement"
     [mois]="month()"
     [type]="current.type"
-    (saved)="paymentSaved()"
+    (saved)="paymentSaved($event)"
     (closed)="payment.set(null)"
   />
 }

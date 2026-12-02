@@ -238,9 +238,30 @@ export class GaragesPage {
     this.form.set({ garage });
   }
 
-  protected formSaved(): void {
+  /**
+   * La liste suit le garage enregistré. Un garage est créé Libre ou Indisponible (RG-GAR-10), et l'interrupteur
+   * « Disponible à la location » bascule un garage de l'un à l'autre (RG-GAR-03) : si le statut renvoyé n'est pas
+   * celui du filtre affiché, la liste bascule sur le sien ; « Tous » montre déjà le garage. Une création revient à
+   * la page 1. Dans les deux cas, la recherche qui pourrait masquer le garage est abandonnée.
+   */
+  protected formSaved(saved: GarageDTO): void {
+    const created = this.form()?.garage === null;
     this.form.set(null);
-    this.refresh();
+    const moved = this.filter() !== 'TOUS' && saved.statut !== this.filter();
+    const searchCleared = this.search() !== '';
+    if ((!created && !moved) || (!moved && !searchCleared && this.page() === 0)) {
+      this.refresh();
+      return;
+    }
+    if (moved) {
+      this.filter.set(saved.statut);
+    }
+    this.search.set('');
+    this.page.set(0);
+    // La liste se recharge d'elle-même (ses paramètres changent) ; les compteurs seulement si la recherche change.
+    if (!searchCleared) {
+      this.counters.reload();
+    }
   }
 
   protected openMenu(garage: GarageDTO, event: MouseEvent): void {
