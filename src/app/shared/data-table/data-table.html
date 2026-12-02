@@ -51,6 +51,7 @@
             <td class="dt__state dt__state--error" [attr.colspan]="columns().length">
               {{ message }}
               <button type="button" class="link-muted" (click)="retry.emit()">
+                <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
                 {{ 'commun.reessayer' | translate }}
               </button>
             </td>

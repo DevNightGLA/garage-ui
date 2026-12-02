@@ -79,6 +79,8 @@ export class LocatairesPage {
   /** Locataire dont on édite la fiche (`null` dans l'objet : création) et suppression en cours. */
   protected readonly form = signal<{ locataire: LocataireDTO | null } | null>(null);
   protected readonly deletion = signal<Deletion | null>(null);
+  /** Suppression en cours : le bouton de confirmation affiche un spinner. */
+  protected readonly deleteBusy = signal(false);
   /** Locataire dont on consulte les remarques : elles remplacent la liste (RG-REM-01). */
   protected readonly remarks = signal<LocataireDTO | null>(null);
   /** Mémorisée : un nouvel objet à chaque rendu relancerait la requête des remarques. */
@@ -221,15 +223,18 @@ export class LocatairesPage {
 
   protected confirmDelete(): void {
     const current = this.deletion();
-    if (!current) {
+    if (!current || this.deleteBusy()) {
       return;
     }
+    this.deleteBusy.set(true);
     this.api.delete(current.locataire.id).subscribe({
       next: () => {
+        this.deleteBusy.set(false);
         this.deletion.set(null);
         this.refresh();
       },
       error: (err: unknown) => {
+        this.deleteBusy.set(false);
         const apiError = toApiError(err);
         const message = this.errors.text(apiError);
         const details = this.errors.details(apiError);

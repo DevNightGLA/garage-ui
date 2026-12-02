@@ -8,7 +8,9 @@
   @if (loadError(); as message) {
     <div class="vd__state vd__state--error">
       {{ message }}
-      <button type="button" class="link-muted" (click)="detail.reload()">{{ 'commun.reessayer' | translate }}</button>
+      <button type="button" class="link-muted" (click)="detail.reload()">
+        <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> {{ 'commun.reessayer' | translate }}
+      </button>
     </div>
   } @else if (data(); as d) {
     <div class="vd__totaux">
@@ -59,9 +61,15 @@
                     type="button"
                     class="icon-btn icon-btn--round"
                     [appTooltip]="'paiements.detail.annuler' | translate"
+                    [disabled]="cancelling() === versement.id"
+                    [attr.aria-busy]="cancelling() === versement.id"
                     (click)="cancel(versement)"
                   >
-                    <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                    @if (cancelling() === versement.id) {
+                      <span class="btn__spin" aria-hidden="true"></span>
+                    } @else {
+                      <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                    }
                   </button>
                 }
               </td>

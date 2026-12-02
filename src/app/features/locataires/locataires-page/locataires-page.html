@@ -112,6 +112,7 @@
     [message]="current.refusal ? current.refusal.message : ('locataires.suppression.message' | translate)"
     [reasons]="current.refusal?.reasons ?? []"
     [error]="current.error"
+    [pending]="deleteBusy()"
     (confirmed)="confirmDelete()"
     (cancelled)="deletion.set(null)"
   />

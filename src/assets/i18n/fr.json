@@ -101,12 +101,14 @@
       "identifiant": "Identifiant",
       "motDePasse": "Mot de passe",
       "seConnecter": "Se connecter",
+      "enCours": "Connexion…",
       "mdpOublie": "Mot de passe oublié ?"
     },
     "oubli": {
       "titre": "Mot de passe oublié",
       "aide": "Saisissez votre identifiant pour recevoir un lien de réinitialisation.",
       "envoyer": "Envoyer le lien",
+      "enCours": "Envoi…",
       "retour": "Retour à la connexion",
       "envoyeTitre": "Vérifiez votre messagerie",
       "envoye": "Si un compte correspond à cet identifiant, un lien de réinitialisation vient d'être envoyé.",
@@ -210,6 +212,10 @@
     "modifier": "Modifier le loyer",
     "visualiser": "Visualiser le loyer",
     "supprimer": "Supprimer le loyer",
+    "suppression": {
+      "titre": "Supprimer ce loyer ?",
+      "message": "Cette action est définitive : le loyer de {{montant}} à partir du {{debut}} sera supprimé."
+    },
     "col": {
       "montant": "Montant",
       "debut": "Date de début",
@@ -436,6 +442,10 @@
     "modifier": "Modifier la remarque",
     "visualiser": "Visualiser la remarque",
     "supprimer": "Supprimer la remarque",
+    "suppression": {
+      "titre": "Supprimer cette remarque ?",
+      "message": "Cette action est définitive : la remarque sera supprimée."
+    },
     "form": {
       "titreNouvelle": "Nouvelle remarque · {{cible}}",
       "titreModifier": "Modifier la remarque · {{cible}}",

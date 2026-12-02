@@ -1,7 +1,9 @@
 @if (loadError(); as message) {
   <div class="card mp__card mp__pad" role="alert">
     <p class="message-error">{{ message }}</p>
-    <button type="button" class="btn btn--secondary" (click)="data.reload()">{{ 'commun.reessayer' | translate }}</button>
+    <button type="button" class="btn btn--secondary" (click)="data.reload()">
+      <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> {{ 'commun.reessayer' | translate }}
+    </button>
   </div>
 } @else {
   <section class="card mp__card" [attr.aria-busy]="data.isLoading()">
@@ -14,7 +16,7 @@
           <span class="mp__subject">{{ 'modeles.objetLigne' | translate: { objet: subject(modele) } }}</span>
         </div>
         <button type="button" class="btn btn--primary mp__btn" [disabled]="!data.hasValue()" (click)="editing.set(modele)">
-          <i class="fa-regular" [class.fa-pen-to-square]="canEdit()" [class.fa-eye]="!canEdit()" aria-hidden="true"></i>
+          <i class="fa-solid" [class.fa-pen]="canEdit()" [class.fa-eye]="!canEdit()" aria-hidden="true"></i>
           {{ (canEdit() ? 'modeles.modifier' : 'modeles.visualiser') | translate }}
         </button>
       </div>
@@ -29,7 +31,7 @@
     <div class="mp__row mp__row--top">
       <div class="mp__signature" [innerHTML]="values()['signature'] ?? ''"></div>
       <button type="button" class="btn btn--primary mp__btn" [disabled]="!data.hasValue()" (click)="editing.set(signature)">
-        <i class="fa-regular" [class.fa-pen-to-square]="canEdit()" [class.fa-eye]="!canEdit()" aria-hidden="true"></i>
+        <i class="fa-solid" [class.fa-pen]="canEdit()" [class.fa-eye]="!canEdit()" aria-hidden="true"></i>
         {{ (canEdit() ? 'modeles.modifier' : 'modeles.visualiser') | translate }}
       </button>
     </div>

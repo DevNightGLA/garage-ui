@@ -18,7 +18,9 @@ import { Pagination } from '../pagination/pagination';
     @if (error(); as message) {
       <p class="tc__state tc__state--error" role="alert">
         {{ message }}
-        <button type="button" class="link-muted" (click)="retry.emit()">{{ 'commun.reessayer' | translate }}</button>
+        <button type="button" class="link-muted" (click)="retry.emit()">
+          <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> {{ 'commun.reessayer' | translate }}
+        </button>
       </p>
     } @else if (loading() && total() === 0) {
       <p class="tc__state">{{ 'commun.chargement' | translate }}</p>

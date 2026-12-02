@@ -657,6 +657,7 @@ describe('LocatairesPage', () => {
     it('recharge la liste et les compteurs quand une remarque change, pour que la pastille suive', async () => {
       await openRemarks();
       click(root.querySelector('app-remarques-view .rem .fa-trash-can')!.closest('button'));
+      click(root.querySelector('app-remarques-view app-confirm .modal__foot .btn--primary'));
       http.expectOne((r) => r.method === 'DELETE' && r.url === '/api/remarques/2').flush(null, { status: 204, statusText: 'No Content' });
       render();
       http.expectOne(isRemarques).flush([remarque()]);

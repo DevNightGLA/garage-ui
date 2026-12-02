@@ -36,6 +36,25 @@
   min-width: 96px;
 }
 
+// Spinner d'attente d'un bouton (maquette : « Enregistrement… ») : remplace l'icône, suit la couleur du texte.
+.btn__spin {
+  display: inline-block;
+  flex: none;
+  width: 13px;
+  height: 13px;
+  box-sizing: border-box;
+  border-radius: var(--radius-circle);
+  border: 2px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-top-color: currentColor;
+  animation: btn-spin 0.7s linear infinite;
+}
+
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .input {
   width: 100%;
   height: 40px;
@@ -85,6 +104,10 @@
     cursor: not-allowed;
   }
 
+  &[aria-busy='true'] {
+    cursor: progress;
+  }
+
   // Action bloquée mais dont l'info-bulle doit rester lisible : `disabled` supprimerait les survols.
   &[aria-disabled='true'] {
     opacity: 0.35;
@@ -131,6 +154,7 @@
 .link-muted {
   display: inline-flex;
   align-items: center;
+  gap: var(--space-2);
   min-height: 32px;
   padding: 0;
   border: 0;

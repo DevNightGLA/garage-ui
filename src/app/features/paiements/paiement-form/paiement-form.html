@@ -35,8 +35,12 @@
     <button type="button" class="btn btn--secondary" (click)="closed.emit()">
       {{ 'commun.annuler' | translate }}
     </button>
-    <button type="submit" form="paiement-form" class="btn btn--primary" [disabled]="pending()">
-      {{ 'commun.enregistrer' | translate }}
+    <button type="submit" form="paiement-form" class="btn btn--primary" [disabled]="pending()" [attr.aria-busy]="pending()">
+      @if (pending()) {
+        <span class="btn__spin" aria-hidden="true"></span>{{ 'commun.enregistrement' | translate }}
+      } @else {
+        <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>{{ 'commun.enregistrer' | translate }}
+      }
     </button>
   </div>
 </app-modal>

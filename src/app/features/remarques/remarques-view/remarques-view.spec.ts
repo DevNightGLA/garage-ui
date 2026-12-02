@@ -420,6 +420,9 @@ describe('RemarquesView', () => {
     it('rouvre un problème résolu tout de suite, puis recharge la liste', async () => {
       await open('GESTIONNAIRE', [problemeResolu()]);
       click(root.querySelector('.rem .icon-btn--round'));
+      const reopenButton = root.querySelector<HTMLButtonElement>('.rem .icon-btn--round')!;
+      expect(reopenButton.querySelector('.btn__spin')).not.toBeNull();
+      expect(reopenButton.disabled).toBe(true);
       http
         .expectOne((r) => r.method === 'DELETE' && r.url === '/api/remarques/3/resolution')
         .flush(probleme({ id: 3 }));
@@ -442,20 +445,40 @@ describe('RemarquesView', () => {
   });
 
   describe('suppression (Admin, RG-REM-07)', () => {
-    it('supprime la remarque, recharge la liste et prévient l\'écran', async () => {
+    it('demande confirmation, supprime la remarque, recharge la liste et prévient l\'écran', async () => {
       await open('ADMIN', [probleme(), remarque()]);
       click(items()[1].querySelector('.fa-trash-can')!.closest('button'));
+      expect(text(root.querySelector('app-confirm .modal__title'))).toBe('Supprimer cette remarque ?');
+      expect(text(root.querySelector('app-confirm .modal__body'))).toContain('Cette action est définitive');
+      http.expectNone((r) => r.method === 'DELETE');
+      click(root.querySelector('app-confirm .modal__foot .btn--primary'));
+      // La fenêtre reste ouverte, avec un spinner sur le bouton, jusqu'à la réponse du back
+      const oui = root.querySelector<HTMLButtonElement>('app-confirm .modal__foot .btn--primary')!;
+      expect(oui.querySelector('.btn__spin')).not.toBeNull();
+      expect(oui.disabled).toBe(true);
       http
         .expectOne((r) => r.method === 'DELETE' && r.url === '/api/remarques/1')
         .flush(null, { status: 204, statusText: 'No Content' });
+      render();
+      expect(root.querySelector('app-confirm')).toBeNull();
       await flushReload([probleme()]);
       expect(items()).toHaveLength(1);
       expect(changed).toBe(1);
     });
 
+    it('n\'envoie rien quand on répond Non', async () => {
+      await open('ADMIN', [probleme()]);
+      click(root.querySelector('.rem .fa-trash-can')!.closest('button'));
+      click(root.querySelector('app-confirm .modal__foot .btn--secondary'));
+      expect(root.querySelector('app-confirm')).toBeNull();
+      http.expectNone((r) => r.method === 'DELETE');
+      expect(items()).toHaveLength(1);
+    });
+
     it('affiche l\'erreur du back quand la suppression échoue', async () => {
       await open('ADMIN', [probleme()]);
       click(root.querySelector('.rem .fa-trash-can')!.closest('button'));
+      click(root.querySelector('app-confirm .modal__foot .btn--primary'));
       http.expectOne((r) => r.method === 'DELETE').flush(
         { code: 'ACCES_REFUSE', message: 'Droits insuffisants pour cette action.', details: [] },
         { status: 403, statusText: 'Forbidden' },

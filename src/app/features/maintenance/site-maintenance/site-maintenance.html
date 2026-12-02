@@ -14,7 +14,7 @@
       <div class="mnt__actions">
         <button type="button" class="btn btn--primary mnt__retry" [disabled]="busy()" (click)="retry()">
           @if (busy()) {
-            <span class="mnt__spin" aria-hidden="true"></span>{{ 'maintenance.site.verification' | translate }}
+            <span class="btn__spin" aria-hidden="true"></span>{{ 'maintenance.site.verification' | translate }}
           } @else {
             <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>{{ 'maintenance.site.reessayer' | translate }}
           }
@@ -23,8 +23,12 @@
     }
   </div>
   @if (preview) {
-    <button type="button" class="mnt__link" (click)="leavePreview()">{{ 'maintenance.site.quitterApercu' | translate }}</button>
+    <button type="button" class="mnt__link" (click)="leavePreview()">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> {{ 'maintenance.site.quitterApercu' | translate }}
+    </button>
   } @else {
-    <button type="button" class="mnt__link" (click)="adminAccess()">{{ 'maintenance.site.accesAdmin' | translate }}</button>
+    <button type="button" class="mnt__link" (click)="adminAccess()">
+      <i class="fa-solid fa-user-shield" aria-hidden="true"></i> {{ 'maintenance.site.accesAdmin' | translate }}
+    </button>
   }
 </main>

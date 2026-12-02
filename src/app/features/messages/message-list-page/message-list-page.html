@@ -170,8 +170,12 @@
         {{ 'commun.annuler' | translate }}
       </button>
       <button type="button" class="btn btn--primary" [disabled]="sending()" [attr.aria-busy]="sending()" (click)="confirmSend()">
-        <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
-        {{ (sending() ? 'messages.envoi.enCours' : 'messages.envoi.envoyer') | translate }}
+        @if (sending()) {
+          <span class="btn__spin" aria-hidden="true"></span>{{ 'messages.envoi.enCours' | translate }}
+        } @else {
+          <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+          {{ 'messages.envoi.envoyer' | translate }}
+        }
       </button>
     </div>
   </app-modal>

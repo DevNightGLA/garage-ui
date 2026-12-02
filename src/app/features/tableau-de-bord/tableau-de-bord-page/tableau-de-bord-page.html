@@ -1,7 +1,9 @@
 @if (dashboardError(); as message) {
   <div class="card td__erreur" role="alert">
     {{ message }}
-    <button type="button" class="link-muted" (click)="reload()">{{ 'commun.reessayer' | translate }}</button>
+    <button type="button" class="link-muted" (click)="reload()">
+      <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> {{ 'commun.reessayer' | translate }}
+    </button>
   </div>
 }
 
@@ -175,6 +177,7 @@
     }
     @if (otherNotices() > 0) {
       <button taskFoot type="button" class="link-muted avis__autres" (click)="sendNotice()">
+        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
         {{ 'tableauDeBord.avis.autres' | translate: { n: otherNotices() } }}
       </button>
     }

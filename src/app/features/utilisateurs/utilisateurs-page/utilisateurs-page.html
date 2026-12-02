@@ -106,7 +106,7 @@
         [attr.aria-label]="(droits.canEdit() ? 'utilisateurs.action.modifier' : 'utilisateurs.action.visualiser') | translate"
         (click)="openForm(user)"
       >
-        <i class="fa-regular" [class.fa-pen-to-square]="droits.canEdit()" [class.fa-eye]="!droits.canEdit()" aria-hidden="true"></i>
+        <i class="fa-solid" [class.fa-pen]="droits.canEdit()" [class.fa-eye]="!droits.canEdit()" aria-hidden="true"></i>
       </button>
       @if (droits.canEdit()) {
         @let resetNo = resetBlocked(user);
@@ -129,9 +129,14 @@
           [attr.aria-disabled]="!!toggleNo"
           [appTooltip]="(toggleNo ?? (user.actif ? 'utilisateurs.action.desactiver' : 'utilisateurs.action.reactiver')) | translate"
           [attr.aria-label]="(toggleNo ?? (user.actif ? 'utilisateurs.action.desactiver' : 'utilisateurs.action.reactiver')) | translate"
+          [attr.aria-busy]="reactivating() === user.id"
           (click)="toggleNo ? null : user.actif ? ask('deactivate', user) : reactivate(user)"
         >
-          <i class="fa-solid" [class.fa-user-slash]="user.actif" [class.fa-user-check]="!user.actif" aria-hidden="true"></i>
+          @if (reactivating() === user.id) {
+            <span class="btn__spin" aria-hidden="true"></span>
+          } @else {
+            <i class="fa-solid" [class.fa-user-slash]="user.actif" [class.fa-user-check]="!user.actif" aria-hidden="true"></i>
+          }
         </button>
       }
       @if (droits.canDelete()) {
@@ -170,6 +175,7 @@
     [title]="confirmTitle(current.kind) | translate"
     [message]="'utilisateurs.confirmer.' + current.kind + '.message' | translate: { nom: fullName(current.user) }"
     [confirmLabel]="'utilisateurs.confirmer.' + current.kind + '.bouton' | translate"
+    [confirmIcon]="confirmIcon(current.kind)"
     [pending]="pendingBusy()"
     [error]="pendingError()"
     (confirmed)="confirmPending()"

@@ -93,17 +93,6 @@
   gap: var(--space-2);
 }
 
-.mnt__spin {
-  display: inline-block;
-  width: 13px;
-  height: 13px;
-  box-sizing: border-box;
-  border-radius: var(--radius-circle);
-  border: 2px solid rgba(255, 255, 255, 0.35);
-  border-top-color: var(--white);
-  animation: mnt-spin 0.7s linear infinite;
-}
-
 .mnt__link {
   border: 0;
   background: none;
@@ -116,11 +105,5 @@
 
   &:hover {
     color: var(--purple-700);
-  }
-}
-
-@keyframes mnt-spin {
-  to {
-    transform: rotate(360deg);
   }
 }

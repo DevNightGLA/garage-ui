@@ -101,12 +101,14 @@
       "identifiant": "Username",
       "motDePasse": "Password",
       "seConnecter": "Sign in",
+      "enCours": "Signing in…",
       "mdpOublie": "Forgot password?"
     },
     "oubli": {
       "titre": "Forgot password",
       "aide": "Enter your username to receive a reset link.",
       "envoyer": "Send link",
+      "enCours": "Sending…",
       "retour": "Back to sign in",
       "envoyeTitre": "Check your inbox",
       "envoye": "If an account matches this username, a reset link has just been sent.",
@@ -210,6 +212,10 @@
     "modifier": "Edit rent",
     "visualiser": "View rent",
     "supprimer": "Delete rent",
+    "suppression": {
+      "titre": "Delete this rent?",
+      "message": "This action is final: the rent of {{montant}} starting on {{debut}} will be deleted."
+    },
     "col": {
       "montant": "Amount",
       "debut": "Start date",
@@ -436,6 +442,10 @@
     "modifier": "Edit remark",
     "visualiser": "View remark",
     "supprimer": "Delete remark",
+    "suppression": {
+      "titre": "Delete this remark?",
+      "message": "This action is final: the remark will be deleted."
+    },
     "form": {
       "titreNouvelle": "New remark · {{cible}}",
       "titreModifier": "Edit remark · {{cible}}",

@@ -15,7 +15,9 @@
   @if (loadError(); as message) {
     <div class="rv__etat rv__etat--erreur">
       {{ message }}
-      <button type="button" class="link-muted" (click)="list.reload()">{{ 'commun.reessayer' | translate }}</button>
+      <button type="button" class="link-muted" (click)="list.reload()">
+        <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> {{ 'commun.reessayer' | translate }}
+      </button>
     </div>
   } @else if (list.isLoading() && remarques().length === 0) {
     <div class="rv__etat">{{ 'commun.chargement' | translate }}</div>
@@ -46,9 +48,15 @@
                 type="button"
                 class="icon-btn icon-btn--round"
                 [appTooltip]="'remarques.rouvrir' | translate"
+                [disabled]="reopening() === remarque.id"
+                [attr.aria-busy]="reopening() === remarque.id"
                 (click)="reopen(remarque)"
               >
-                <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                @if (reopening() === remarque.id) {
+                  <span class="btn__spin" aria-hidden="true"></span>
+                } @else {
+                  <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                }
               </button>
             } @else {
               <button
@@ -70,7 +78,7 @@
             <i class="fa-solid" [class.fa-eye]="droits.isReadOnly()" [class.fa-pen]="!droits.isReadOnly()" aria-hidden="true"></i>
           </button>
           @if (droits.canDelete()) {
-            <button type="button" class="icon-btn" [appTooltip]="'remarques.supprimer' | translate" (click)="remove(remarque)">
+            <button type="button" class="icon-btn" [appTooltip]="'remarques.supprimer' | translate" (click)="askDelete(remarque)">
               <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
             </button>
           }
@@ -92,4 +100,14 @@
 
 @if (resolution(); as current) {
   <app-resolution-form [remarque]="current" (saved)="saved()" (closed)="resolution.set(null)" />
+}
+
+@if (deleting(); as current) {
+  <app-confirm
+    [title]="'remarques.suppression.titre' | translate"
+    [message]="'remarques.suppression.message' | translate"
+    [pending]="deleteBusy()"
+    (confirmed)="confirmDelete(current)"
+    (cancelled)="deleting.set(null)"
+  />
 }

@@ -135,6 +135,12 @@ describe('Login', () => {
 
     const request = screen.http.expectOne('/api/auth/connexion');
     expect(request.request.body).toEqual({ login: 'admin', motDePasse: 'Garages2026!' });
+    // Pendant l'attente du back : spinner et « Connexion… » à la place de l'icône et du libellé
+    screen.fixture.detectChanges();
+    const connect = screen.root.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    expect(connect.querySelector('.btn__spin')).not.toBeNull();
+    expect(connect.textContent!.trim()).toBe('Connexion…');
+    expect(connect.disabled).toBe(true);
     request.flush({
       accessToken: 'jeton-1',
       tokenType: 'Bearer',
@@ -226,6 +232,10 @@ describe('ForgotPassword', () => {
     await screen.submit();
     const request = screen.http.expectOne('/api/auth/mot-de-passe-oublie');
     expect(request.request.body).toEqual({ identifiant: 'marie' });
+    screen.fixture.detectChanges();
+    const send = screen.root.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    expect(send.querySelector('.btn__spin')).not.toBeNull();
+    expect(send.textContent!.trim()).toBe('Envoi…');
     request.flush(null, { status: 202, statusText: 'Accepted' });
     await screen.fixture.whenStable();
     expect(screen.root.querySelector('.auth__title')!.textContent).toBe('Vérifiez votre messagerie');

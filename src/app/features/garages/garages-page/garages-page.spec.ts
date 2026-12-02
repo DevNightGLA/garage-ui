@@ -293,8 +293,17 @@ describe('GaragesPage', () => {
 
       await type(field('loyerMontant'), '80');
       await type(root.querySelector<HTMLInputElement>('app-date-input input')!, '01112026');
+      const save = root.querySelector<HTMLButtonElement>('app-garage-form button[type="submit"]')!;
+      expect(save.querySelector('.fa-floppy-disk')).not.toBeNull();
+      expect(save.querySelector('.btn__spin')).toBeNull();
       await submit();
       const post = http.expectOne((r) => r.method === 'POST' && r.url === '/api/garages');
+      // Maquette : pendant l'enregistrement, un spinner remplace la disquette
+      expect(save.querySelector('.btn__spin')).not.toBeNull();
+      expect(save.querySelector('.fa-floppy-disk')).toBeNull();
+      expect(text(save)).toBe('Enregistrement…');
+      expect(save.disabled).toBe(true);
+      expect(save.getAttribute('aria-busy')).toBe('true');
       expect(post.request.body).toEqual({
         numero: 'G13',
         nbClesTotal: 2,
@@ -508,6 +517,7 @@ describe('GaragesPage', () => {
       expectLoyers().flush(pageOf([loyer({ id: 9, etat: 'A_VENIR', supprimable: true, motifSuppression: null })], 1, 0, 5));
       await settle();
       await click(root.querySelector('app-loyers-history .lh__actions .icon-btn:last-child'));
+      await click(root.querySelector('app-loyers-history app-confirm .modal__foot .btn--primary'));
       http.expectOne((r) => r.method === 'DELETE' && r.url === '/api/loyers/9').flush(null, { status: 204, statusText: 'No Content' });
       render();
       expectLoyers().flush(pageOf([loyer()], 1, 0, 5));
@@ -571,6 +581,7 @@ describe('GaragesPage', () => {
     it('recharge la liste et les compteurs quand une remarque change, pour que la pastille suive', async () => {
       await openRemarks();
       await click(root.querySelector('app-remarques-view .rem .fa-trash-can')!.closest('button'));
+      await click(root.querySelector('app-remarques-view app-confirm .modal__foot .btn--primary'));
       http.expectOne((r) => r.method === 'DELETE' && r.url === '/api/remarques/2').flush(null, { status: 204, statusText: 'No Content' });
       render();
       http.expectOne(isRemarques).flush([remarque()]);

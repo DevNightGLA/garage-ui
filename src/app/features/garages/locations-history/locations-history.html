@@ -16,7 +16,9 @@
           <tr>
             <td class="lh__state lh__state--error" colspan="6">
               {{ message }}
-              <button type="button" class="link-muted" (click)="list.reload()">{{ 'commun.reessayer' | translate }}</button>
+              <button type="button" class="link-muted" (click)="list.reload()">
+                <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> {{ 'commun.reessayer' | translate }}
+              </button>
             </td>
           </tr>
         } @else if (list.isLoading() && rows().length === 0) {

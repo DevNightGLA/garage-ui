@@ -1,6 +1,6 @@
 .mn {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1fr;
   gap: var(--space-6);
   align-items: start;
 }
@@ -175,12 +175,6 @@
 
   &.is-kept {
     color: #0f8a2a;
-  }
-}
-
-@media (max-width: 1024px) {
-  .mn {
-    grid-template-columns: 1fr;
   }
 }
 
