@@ -7,7 +7,6 @@
 .mp__card {
   display: flex;
   flex-direction: column;
-  max-width: 900px;
 }
 
 .mp__pad {
@@ -88,6 +87,7 @@
 
 .mp__signature {
   flex: 1;
+  max-width: 480px;
   min-width: 0;
   font-size: 14px;
   line-height: 1.5;
@@ -104,6 +104,7 @@
 
 .mp__btn {
   flex: none;
+  margin-left: auto;
 }
 
 @media (max-width: 640px) {

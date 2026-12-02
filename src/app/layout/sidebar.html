@@ -8,7 +8,7 @@
         <li>
           <a
             class="sb__link"
-            [routerLink]="['/', entry.item.path]"
+            [routerLink]="'/' + entry.item.path"
             routerLinkActive="is-active"
             [appTooltip]="collapsed() ? (entry.item.labelKey | translate) : null"
           >
@@ -37,7 +37,7 @@
                 <li>
                   <a
                     class="sb__kid"
-                    [routerLink]="['/', child.path]"
+                    [routerLink]="'/' + child.path"
                     routerLinkActive="is-active"
                     [attr.tabindex]="isOpen(entry.group) ? null : -1"
                     [appTooltip]="collapsed() ? (child.labelKey | translate) : null"
