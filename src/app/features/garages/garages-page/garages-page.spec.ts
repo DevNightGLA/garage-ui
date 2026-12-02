@@ -317,6 +317,136 @@ describe('GaragesPage', () => {
       expect(root.querySelector('app-garage-form')).toBeNull();
     });
 
+    /** Filtre cliqué (0 Loué, 1 Libre, 2 Indisponible, 3 Tous) puis liste servie, avant d'ouvrir la fiche. */
+    const showFilter = async (index: number, rows: GarageDTO[]) => {
+      await click(root.querySelectorAll('.fb__btn')[index]);
+      http.expectOne(isList).flush(pageOf(rows));
+      await settle();
+    };
+    /** Crée un garage (numéro proposé G13, loyer 80 €) et répond à la création avec `saved`. */
+    const createGarage = async (saved: GarageDTO) => {
+      await click(root.querySelector('[dtToolbarEnd]'));
+      http.expectOne('/api/garages/prochain-numero').flush({ numero: 'G13' });
+      await settle();
+      type(field('loyerMontant'), '80');
+      type(root.querySelector<HTMLInputElement>('app-date-input input')!, '01112026');
+      submit();
+      http.expectOne((r) => r.method === 'POST' && r.url === '/api/garages').flush(saved);
+      render();
+    };
+    const created = libre({ id: 13, numero: 'G13' });
+
+    it('une création bascule sur « Libre », page 1 : le nouveau garage y apparaît', async () => {
+      await open('GESTIONNAIRE', [garage(), libre()], 25);
+      await showFilter(0, [garage()]);
+      await createGarage(created);
+      const list = http.expectOne(isList);
+      expect(list.request.params.get('statut')).toBe('LIBRE');
+      expect(list.request.params.get('page')).toBe('0');
+      list.flush(pageOf([created]));
+      http.expectOne(isCounters).flush({ ...COMPTEURS, LIBRE: 7, TOUS: 12 });
+      await settle();
+      expect(text(root.querySelector('.fb__btn.is-active'))).toBe('Libre (7)');
+      expect(rowsText()).toHaveLength(1);
+      expect(rowsText()[0]).toContain('G13');
+      expect(root.querySelector('app-garage-form')).toBeNull();
+    });
+
+    it('une création d\'un garage indisponible depuis « Libre » bascule sur « Indisponible »', async () => {
+      await open('GESTIONNAIRE');
+      await showFilter(1, [libre()]);
+      await createGarage(libre({ id: 13, numero: 'G13', statut: 'INDISPONIBLE', statutModifiable: 'INDISPONIBLE' }));
+      const list = http.expectOne(isList);
+      expect(list.request.params.get('statut')).toBe('INDISPONIBLE');
+      list.flush(pageOf([created]));
+      http.expectOne(isCounters).flush({ ...COMPTEURS, INDISPONIBLE: 2, TOUS: 12 });
+      await settle();
+      expect(text(root.querySelector('.fb__btn.is-active'))).toBe('Indisponible (2)');
+    });
+
+    it('une création depuis « Libre » d\'un garage libre recharge la liste sans changer de filtre', async () => {
+      await open('GESTIONNAIRE');
+      await showFilter(1, [libre()]);
+      await createGarage(created);
+      const list = http.expectOne(isList);
+      expect(list.request.params.get('statut')).toBe('LIBRE');
+      list.flush(pageOf([libre(), created]));
+      http.expectOne(isCounters).flush({ ...COMPTEURS, LIBRE: 7, TOUS: 12 });
+      await settle();
+      expect(text(root.querySelector('.fb__btn.is-active'))).toBe('Libre (7)');
+      expect(rowsText()).toHaveLength(2);
+    });
+
+    it('une création depuis « Tous » reste sur « Tous »', async () => {
+      await open('GESTIONNAIRE');
+      await createGarage(created);
+      const list = http.expectOne(isList);
+      expect(list.request.params.has('statut')).toBe(false);
+      list.flush(pageOf([garage(), libre(), created]));
+      http.expectOne(isCounters).flush({ ...COMPTEURS, LIBRE: 7, TOUS: 12 });
+      await settle();
+      expect(text(root.querySelector('.fb__btn.is-active'))).toBe('Tous (12)');
+    });
+
+    it('une création abandonne la recherche en cours, qui pourrait masquer le nouveau garage', async () => {
+      await open('GESTIONNAIRE');
+      const search = root.querySelector<HTMLInputElement>('app-search-input input')!;
+      search.value = 'dupont';
+      search.dispatchEvent(new Event('input'));
+      search.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+      render();
+      http.expectOne(isList).flush(pageOf([garage()]));
+      http.expectOne(isCounters).flush(COMPTEURS);
+      await settle();
+
+      await createGarage(created);
+      const list = http.expectOne(isList);
+      expect(list.request.params.has('q')).toBe(false);
+      list.flush(pageOf([garage(), libre(), created]));
+      const counters = http.expectOne(isCounters);
+      expect(counters.request.params.has('q')).toBe(false);
+      counters.flush({ ...COMPTEURS, LIBRE: 7, TOUS: 12 });
+      await settle();
+      expect(root.querySelector<HTMLInputElement>('app-search-input input')!.value).toBe('');
+    });
+
+    it('l\'interrupteur « Disponible à la location » désactivé depuis « Libre » bascule sur « Indisponible »', async () => {
+      await open('GESTIONNAIRE');
+      await showFilter(1, [libre()]);
+      await click(root.querySelector('tbody tr .actions .icon-btn'));
+      const select = root.querySelector<HTMLSelectElement>('app-garage-form select')!;
+      select.value = 'INDISPONIBLE';
+      select.dispatchEvent(new Event('change'));
+      render();
+      submit();
+      http
+        .expectOne((r) => r.method === 'PUT' && r.url === '/api/garages/2')
+        .flush(libre({ statut: 'INDISPONIBLE', statutModifiable: 'INDISPONIBLE' }));
+      render();
+      const list = http.expectOne(isList);
+      expect(list.request.params.get('statut')).toBe('INDISPONIBLE');
+      list.flush(pageOf([libre({ statut: 'INDISPONIBLE', statutModifiable: 'INDISPONIBLE' })]));
+      http.expectOne(isCounters).flush({ ...COMPTEURS, LIBRE: 5, INDISPONIBLE: 2 });
+      await settle();
+      expect(text(root.querySelector('.fb__btn.is-active'))).toBe('Indisponible (2)');
+    });
+
+    it('une modification qui ne change pas le statut garde le filtre et la page', async () => {
+      await open('GESTIONNAIRE');
+      await showFilter(1, [libre()]);
+      await click(root.querySelector('tbody tr .actions .icon-btn'));
+      type(field('nbClesTotal'), '4');
+      submit();
+      http.expectOne((r) => r.method === 'PUT').flush(libre());
+      render();
+      const list = http.expectOne(isList);
+      expect(list.request.params.get('statut')).toBe('LIBRE');
+      list.flush(pageOf([libre()]));
+      http.expectOne(isCounters).flush(COMPTEURS);
+      await settle();
+      expect(text(root.querySelector('.fb__btn.is-active'))).toBe('Libre (6)');
+    });
+
     it('surligne ensemble les champs obligatoires vides sans rien envoyer', async () => {
       await open('GESTIONNAIRE');
       await click(root.querySelector('[dtToolbarEnd]'));

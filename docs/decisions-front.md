@@ -77,6 +77,21 @@ sinon il ne change pas. Concerne : tous les « Enregistrer », Se connecter, Env
 la page Maintenance et le bouton de confirmation (`Confirm [pending]`), y compris les suppressions de garage, locataire, location, loyer et remarque (la fenêtre
 reste ouverte jusqu'à la réponse). Boutons d'icône seule : Rouvrir une remarque, Annuler un versement, Réactiver un compte.
 
+## Après une création ou une modification (02/12/2026, repris concept par concept)
+
+La liste doit montrer l'élément enregistré, sans que l'utilisateur ait à chercher son onglet. Règle commune : si le statut renvoyé par l'API n'est
+pas celui du filtre affiché, la liste bascule sur le filtre du nouveau statut, revient à la page 1 et abandonne la recherche qui pourrait masquer l'élément.
+
+| Concept | Sources | Choix retenu |
+| --- | --- | --- |
+| Locataires, création | RG-LOCT-10 : un locataire créé n'a aucune location ; rien dans les règles sur l'onglet affiché | Bascule sur « Sans location » ; depuis « Tous », on reste sur « Tous ». Une modification ne change pas le statut : filtre et recherche restent |
+| Locations, création | RG-LOC-15 : « La liste bascule automatiquement sur le filtre correspondant » | Idem ; la recherche en cours est en plus abandonnée |
+| Locations, modification | RG-LOC-25 : la date de fin passée ou du jour termine la location (la règle ne cite que la modification d'une location à venir pour le filtre) | Une location active clôturée fait basculer sur « Terminées », dont la période de fin est effacée. Une date de fin future ne change pas le statut : « Actives » se recharge |
+| Garages, création et modification | RG-GAR-10 : statut initial Libre ou Indisponible ; RG-GAR-03 : l'interrupteur « Disponible à la location » bascule Libre / Indisponible ; rien sur l'onglet affiché | Un garage créé, ou dont l'interrupteur change, fait basculer sur le filtre de son statut (Libre ou Indisponible) ; depuis « Tous », on reste sur « Tous ». Un garage loué garde son statut verrouillé : filtre et recherche restent |
+| Utilisateurs, création et modification | RG-USR : un compte créé est actif ; rien sur l'onglet ni sur la carte de profil affichés | Un compte créé fait basculer sur « Actifs » (depuis « Désactivés ») et sur la carte de son profil (si une autre est sélectionnée) ; « Tous » et l'absence de carte restent. Un changement de profil fait basculer sur la carte du nouveau profil. La liste est mise à jour sous la fenêtre du mot de passe temporaire. Désactiver, réactiver, réinitialiser et supprimer ne changent pas l'onglet : le compte quitte la liste, comme dans une file de travail |
+| Paiements, paiement d'une ligne | RG-PAI-11 : un paiement fait passer la ligne à Partiel ou Payé ; rien sur l'onglet affiché | La liste bascule sur le filtre du statut renvoyé (À payer → Payé ou Partiel), page 1 ; depuis « Tous », ou si le statut ne change pas (Partiel → Partiel), elle reste et garde sa page. La recherche reste : la ligne y répondait déjà. Coût : enchaîner plusieurs paiements depuis « À payer » oblige à revenir sur l'onglet. L'annulation d'un versement (fenêtre du détail, qui reste ouverte) ne fait pas basculer la liste |
+| Avis de loyer et relances, envoi et contact manuel | Maquette : l'écran reste sur l'onglet « À envoyer » / « À relancer » | Après un envoi groupé (au moins un message parti) ou un contact manuel (« Marquer comme informé / relancé »), la liste bascule sur « Envoyés » / « Relancés », page 1 ; un envoi qui ne part pour personne recharge seulement. La recherche reste. Même coût que Paiements pour qui traite les lignes une à une |
+
 ## Corrections faites en passant
 
 - Un clic dans l'éditeur riche (fenêtre des remarques) activait le bouton Gras : le champ était dans un `<label>`. Corrigé par `FormField [group]`.

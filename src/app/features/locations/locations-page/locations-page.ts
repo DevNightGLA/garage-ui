@@ -173,17 +173,29 @@ export class LocationsPage {
   }
 
   /**
-   * Une location créée, ou une location à venir dont le début change, peut changer de statut :
-   * la liste bascule alors sur le filtre correspondant (RG-LOC-15 et 25).
+   * La liste suit la location enregistrée (RG-LOC-15 et 25). Une fiche s'ouvre depuis une ligne du filtre affiché :
+   * si le statut renvoyé est un autre, la location a changé de filtre (début déplacé d'une location à venir, date de
+   * fin passée d'une location active) et la liste bascule sur le sien. Une création revient à la page 1. Dans les deux
+   * cas, la recherche (et la période de fin pour « Terminées ») qui pourraient masquer la location sont abandonnées.
    */
   protected formSaved(saved: LocationDTO): void {
-    const previous = this.form()?.location ?? null;
+    const created = this.form()?.location === null;
     this.form.set(null);
-    if ((previous === null || previous.statut === 'A_VENIR') && saved.statut !== this.filter()) {
-      this.setFilter(saved.statut);
-      this.counters.reload();
-    } else {
+    const moved = saved.statut !== this.filter();
+    const searchCleared = this.search() !== '';
+    if ((!created && !moved) || (!moved && !searchCleared && this.page() === 0)) {
       this.refresh();
+      return;
+    }
+    if (moved && saved.statut === 'TERMINEE') {
+      this.clearPeriod();
+    }
+    this.filter.set(saved.statut);
+    this.search.set('');
+    this.page.set(0);
+    // La liste se recharge d'elle-même (ses paramètres changent) ; les compteurs seulement si la recherche change.
+    if (!searchCleared) {
+      this.counters.reload();
     }
   }
 

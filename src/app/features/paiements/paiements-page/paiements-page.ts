@@ -166,9 +166,21 @@ export class PaiementsPage {
     this.payment.set({ paiement, type });
   }
 
-  protected paymentSaved(): void {
+  /**
+   * La liste suit la ligne payée : un paiement la fait passer à Partiel ou Payé (RG-PAI-11). Si le statut renvoyé
+   * n'est pas celui du filtre affiché, la liste bascule sur le sien et revient à la page 1 ; « Tous » montre déjà la
+   * ligne. La recherche reste : la ligne y répondait déjà.
+   */
+  protected paymentSaved(saved: PaiementDTO): void {
     this.payment.set(null);
-    this.refresh();
+    if (this.filter() !== 'TOUS' && saved.statut !== this.filter()) {
+      this.filter.set(saved.statut);
+      this.page.set(0);
+      // La liste se recharge d'elle-même (ses paramètres changent) ; la synthèse (encaissé, compteurs) ne dépend pas du filtre.
+      this.summary.reload();
+    } else {
+      this.refresh();
+    }
   }
 
   protected refresh(): void {

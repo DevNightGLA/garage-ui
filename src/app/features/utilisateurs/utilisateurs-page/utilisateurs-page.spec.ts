@@ -251,6 +251,150 @@ describe('UtilisateursPage', () => {
     expect(text(root.querySelector('app-temp-password-dialog')!)).toContain('Testeur Zoé');
   });
 
+  describe('après un enregistrement, la liste suit le compte', () => {
+    const NEW = user({ id: 9, nom: 'Testeur', prenom: 'Zoé', login: 'zoe.t', role: 'CONSULTANT' });
+    const COUNTERS_AFTER = { ...COUNTERS, ACTIFS: 4, TOUS: 5, CONSULTANT: 2 };
+    const active = () => text(root.querySelector('.fb__btn.is-active')!);
+    const cards = () => Array.from(root.querySelectorAll<HTMLButtonElement>('.up__card'));
+    const chooseRole = (label: string) =>
+      Array.from(root.querySelectorAll<HTMLButtonElement>('.uf__role')).find((b) => text(b).startsWith(label))!.click();
+
+    /** Crée un compte Consultant par les quatre étapes et répond à la création avec `saved`. */
+    const createAccount = async (saved: UtilisateurDTO) => {
+      button(root, 'Nouvel utilisateur').click();
+      await settle();
+      await type('nom', 'Testeur');
+      await type('prenom', 'Zoé');
+      await next();
+      await type('email', 'zoe@example.com');
+      await type('login', 'zoe.t');
+      await next();
+      chooseRole('Consultant');
+      await settle();
+      await next();
+      await next();
+      http
+        .expectOne((r) => r.url === '/api/utilisateurs' && r.method === 'POST')
+        .flush({ utilisateur: saved, motDePasseTemporaire: 'abcDEF234567' });
+      await settle();
+    };
+    const showCard = async (index: number, content: UtilisateurDTO[]) => {
+      cards()[index].click();
+      await settle();
+      http.expectOne(isList).flush(pageOf(content));
+      await settle();
+    };
+    const openEdit = async (index: number) => {
+      action(rows()[index], 'Modifier')!.click();
+      await settle();
+    };
+
+    it('une création depuis « Désactivés » bascule sur « Actifs », page 1, sous la fenêtre du mot de passe', async () => {
+      await open();
+      button(root, 'Désactivés (1)').click();
+      await settle();
+      http.expectOne(isList).flush(pageOf([USERS[2]]));
+      await settle();
+
+      await createAccount(NEW);
+      const list = http.expectOne(isList);
+      expect(list.request.params.get('statut')).toBe('ACTIFS');
+      expect(list.request.params.get('page')).toBe('0');
+      list.flush(pageOf([NEW]));
+      http.expectOne('/api/utilisateurs/compteurs').flush(COUNTERS_AFTER);
+      await settle();
+      expect(active()).toBe('Actifs (4)');
+      expect(rows()).toHaveLength(1);
+      expect(text(root.querySelector('app-temp-password-dialog')!)).toContain('Compte créé');
+    });
+
+    it('une création bascule sur la carte du profil créé quand une autre carte est sélectionnée', async () => {
+      await open();
+      await showCard(0, [USERS[1]]);
+
+      await createAccount(NEW);
+      const list = http.expectOne(isList);
+      expect(list.request.params.get('role')).toBe('CONSULTANT');
+      list.flush(pageOf([NEW]));
+      http.expectOne('/api/utilisateurs/compteurs').flush(COUNTERS_AFTER);
+      await settle();
+      expect(cards().map((card) => card.getAttribute('aria-pressed'))).toEqual(['false', 'false', 'false', 'true']);
+    });
+
+    it('une création depuis « Tous » reste sur « Tous »', async () => {
+      await open();
+      button(root, 'Tous (4)').click();
+      await settle();
+      http.expectOne(isList).flush(pageOf(USERS));
+      await settle();
+
+      await createAccount(NEW);
+      const list = http.expectOne(isList);
+      expect(list.request.params.has('statut')).toBe(false);
+      list.flush(pageOf([...USERS, NEW]));
+      http.expectOne('/api/utilisateurs/compteurs').flush(COUNTERS_AFTER);
+      await settle();
+      expect(active()).toBe('Tous (5)');
+    });
+
+    it('une création abandonne la recherche en cours, qui pourrait masquer le nouveau compte', async () => {
+      await open();
+      const search = root.querySelector<HTMLInputElement>('app-search-input input')!;
+      search.value = 'verhaegen';
+      search.dispatchEvent(new Event('input'));
+      search.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+      await settle();
+      http.expectOne(isList).flush(pageOf([USERS[1]]));
+      await settle();
+
+      await createAccount(NEW);
+      const list = http.expectOne(isList);
+      expect(list.request.params.has('q')).toBe(false);
+      list.flush(pageOf([NEW]));
+      http.expectOne('/api/utilisateurs/compteurs').flush(COUNTERS_AFTER);
+      await settle();
+      expect(root.querySelector<HTMLInputElement>('app-search-input input')!.value).toBe('');
+    });
+
+    it('un changement de profil depuis une carte bascule sur la carte du nouveau profil', async () => {
+      await open();
+      await showCard(1, [USERS[0]]);
+
+      await openEdit(0);
+      chooseRole('Consultant');
+      await settle();
+      await next();
+      const put = http.expectOne('/api/utilisateurs/2');
+      expect(put.request.body.role).toBe('CONSULTANT');
+      put.flush(user({ role: 'CONSULTANT' }));
+      await settle();
+      const list = http.expectOne(isList);
+      expect(list.request.params.get('role')).toBe('CONSULTANT');
+      list.flush(pageOf([user({ role: 'CONSULTANT' })]));
+      http.expectOne('/api/utilisateurs/compteurs').flush(COUNTERS);
+      await settle();
+      expect(cards().map((card) => card.getAttribute('aria-pressed'))).toEqual(['false', 'false', 'false', 'true']);
+    });
+
+    it('une modification qui garde le profil garde la carte, l\'onglet et la recherche', async () => {
+      await open();
+      await showCard(1, [USERS[0]]);
+
+      await openEdit(0);
+      await type('prenom', 'Bruno-Marie');
+      await next();
+      http.expectOne('/api/utilisateurs/2').flush(user({ prenom: 'Bruno-Marie' }));
+      await settle();
+      const list = http.expectOne(isList);
+      expect(list.request.params.get('role')).toBe('GESTIONNAIRE');
+      expect(list.request.params.get('statut')).toBe('ACTIFS');
+      list.flush(pageOf([user({ prenom: 'Bruno-Marie' })]));
+      http.expectOne('/api/utilisateurs/compteurs').flush(COUNTERS);
+      await settle();
+      expect(cards().map((card) => card.getAttribute('aria-pressed'))).toEqual(['false', 'true', 'false', 'false']);
+    });
+  });
+
   it('création : un login déjà pris ramène à l\'étape Connexion avec le message', async () => {
     await open();
     button(root, 'Nouvel utilisateur').click();

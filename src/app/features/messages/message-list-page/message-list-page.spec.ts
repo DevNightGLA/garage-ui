@@ -176,11 +176,56 @@ describe('MessageListPage', () => {
     await settle();
     expect(root.querySelector('app-modal')).toBeNull();
     expect(toasts.current()?.text).toBe('2 relances envoyées avec succès');
-    http.expectOne(filtre('/api/messages/relances', 'A_RELANCER')).flush(pageOf([]));
+    // Les lignes envoyées quittent « À relancer » : la liste bascule sur « Relancés », page 1.
+    const done = http.expectOne(filtre('/api/messages/relances', 'RELANCES'));
+    expect(done.request.params.get('page')).toBe('0');
+    done.flush(
+      pageOf([
+        relance({ relanceId: 3, statut: 'RELANCE', moyen: 'EMAIL', dateRelance: '2026-10-25' }),
+        relance({ relanceId: 4, echeanceId: 11, locataire: 'Peeters Jan', statut: 'RELANCE', moyen: 'EMAIL', dateRelance: '2026-10-25' }),
+      ]),
+    );
     http.expectOne(all('/api/messages/relances', 'A_RELANCER')).flush(pageOf([]));
     http.expectOne('/api/messages/relances/compteurs').flush({ A_RELANCER: 0, RELANCES: 3 });
     await settle();
-    expect(text(root.querySelector('tbody')!)).toContain('Aucun impayé à relancer.');
+    expect(text(root.querySelector('.fb__btn.is-active')!)).toBe('Relancés (3)');
+    expect(text(root.querySelector('tbody')!)).toContain('par e-mail · le 25/10/2026');
+    expect(checkboxes()).toHaveLength(0);
+  });
+
+  it('un envoi qui ne part pour personne recharge « À relancer » sans changer d\'onglet', async () => {
+    await openRelances([relance()]);
+    sendButton()!.click();
+    await settle();
+    Array.from(root.querySelectorAll<HTMLButtonElement>('app-modal button')).find((b) => text(b) === 'Envoyer')!.click();
+    http.expectOne('/api/messages/relances/envoi').flush({ envoyes: 0, sansEmail: 1, destinataires: [] });
+    await settle();
+    http.expectOne(filtre('/api/messages/relances', 'A_RELANCER')).flush(pageOf([relance()]));
+    http.expectOne(all('/api/messages/relances', 'A_RELANCER')).flush(pageOf([relance()]));
+    http.expectOne('/api/messages/relances/compteurs').flush({ A_RELANCER: 1, RELANCES: 1 });
+    await settle();
+    expect(text(root.querySelector('.fb__btn.is-active')!)).toBe('À relancer (1)');
+  });
+
+  it('« Marquer comme relancé » fait basculer sur « Relancés », page 1', async () => {
+    await openRelances([relance()]);
+    root.querySelector<HTMLButtonElement>('[aria-label="Marquer comme relancé (téléphone, courrier, oral)"]')!.click();
+    await settle();
+    root.querySelector<HTMLButtonElement>('app-contact-dialog button[type="submit"]')!.click();
+    await settle();
+    const post = http.expectOne('/api/messages/relances/manuelle');
+    expect(post.request.body.echeanceId).toBe(10);
+    post.flush({});
+    await settle();
+    expect(TestBed.inject(ToastService).current()?.text).toBe('Relance enregistrée avec succès');
+    const done = http.expectOne(filtre('/api/messages/relances', 'RELANCES'));
+    expect(done.request.params.get('page')).toBe('0');
+    done.flush(pageOf([relance({ relanceId: 3, statut: 'RELANCE', moyen: 'TELEPHONE', dateRelance: '2026-10-25' })]));
+    http.expectOne(all('/api/messages/relances', 'A_RELANCER')).flush(pageOf([]));
+    http.expectOne('/api/messages/relances/compteurs').flush({ A_RELANCER: 0, RELANCES: 2 });
+    await settle();
+    expect(text(root.querySelector('.fb__btn.is-active')!)).toBe('Relancés (2)');
+    expect(text(root.querySelector('tbody')!)).toContain('par téléphone · le 25/10/2026');
   });
 
   it('une erreur d\'envoi reste dans la fenêtre', async () => {
@@ -245,11 +290,15 @@ describe('MessageListPage', () => {
     expect(send.request.body).toEqual({ lignes: [{ locationId: 2, loyerGarageId: 5 }] });
     send.flush({ envoyes: 1, sansEmail: 0, destinataires: ['luc.martin@example.com'] });
     await settle();
-    http.expectOne(filtre('/api/messages/avis', 'A_ENVOYER')).flush(pageOf([]));
+    // L'avis envoyé quitte « À envoyer » : la liste bascule sur « Envoyés ».
+    http
+      .expectOne(filtre('/api/messages/avis', 'ENVOYES'))
+      .flush(pageOf([avis({ avisId: 7, statut: 'ENVOYE', moyen: 'EMAIL', dateEnvoi: '2026-10-25' })]));
     http.expectOne(all('/api/messages/avis', 'A_ENVOYER')).flush(pageOf([]));
     http.expectOne('/api/messages/avis/compteurs').flush({ A_ENVOYER: 0, ENVOYES: 1 });
     await settle();
-    expect(text(root.querySelector('tbody')!)).toContain('Aucun avis à envoyer.');
+    expect(text(root.querySelector('.fb__btn.is-active')!)).toBe('Envoyés (1)');
+    expect(text(root.querySelector('tbody')!)).toContain('par e-mail · le 25/10/2026');
   });
 
   it('consultation seule (sans droit a) : ni cases, ni envoi, ni contact', async () => {

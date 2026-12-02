@@ -101,7 +101,7 @@
   <app-locataire-form
     [locataire]="current.locataire"
     [readOnly]="droits.isReadOnly()"
-    (saved)="formSaved()"
+    (saved)="formSaved($event)"
     (closed)="form.set(null)"
   />
 }

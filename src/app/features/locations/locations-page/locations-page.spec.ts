@@ -415,8 +415,18 @@ describe('LocationsPage', () => {
     const tenantRows = [locataire(), locataireAVenir(), locataireAncien()];
 
     /** Ouvre la fiche et répond aux garages libres, aux locataires et aux conditions du premier garage. */
-    const openCreation = async (garages: GarageDTO[] = [G12, G14]) => {
+    const openCreation = async (garages: GarageDTO[] = [G12, G14], searched = '') => {
       await open('GESTIONNAIRE');
+      if (searched) {
+        const search = root.querySelector<HTMLInputElement>('app-search-input input')!;
+        search.value = searched;
+        search.dispatchEvent(new Event('input'));
+        search.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+        render();
+        http.expectOne(isList).flush(pageOf([location()]));
+        http.expectOne(isCounters).flush(COMPTEURS_LOCATIONS);
+        await settle();
+      }
       click(root.querySelector('[dtToolbarEnd]'));
       http.expectOne(isFreeGarages).flush(pageOf(garages, garages.length, 0, 100));
       http.expectOne(isTenants).flush(pageOf(tenantRows, 13, 0, 5));
@@ -490,6 +500,23 @@ describe('LocationsPage', () => {
       http.expectOne((r) => isList(r) && r.params.get('statut') === 'A_VENIR').flush(pageOf([locationAVenir()]));
       http.expectOne(isCounters).flush(COMPTEURS_LOCATIONS);
       await settle();
+      expect(text(root.querySelector('.fb__btn.is-active'))).toBe('À venir (1)');
+    });
+
+    it('une création abandonne la recherche en cours, qui pourrait masquer la nouvelle location', async () => {
+      await openCreation([G12, G14], 'dupont');
+      chooseTenant(1);
+      submit();
+      http.expectOne((r) => r.method === 'POST').flush(locationAVenir());
+      render();
+      const list = http.expectOne((r) => isList(r) && r.params.get('statut') === 'A_VENIR');
+      expect(list.request.params.has('q')).toBe(false);
+      list.flush(pageOf([locationAVenir()]));
+      const counters = http.expectOne(isCounters);
+      expect(counters.request.params.has('q')).toBe(false);
+      counters.flush(COMPTEURS_LOCATIONS);
+      await settle();
+      expect(root.querySelector<HTMLInputElement>('app-search-input input')!.value).toBe('');
       expect(text(root.querySelector('.fb__btn.is-active'))).toBe('À venir (1)');
     });
 
@@ -658,16 +685,61 @@ describe('LocationsPage', () => {
       expect(text(root.querySelector('.fb__btn.is-active'))).toBe('Actives (7)');
     });
 
-    it('une location active clôturée reste dans le filtre affiché, qui se recharge', async () => {
-      await open('GESTIONNAIRE', [location()]);
+    const closeActive = (end: string) => {
       click(root.querySelector('tbody tr .actions .icon-btn'));
       const dates = root.querySelectorAll<HTMLInputElement>('app-location-form app-date-input input');
-      dates[1].value = '30092026';
+      dates[1].value = end;
       dates[1].dispatchEvent(new Event('input'));
       render();
       submit();
+    };
+
+    it('une date de fin passée termine la location active : la liste bascule sur « Terminées »', async () => {
+      await open('GESTIONNAIRE', [location()]);
+      closeActive('30092026');
       http.expectOne((r) => r.method === 'PUT').flush(location({ statut: 'TERMINEE', dateFin: '2026-09-30' }));
-      await flushReload([]);
+      render();
+      const list = http.expectOne((r) => isList(r) && r.params.get('statut') === 'TERMINEE');
+      expect(list.request.params.get('page')).toBe('0');
+      list.flush(pageOf([locationTerminee({ dateFin: '2026-09-30' })]));
+      http.expectOne(isCounters).flush({ ...COMPTEURS_LOCATIONS, ACTIVE: 6, TERMINEE: 3 });
+      await settle();
+      expect(text(root.querySelector('.fb__btn.is-active'))).toBe('Terminées (3)');
+      expect(rowsText()).toHaveLength(1);
+      expect(root.querySelector('app-location-form')).toBeNull();
+    });
+
+    it('la période de fin déjà saisie est effacée pour que la location terminée y apparaisse', async () => {
+      await open('GESTIONNAIRE', [location()]);
+      click(root.querySelectorAll('.fb__btn')[2]);
+      http.expectOne((r) => isList(r) && r.params.get('statut') === 'TERMINEE').flush(pageOf([locationTerminee()]));
+      await settle();
+      const from = root.querySelector<HTMLInputElement>('.periode app-date-input input')!;
+      from.value = '01012025';
+      from.dispatchEvent(new Event('input'));
+      render();
+      http.expectOne((r) => isList(r) && r.params.get('finDu') === '2025-01-01').flush(pageOf([locationTerminee()]));
+      await settle();
+      click(root.querySelectorAll('.fb__btn')[0]);
+      http.expectOne((r) => isList(r) && r.params.get('statut') === 'ACTIVE').flush(pageOf([location()]));
+      await settle();
+
+      closeActive('30092026');
+      http.expectOne((r) => r.method === 'PUT').flush(location({ statut: 'TERMINEE', dateFin: '2026-09-30' }));
+      render();
+      const list = http.expectOne((r) => isList(r) && r.params.get('statut') === 'TERMINEE');
+      expect(list.request.params.has('finDu')).toBe(false);
+      list.flush(pageOf([locationTerminee({ dateFin: '2026-09-30' })]));
+      http.expectOne(isCounters).flush(COMPTEURS_LOCATIONS);
+      await settle();
+      expect(root.querySelector<HTMLInputElement>('.periode app-date-input input')!.value).toBe('');
+    });
+
+    it('une date de fin future garde la location active : la liste se recharge sur « Actives »', async () => {
+      await open('GESTIONNAIRE', [location()]);
+      closeActive('31122026');
+      http.expectOne((r) => r.method === 'PUT').flush(location({ dateFin: '2026-12-31' }));
+      await flushReload([location({ dateFin: '2026-12-31' })]);
       expect(text(root.querySelector('.fb__btn.is-active'))).toBe('Actives (7)');
     });
 

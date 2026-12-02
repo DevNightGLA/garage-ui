@@ -158,7 +158,7 @@
 </app-data-table>
 
 @if (form(); as current) {
-  <app-utilisateur-form [utilisateur]="current.user" [readOnly]="droits.isReadOnly()" (created)="created($event)" (saved)="saved()" (closed)="form.set(null)" />
+  <app-utilisateur-form [utilisateur]="current.user" [readOnly]="droits.isReadOnly()" (created)="created($event)" (saved)="saved($event)" (closed)="form.set(null)" />
 }
 
 @if (password(); as current) {

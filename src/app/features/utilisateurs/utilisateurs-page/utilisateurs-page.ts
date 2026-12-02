@@ -212,13 +212,40 @@ export class UtilisateursPage {
     this.form.set(null);
     this.password.set({ result, created: true });
     this.toasts.show(this.translate.instant('utilisateurs.enregistre'));
-    this.refresh();
+    this.follow(result.utilisateur, true);
   }
 
-  protected saved(): void {
+  protected saved(saved: UtilisateurDTO): void {
     this.form.set(null);
     this.toasts.show(this.translate.instant('utilisateurs.enregistre'));
-    this.refresh();
+    this.follow(saved, false);
+  }
+
+  /**
+   * La liste suit le compte enregistré. Un compte créé est actif ; une modification peut changer son profil. Si le statut
+   * ou le profil renvoyés ne sont pas ceux du filtre affiché (onglet Actifs ou Désactivés, carte de profil), la liste
+   * bascule sur les siens ; « Tous » et l'absence de carte montrent déjà le compte. Une création revient à la page 1.
+   * Dans les deux cas, la recherche qui pourrait masquer le compte est abandonnée. La fenêtre du mot de passe
+   * temporaire s'ouvre par-dessus : la liste est déjà à jour quand on la ferme.
+   */
+  private follow(saved: UtilisateurDTO, created: boolean): void {
+    const statutMoved = this.statut() !== 'TOUS' && (this.statut() === 'ACTIFS') !== saved.actif;
+    const roleMoved = this.role() !== null && this.role() !== saved.role;
+    const moved = statutMoved || roleMoved;
+    if ((!created && !moved) || (!moved && this.search() === '' && this.page() === 0)) {
+      this.refresh();
+      return;
+    }
+    if (statutMoved) {
+      this.statut.set(saved.actif ? 'ACTIFS' : 'DESACTIVES');
+    }
+    if (roleMoved) {
+      this.role.set(saved.role);
+    }
+    this.search.set('');
+    this.page.set(0);
+    // La liste se recharge d'elle-même (ses paramètres changent) ; les compteurs, eux, ne dépendent d'aucun filtre.
+    this.counters.reload();
   }
 
   protected ask(kind: 'reset' | 'deactivate' | 'delete', user: UtilisateurDTO): void {

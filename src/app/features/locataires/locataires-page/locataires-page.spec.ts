@@ -373,6 +373,105 @@ describe('LocatairesPage', () => {
       expect(root.querySelector('app-locataire-form')).toBeNull();
     });
 
+    /** Répond à la création puis, sans autre rendu, laisse le test lire la requête de liste qui suit. */
+    const createFromScratch = () => {
+      click(root.querySelector('[dtToolbarEnd]'));
+      fillRequired();
+      submit();
+      http.expectOne((r) => r.method === 'POST' && r.url === '/api/locataires').flush(locataireSansLocation({ nom: 'Dupont', prenom: 'Marie' }));
+      render();
+    };
+
+    it('une création bascule sur « Sans location », page 1 : le nouveau locataire y apparaît', async () => {
+      await open('GESTIONNAIRE', [locataire(), locataireAJour()], 25);
+      click(root.querySelectorAll('.pg__btn')[2]);
+      http.expectOne((r) => isList(r) && r.params.get('page') === '1').flush(pageOf([locataire()], 25, 1));
+      await settle();
+
+      createFromScratch();
+      const list = http.expectOne(isList);
+      expect(list.request.params.get('statut')).toBe('SANS_LOCATION');
+      expect(list.request.params.get('page')).toBe('0');
+      list.flush(pageOf([locataireSansLocation({ nom: 'Dupont', prenom: 'Marie' })]));
+      http.expectOne(isCounters).flush({ ...COMPTEURS_LOCATAIRES, SANS_LOCATION: 2 });
+      await settle();
+
+      expect(text(root.querySelector('.fb__btn.is-active'))).toBe('Sans location (2)');
+      expect(rowsText()).toHaveLength(1);
+      expect(rowsText()[0]).toContain('Marie Dupont');
+      expect(root.querySelector('app-locataire-form')).toBeNull();
+    });
+
+    it('une création depuis « Sans location » recharge la liste sans changer de filtre', async () => {
+      await open('GESTIONNAIRE');
+      click(root.querySelectorAll('.fb__btn')[3]);
+      http.expectOne(isList).flush(pageOf([locataireSansLocation()]));
+      await settle();
+
+      createFromScratch();
+      const list = http.expectOne(isList);
+      expect(list.request.params.get('statut')).toBe('SANS_LOCATION');
+      list.flush(pageOf([locataireSansLocation(), locataireSansLocation({ id: 6, nom: 'Dupont', prenom: 'Marie' })]));
+      http.expectOne(isCounters).flush({ ...COMPTEURS_LOCATAIRES, SANS_LOCATION: 2 });
+      await settle();
+      expect(text(root.querySelector('.fb__btn.is-active'))).toBe('Sans location (2)');
+      expect(rowsText()).toHaveLength(2);
+    });
+
+    it('une création depuis « Tous » reste sur « Tous »', async () => {
+      await open('GESTIONNAIRE');
+      click(root.querySelectorAll('.fb__btn')[4]);
+      http.expectOne(isList).flush(pageOf([locataire()]));
+      await settle();
+
+      createFromScratch();
+      const list = http.expectOne(isList);
+      expect(list.request.params.has('statut')).toBe(false);
+      list.flush(pageOf([locataire(), locataireSansLocation({ nom: 'Dupont', prenom: 'Marie' })]));
+      http.expectOne(isCounters).flush({ ...COMPTEURS_LOCATAIRES, SANS_LOCATION: 2, TOUS: 11 });
+      await settle();
+      expect(text(root.querySelector('.fb__btn.is-active'))).toBe('Tous (11)');
+    });
+
+    it('une création abandonne la recherche en cours, qui pourrait masquer le nouveau locataire', async () => {
+      await open('GESTIONNAIRE');
+      const search = root.querySelector<HTMLInputElement>('app-search-input input')!;
+      search.value = 'peeters';
+      search.dispatchEvent(new Event('input'));
+      search.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+      render();
+      http.expectOne(isList).flush(pageOf([locataireAJour()]));
+      http.expectOne(isCounters).flush(COMPTEURS_LOCATAIRES);
+      await settle();
+
+      createFromScratch();
+      const list = http.expectOne(isList);
+      expect(list.request.params.get('statut')).toBe('SANS_LOCATION');
+      expect(list.request.params.has('q')).toBe(false);
+      list.flush(pageOf([locataireSansLocation({ nom: 'Dupont', prenom: 'Marie' })]));
+      const counters = http.expectOne(isCounters);
+      expect(counters.request.params.has('q')).toBe(false);
+      counters.flush({ ...COMPTEURS_LOCATAIRES, SANS_LOCATION: 2 });
+      await settle();
+      expect(root.querySelector<HTMLInputElement>('app-search-input input')!.value).toBe('');
+      expect(rowsText()[0]).toContain('Marie Dupont');
+    });
+
+    it('une modification garde le filtre et la recherche : le statut ne change pas', async () => {
+      await open('GESTIONNAIRE', [locataireAJour()]);
+      click(root.querySelector('tbody tr .actions .icon-btn'));
+      type('localite', 'Bruxelles');
+      submit();
+      http.expectOne((r) => r.method === 'PUT').flush(locataireAJour());
+      render();
+      const list = http.expectOne(isList);
+      expect(list.request.params.get('statut')).toBe('ACTUEL');
+      list.flush(pageOf([locataireAJour()]));
+      http.expectOne(isCounters).flush(COMPTEURS_LOCATAIRES);
+      await settle();
+      expect(text(root.querySelector('.fb__btn.is-active'))).toBe('Actuels (6)');
+    });
+
     it('envoie une civilité, un téléphone 2 et un e-mail vides comme absents', async () => {
       await open('GESTIONNAIRE');
       click(root.querySelector('[dtToolbarEnd]'));
