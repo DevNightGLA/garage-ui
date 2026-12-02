@@ -172,9 +172,13 @@ describe('LoyersHistory', () => {
       );
       http.expectNone((r) => r.method === 'DELETE');
       click(root.querySelector('app-confirm .modal__foot .btn--primary'));
-      expect(root.querySelector('app-confirm')).toBeNull();
+      // La fenêtre reste ouverte, avec un spinner sur le bouton, jusqu'à la réponse du back
+      const oui = root.querySelector<HTMLButtonElement>('app-confirm .modal__foot .btn--primary')!;
+      expect(oui.querySelector('.btn__spin')).not.toBeNull();
+      expect(oui.disabled).toBe(true);
       http.expectOne((r) => r.method === 'DELETE' && r.url === '/api/loyers/9').flush(null, { status: 204, statusText: 'No Content' });
       render();
+      expect(root.querySelector('app-confirm')).toBeNull();
       http.expectOne(isLoyers).flush(pageOf([loyer()], 1, 0, 5));
       await settle();
       expect(changed).toBe(1);

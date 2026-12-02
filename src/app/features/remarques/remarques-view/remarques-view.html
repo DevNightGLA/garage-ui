@@ -48,9 +48,15 @@
                 type="button"
                 class="icon-btn icon-btn--round"
                 [appTooltip]="'remarques.rouvrir' | translate"
+                [disabled]="reopening() === remarque.id"
+                [attr.aria-busy]="reopening() === remarque.id"
                 (click)="reopen(remarque)"
               >
-                <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                @if (reopening() === remarque.id) {
+                  <span class="btn__spin" aria-hidden="true"></span>
+                } @else {
+                  <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                }
               </button>
             } @else {
               <button
@@ -100,6 +106,7 @@
   <app-confirm
     [title]="'remarques.suppression.titre' | translate"
     [message]="'remarques.suppression.message' | translate"
+    [pending]="deleteBusy()"
     (confirmed)="confirmDelete(current)"
     (cancelled)="deleting.set(null)"
   />

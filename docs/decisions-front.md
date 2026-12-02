@@ -71,8 +71,11 @@ Suppression d'un loyer ou d'une remarque (décidé le 02/12/2026) : la maquette 
 (« Supprimer ce loyer ? », montant et début rappelés ; « Supprimer cette remarque ? »), sur le modèle des suppressions de garage, locataire et location.
 Les erreurs du back s'affichent comme avant, dans l'écran après la fermeture de la fenêtre.
 
-Pendant l'enregistrement (décidé le 02/12/2026) : comme dans la maquette, un spinner remplace la disquette et le libellé devient « Enregistrement… »
-(classe partagée `.btn__spin`, bouton désactivé avec `aria-busy`). Les autres boutons qui attendent le back (Se connecter, Envoyer, confirmations) n'en ont pas encore.
+Attente du back (décidé le 02/12/2026) : dès qu'un bouton attend le back, un spinner (classe partagée `.btn__spin`) remplace son icône, le bouton est
+désactivé et porte `aria-busy`. Comme dans la maquette, le libellé devient « Enregistrement… », « Connexion… », « Envoi… » ou « Chargement… » quand il existe ;
+sinon il ne change pas. Concerne : tous les « Enregistrer », Se connecter, Envoyer le lien, Envoyer (avis, relances, message libre), Afficher plus, le bouton de
+la page Maintenance et le bouton de confirmation (`Confirm [pending]`), y compris les suppressions de garage, locataire, location, loyer et remarque (la fenêtre
+reste ouverte jusqu'à la réponse). Boutons d'icône seule : Rouvrir une remarque, Annuler un versement, Réactiver un compte.
 
 ## Corrections faites en passant
 

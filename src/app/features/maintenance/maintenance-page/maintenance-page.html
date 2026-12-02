@@ -25,7 +25,11 @@
           [attr.aria-busy]="pending()"
           (click)="toggle()"
         >
-          <i class="fa-solid" [class.fa-power-off]="active()" [class.fa-screwdriver-wrench]="!active()" aria-hidden="true"></i>
+          @if (pending()) {
+            <span class="btn__spin" aria-hidden="true"></span>
+          } @else {
+            <i class="fa-solid" [class.fa-power-off]="active()" [class.fa-screwdriver-wrench]="!active()" aria-hidden="true"></i>
+          }
           {{ (active() ? 'maintenance.admin.reactiver' : 'maintenance.admin.activer') | translate }}
         </button>
       </div>

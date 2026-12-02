@@ -101,12 +101,14 @@
       "identifiant": "Username",
       "motDePasse": "Password",
       "seConnecter": "Sign in",
+      "enCours": "Signing in…",
       "mdpOublie": "Forgot password?"
     },
     "oubli": {
       "titre": "Forgot password",
       "aide": "Enter your username to receive a reset link.",
       "envoyer": "Send link",
+      "enCours": "Sending…",
       "retour": "Back to sign in",
       "envoyeTitre": "Check your inbox",
       "envoye": "If an account matches this username, a reset link has just been sent.",

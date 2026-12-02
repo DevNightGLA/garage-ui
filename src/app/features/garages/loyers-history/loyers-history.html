@@ -146,6 +146,7 @@
   <app-confirm
     [title]="'loyers.suppression.titre' | translate"
     [message]="'loyers.suppression.message' | translate: deleteParams(current)"
+    [pending]="deleteBusy()"
     (confirmed)="confirmDelete(current)"
     (cancelled)="deleting.set(null)"
   />

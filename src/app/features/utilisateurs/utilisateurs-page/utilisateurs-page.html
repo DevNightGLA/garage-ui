@@ -129,9 +129,14 @@
           [attr.aria-disabled]="!!toggleNo"
           [appTooltip]="(toggleNo ?? (user.actif ? 'utilisateurs.action.desactiver' : 'utilisateurs.action.reactiver')) | translate"
           [attr.aria-label]="(toggleNo ?? (user.actif ? 'utilisateurs.action.desactiver' : 'utilisateurs.action.reactiver')) | translate"
+          [attr.aria-busy]="reactivating() === user.id"
           (click)="toggleNo ? null : user.actif ? ask('deactivate', user) : reactivate(user)"
         >
-          <i class="fa-solid" [class.fa-user-slash]="user.actif" [class.fa-user-check]="!user.actif" aria-hidden="true"></i>
+          @if (reactivating() === user.id) {
+            <span class="btn__spin" aria-hidden="true"></span>
+          } @else {
+            <i class="fa-solid" [class.fa-user-slash]="user.actif" [class.fa-user-check]="!user.actif" aria-hidden="true"></i>
+          }
         </button>
       }
       @if (droits.canDelete()) {

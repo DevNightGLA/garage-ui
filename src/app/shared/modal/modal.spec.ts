@@ -199,6 +199,9 @@ describe('Modal : Échap et superposition', () => {
       [title]="title"
       [message]="message"
       [reasons]="reasons()"
+      [confirmLabel]="confirmLabel()"
+      [confirmIcon]="confirmIcon()"
+      [pending]="pending()"
       (confirmed)="confirmed = confirmed + 1"
       (cancelled)="cancelled = cancelled + 1"
     />
@@ -208,6 +211,9 @@ class ConfirmHost {
   title = 'Supprimer le garage G05 ?';
   message = 'Ce garage n’est rattaché à aucune location. Cette action est définitive.';
   reasons = signal<string[]>([]);
+  confirmLabel = signal<string | null>(null);
+  confirmIcon = signal<string | null>(null);
+  pending = signal(false);
   confirmed = 0;
   cancelled = 0;
 }
@@ -230,6 +236,29 @@ describe('Confirm', () => {
     expect(root.querySelector('.modal__title')!.textContent).toBe('Supprimer le garage G05 ?');
     expect(root.querySelector('.modal__body')!.textContent).toContain('Cette action est définitive.');
     expect(buttons().map((b) => b.textContent!.trim())).toEqual(['Non', 'Oui']);
+  });
+
+  it('montre un spinner sur le bouton de confirmation pendant l\'attente du back', () => {
+    host.pending.set(true);
+    fixture.detectChanges();
+    const [non, oui] = buttons();
+    expect(oui.querySelector('.btn__spin')).not.toBeNull();
+    expect(oui.textContent!.trim()).toBe('Oui');
+    expect(oui.getAttribute('aria-busy')).toBe('true');
+    expect([non.disabled, oui.disabled]).toEqual([true, true]);
+  });
+
+  it('remplace l\'icône du verbe par le spinner pendant l\'attente', () => {
+    host.confirmLabel.set('Supprimer');
+    host.confirmIcon.set('fa-trash-can');
+    fixture.detectChanges();
+    expect(buttons().map((b) => b.textContent!.trim())).toEqual(['Annuler', 'Supprimer']);
+    expect(buttons()[1].querySelector('.fa-trash-can')).not.toBeNull();
+    expect(buttons()[1].querySelector('.btn__spin')).toBeNull();
+    host.pending.set(true);
+    fixture.detectChanges();
+    expect(buttons()[1].querySelector('.btn__spin')).not.toBeNull();
+    expect(buttons()[1].querySelector('.fa-trash-can')).toBeNull();
   });
 
   it('confirme avec Oui et annule avec Non, la croix ou Échap', () => {

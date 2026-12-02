@@ -104,6 +104,10 @@
     cursor: not-allowed;
   }
 
+  &[aria-busy='true'] {
+    cursor: progress;
+  }
+
   // Action bloquée mais dont l'info-bulle doit rester lisible : `disabled` supprimerait les survols.
   &[aria-disabled='true'] {
     opacity: 0.35;

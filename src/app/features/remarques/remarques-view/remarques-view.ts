@@ -49,6 +49,9 @@ export class RemarquesView {
   protected readonly actionError = signal<string | null>(null);
   /** Remarque dont la suppression attend la confirmation. */
   protected readonly deleting = signal<RemarqueDTO | null>(null);
+  protected readonly deleteBusy = signal(false);
+  /** Remarque en cours de réouverture (le bouton affiche un spinner). */
+  protected readonly reopening = signal<number | null>(null);
 
   protected readonly list = rxResource({
     params: () => this.cible(),
@@ -101,10 +104,20 @@ export class RemarquesView {
   }
 
   protected reopen(remarque: RemarqueDTO): void {
+    if (this.reopening() !== null) {
+      return;
+    }
     this.actionError.set(null);
+    this.reopening.set(remarque.id);
     this.api.reopen(remarque.id).subscribe({
-      next: () => this.refresh(),
-      error: (err: unknown) => this.actionError.set(this.errors.text(toApiError(err))),
+      next: () => {
+        this.reopening.set(null);
+        this.refresh();
+      },
+      error: (err: unknown) => {
+        this.reopening.set(null);
+        this.actionError.set(this.errors.text(toApiError(err)));
+      },
     });
   }
 
@@ -114,15 +127,22 @@ export class RemarquesView {
   }
 
   protected confirmDelete(remarque: RemarqueDTO): void {
-    this.deleting.set(null);
-    this.remove(remarque);
-  }
-
-  protected remove(remarque: RemarqueDTO): void {
+    if (this.deleteBusy()) {
+      return;
+    }
     this.actionError.set(null);
+    this.deleteBusy.set(true);
     this.api.delete(remarque.id).subscribe({
-      next: () => this.refresh(),
-      error: (err: unknown) => this.actionError.set(this.errors.text(toApiError(err))),
+      next: () => {
+        this.deleteBusy.set(false);
+        this.deleting.set(null);
+        this.refresh();
+      },
+      error: (err: unknown) => {
+        this.deleteBusy.set(false);
+        this.deleting.set(null);
+        this.actionError.set(this.errors.text(toApiError(err)));
+      },
     });
   }
 

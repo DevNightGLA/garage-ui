@@ -39,6 +39,8 @@ export class VersementsModal {
   private readonly language = inject(LanguageService);
 
   protected readonly cancelError = signal<string | null>(null);
+  /** Versement en cours d'annulation (le bouton affiche un spinner). */
+  protected readonly cancelling = signal<number | null>(null);
 
   protected readonly detail = rxResource({
     params: () => ({ locationId: this.paiement().locationId, mois: this.mois() }),
@@ -62,13 +64,21 @@ export class VersementsModal {
   }
 
   protected cancel(versement: Versement): void {
+    if (this.cancelling() !== null) {
+      return;
+    }
     this.cancelError.set(null);
+    this.cancelling.set(versement.id);
     this.api.cancelVersement(versement.id).subscribe({
       next: () => {
+        this.cancelling.set(null);
         this.detail.reload();
         this.changed.emit();
       },
-      error: (err: unknown) => this.cancelError.set(this.errors.text(toApiError(err))),
+      error: (err: unknown) => {
+        this.cancelling.set(null);
+        this.cancelError.set(this.errors.text(toApiError(err)));
+      },
     });
   }
 }

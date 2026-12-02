@@ -124,6 +124,8 @@ export class UtilisateursPage {
   protected readonly password = signal<{ result: MotDePasseTemporaireDTO; created: boolean } | null>(null);
   protected readonly pending = signal<Pending>(null);
   protected readonly pendingBusy = signal(false);
+  /** Compte en cours de réactivation (le bouton affiche un spinner). */
+  protected readonly reactivating = signal<number | null>(null);
   protected readonly pendingError = signal<string | null>(null);
 
   protected readonly rowKey = (user: UtilisateurDTO) => user.id;
@@ -225,12 +227,20 @@ export class UtilisateursPage {
   }
 
   protected reactivate(user: UtilisateurDTO): void {
+    if (this.reactivating() !== null) {
+      return;
+    }
+    this.reactivating.set(user.id);
     this.api.reactivate(user.id).subscribe({
       next: () => {
+        this.reactivating.set(null);
         this.toasts.show(this.translate.instant('utilisateurs.reactive', { nom: this.fullName(user) }));
         this.refresh();
       },
-      error: (err: unknown) => this.toasts.show(this.errors.text(toApiError(err)), 'error'),
+      error: (err: unknown) => {
+        this.reactivating.set(null);
+        this.toasts.show(this.errors.text(toApiError(err)), 'error');
+      },
     });
   }
 

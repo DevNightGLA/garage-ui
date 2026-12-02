@@ -581,6 +581,8 @@ describe('PaiementsPage', () => {
     it('annule un versement, recharge le détail puis la liste et la synthèse', async () => {
       await openDetail('ADMIN');
       click(cancelButtons()[0]);
+      expect(cancelButtons()[0].querySelector('.btn__spin')).not.toBeNull();
+      expect((cancelButtons()[0] as HTMLButtonElement).disabled).toBe(true);
       http.expectOne((r) => r.method === 'DELETE' && r.url === '/api/paiements/versements/21').flush(null, {
         status: 204,
         statusText: 'No Content',

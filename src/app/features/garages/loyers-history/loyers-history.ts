@@ -55,6 +55,7 @@ export class LoyersHistory {
   protected readonly deleteError = signal<string | null>(null);
   /** Loyer dont la suppression attend la confirmation. */
   protected readonly deleting = signal<LoyerDTO | null>(null);
+  protected readonly deleteBusy = signal(false);
 
   protected readonly list = rxResource({
     params: () => ({ id: this.garage().id, page: this.page() }),
@@ -112,23 +113,27 @@ export class LoyersHistory {
   }
 
   protected confirmDelete(loyer: LoyerDTO): void {
-    this.deleting.set(null);
-    this.remove(loyer);
+    if (!loyer.supprimable || this.deleteBusy()) {
+      return;
+    }
+    this.deleteError.set(null);
+    this.deleteBusy.set(true);
+    this.api.deleteLoyer(loyer.id).subscribe({
+      next: () => {
+        this.deleteBusy.set(false);
+        this.deleting.set(null);
+        this.reload();
+      },
+      error: (err: unknown) => {
+        this.deleteBusy.set(false);
+        this.deleting.set(null);
+        this.deleteError.set(this.errors.text(toApiError(err)));
+      },
+    });
   }
 
   protected deleteParams(loyer: LoyerDTO): { montant: string; debut: string } {
     return { montant: formatCurrency(loyer.montant, 'fr', '€', 'EUR', '1.2-2'), debut: isoToDisplay(loyer.dateDebut) };
-  }
-
-  protected remove(loyer: LoyerDTO): void {
-    if (!loyer.supprimable) {
-      return;
-    }
-    this.deleteError.set(null);
-    this.api.deleteLoyer(loyer.id).subscribe({
-      next: () => this.reload(),
-      error: (err: unknown) => this.deleteError.set(this.errors.text(toApiError(err))),
-    });
   }
 
   protected formSaved(): void {

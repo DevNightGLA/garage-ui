@@ -116,6 +116,7 @@
     "
     [reasons]="current.refusal ?? []"
     [error]="current.error"
+    [pending]="deleteBusy()"
     (confirmed)="confirmDelete()"
     (cancelled)="deletion.set(null)"
   />

@@ -185,6 +185,8 @@ describe('UtilisateursPage', () => {
     action(rows()[2], 'Réactiver le compte')!.click();
     const req = http.expectOne('/api/utilisateurs/5/desactivation');
     expect(req.request.method).toBe('DELETE');
+    fixture.detectChanges();
+    expect(action(rows()[2], 'Réactiver le compte')!.querySelector('.btn__spin')).not.toBeNull();
     req.flush({ ...USERS[2], actif: true });
     await settle();
     expect(TestBed.inject(ToastService).current()?.text).toBe('Compte de Mertens Paul réactivé');

@@ -61,9 +61,15 @@
                     type="button"
                     class="icon-btn icon-btn--round"
                     [appTooltip]="'paiements.detail.annuler' | translate"
+                    [disabled]="cancelling() === versement.id"
+                    [attr.aria-busy]="cancelling() === versement.id"
                     (click)="cancel(versement)"
                   >
-                    <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                    @if (cancelling() === versement.id) {
+                      <span class="btn__spin" aria-hidden="true"></span>
+                    } @else {
+                      <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                    }
                   </button>
                 }
               </td>

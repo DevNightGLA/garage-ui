@@ -420,6 +420,9 @@ describe('RemarquesView', () => {
     it('rouvre un problème résolu tout de suite, puis recharge la liste', async () => {
       await open('GESTIONNAIRE', [problemeResolu()]);
       click(root.querySelector('.rem .icon-btn--round'));
+      const reopenButton = root.querySelector<HTMLButtonElement>('.rem .icon-btn--round')!;
+      expect(reopenButton.querySelector('.btn__spin')).not.toBeNull();
+      expect(reopenButton.disabled).toBe(true);
       http
         .expectOne((r) => r.method === 'DELETE' && r.url === '/api/remarques/3/resolution')
         .flush(probleme({ id: 3 }));
@@ -449,10 +452,15 @@ describe('RemarquesView', () => {
       expect(text(root.querySelector('app-confirm .modal__body'))).toContain('Cette action est définitive');
       http.expectNone((r) => r.method === 'DELETE');
       click(root.querySelector('app-confirm .modal__foot .btn--primary'));
-      expect(root.querySelector('app-confirm')).toBeNull();
+      // La fenêtre reste ouverte, avec un spinner sur le bouton, jusqu'à la réponse du back
+      const oui = root.querySelector<HTMLButtonElement>('app-confirm .modal__foot .btn--primary')!;
+      expect(oui.querySelector('.btn__spin')).not.toBeNull();
+      expect(oui.disabled).toBe(true);
       http
         .expectOne((r) => r.method === 'DELETE' && r.url === '/api/remarques/1')
         .flush(null, { status: 204, statusText: 'No Content' });
+      render();
+      expect(root.querySelector('app-confirm')).toBeNull();
       await flushReload([probleme()]);
       expect(items()).toHaveLength(1);
       expect(changed).toBe(1);
