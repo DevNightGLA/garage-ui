@@ -210,6 +210,10 @@
     "modifier": "Modifier le loyer",
     "visualiser": "Visualiser le loyer",
     "supprimer": "Supprimer le loyer",
+    "suppression": {
+      "titre": "Supprimer ce loyer ?",
+      "message": "Cette action est définitive : le loyer de {{montant}} à partir du {{debut}} sera supprimé."
+    },
     "col": {
       "montant": "Montant",
       "debut": "Date de début",
@@ -436,6 +440,10 @@
     "modifier": "Modifier la remarque",
     "visualiser": "Visualiser la remarque",
     "supprimer": "Supprimer la remarque",
+    "suppression": {
+      "titre": "Supprimer cette remarque ?",
+      "message": "Cette action est définitive : la remarque sera supprimée."
+    },
     "form": {
       "titreNouvelle": "Nouvelle remarque · {{cible}}",
       "titreModifier": "Modifier la remarque · {{cible}}",

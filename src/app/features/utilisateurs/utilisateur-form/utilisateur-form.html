@@ -90,17 +90,23 @@
           <div>
             <dt>{{ 'utilisateurs.form.nom' | translate }}</dt>
             <dd>{{ s.prenom }} {{ s.nom }}</dd>
-            <button type="button" class="link-btn" (click)="goTo(0)">{{ 'utilisateurs.form.changer' | translate }}</button>
+            <button type="button" class="link-btn" (click)="goTo(0)">
+              <i class="fa-solid fa-pen" aria-hidden="true"></i> {{ 'utilisateurs.form.changer' | translate }}
+            </button>
           </div>
           <div>
             <dt>{{ 'utilisateurs.form.email' | translate }}</dt>
             <dd>{{ s.email }}</dd>
-            <button type="button" class="link-btn" (click)="goTo(1)">{{ 'utilisateurs.form.changer' | translate }}</button>
+            <button type="button" class="link-btn" (click)="goTo(1)">
+              <i class="fa-solid fa-pen" aria-hidden="true"></i> {{ 'utilisateurs.form.changer' | translate }}
+            </button>
           </div>
           <div>
             <dt>{{ 'utilisateurs.form.login' | translate }}</dt>
             <dd>{{ s.login }}</dd>
-            <button type="button" class="link-btn" (click)="goTo(1)">{{ 'utilisateurs.form.changer' | translate }}</button>
+            <button type="button" class="link-btn" (click)="goTo(1)">
+              <i class="fa-solid fa-pen" aria-hidden="true"></i> {{ 'utilisateurs.form.changer' | translate }}
+            </button>
           </div>
           <div>
             <dt>{{ 'utilisateurs.form.profil' | translate }}</dt>
@@ -110,7 +116,9 @@
                 · {{ locataireNom() }}
               }
             </dd>
-            <button type="button" class="link-btn" (click)="goTo(2)">{{ 'utilisateurs.form.changer' | translate }}</button>
+            <button type="button" class="link-btn" (click)="goTo(2)">
+              <i class="fa-solid fa-pen" aria-hidden="true"></i> {{ 'utilisateurs.form.changer' | translate }}
+            </button>
           </div>
         </dl>
         <p class="page-note" role="note">
@@ -137,7 +145,7 @@
     } @else if (!readOnly()) {
       <button type="submit" form="utilisateur-form" class="btn btn--primary" [disabled]="pending()" [attr.aria-busy]="pending()">
         @if (pending()) {
-          {{ 'commun.enregistrement' | translate }}
+          <span class="btn__spin" aria-hidden="true"></span>{{ 'commun.enregistrement' | translate }}
         } @else {
           <i class="fa-solid" [class.fa-user-plus]="isNew()" [class.fa-floppy-disk]="!isNew()" aria-hidden="true"></i>
           {{ (isNew() ? 'utilisateurs.form.creer' : 'commun.enregistrer') | translate }}

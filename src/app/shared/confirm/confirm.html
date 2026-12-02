@@ -28,6 +28,9 @@
         [attr.aria-busy]="pending()"
         (click)="confirmed.emit()"
       >
+        @if (confirmIcon(); as icon) {
+          <i class="fa-solid" [class]="icon" aria-hidden="true"></i>
+        }
         {{ confirmLabel() ?? ('commun.oui' | translate) }}
       </button>
     </div>

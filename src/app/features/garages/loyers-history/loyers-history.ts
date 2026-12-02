@@ -1,11 +1,12 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { CurrencyPipe } from '@angular/common';
+import { CurrencyPipe, formatCurrency } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { toApiError } from '../../../core/api/api-error';
 import { ErrorMessageService } from '../../../core/api/error-message-service';
 import { screenRights } from '../../../core/rights/screen-rights';
+import { Confirm } from '../../../shared/confirm/confirm';
 import { isoToDisplay } from '../../../shared/date-input/date-utils';
 import { Modal } from '../../../shared/modal/modal';
 import { Pagination } from '../../../shared/pagination/pagination';
@@ -29,7 +30,7 @@ const ETAT_TONE: Record<LoyerEtat, BadgeTone> = {
  */
 @Component({
   selector: 'app-loyers-history',
-  imports: [NgTemplateOutlet, CurrencyPipe, TranslatePipe, Modal, Pagination, StatusBadge, Tooltip, LoyerForm],
+  imports: [NgTemplateOutlet, CurrencyPipe, TranslatePipe, Confirm, Modal, Pagination, StatusBadge, Tooltip, LoyerForm],
   templateUrl: './loyers-history.html',
   styleUrl: './loyers-history.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -52,6 +53,8 @@ export class LoyersHistory {
   protected readonly page = signal(0);
   protected readonly form = signal<{ loyer: LoyerDTO | null } | null>(null);
   protected readonly deleteError = signal<string | null>(null);
+  /** Loyer dont la suppression attend la confirmation. */
+  protected readonly deleting = signal<LoyerDTO | null>(null);
 
   protected readonly list = rxResource({
     params: () => ({ id: this.garage().id, page: this.page() }),
@@ -100,6 +103,21 @@ export class LoyersHistory {
     if (this.droits.isReadOnly() || loyer.modifiable) {
       this.form.set({ loyer });
     }
+  }
+
+  protected askDelete(loyer: LoyerDTO): void {
+    if (loyer.supprimable) {
+      this.deleting.set(loyer);
+    }
+  }
+
+  protected confirmDelete(loyer: LoyerDTO): void {
+    this.deleting.set(null);
+    this.remove(loyer);
+  }
+
+  protected deleteParams(loyer: LoyerDTO): { montant: string; debut: string } {
+    return { montant: formatCurrency(loyer.montant, 'fr', '€', 'EUR', '1.2-2'), debut: isoToDisplay(loyer.dateDebut) };
   }
 
   protected remove(loyer: LoyerDTO): void {

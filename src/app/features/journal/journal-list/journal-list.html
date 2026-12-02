@@ -82,6 +82,7 @@
     <span>{{ 'journal.affichees.' + (total() > 1 ? 'n' : 'un') | translate: { n: operations().length, total: total() } }}</span>
     @if (hasMore()) {
       <button type="button" class="btn btn--primary" [disabled]="loading()" (click)="more.emit()">
+        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
         {{ (loading() ? 'commun.chargement' : 'commun.afficherPlus') | translate }}
       </button>
     }

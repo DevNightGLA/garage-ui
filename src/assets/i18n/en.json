@@ -210,6 +210,10 @@
     "modifier": "Edit rent",
     "visualiser": "View rent",
     "supprimer": "Delete rent",
+    "suppression": {
+      "titre": "Delete this rent?",
+      "message": "This action is final: the rent of {{montant}} starting on {{debut}} will be deleted."
+    },
     "col": {
       "montant": "Amount",
       "debut": "Start date",
@@ -436,6 +440,10 @@
     "modifier": "Edit remark",
     "visualiser": "View remark",
     "supprimer": "Delete remark",
+    "suppression": {
+      "titre": "Delete this remark?",
+      "message": "This action is final: the remark will be deleted."
+    },
     "form": {
       "titreNouvelle": "New remark · {{cible}}",
       "titreModifier": "Edit remark · {{cible}}",

@@ -258,6 +258,11 @@ export class UtilisateursPage {
     });
   }
 
+  /** Même icône que l'action de ligne correspondante. */
+  protected confirmIcon(kind: 'reset' | 'deactivate' | 'delete'): string {
+    return kind === 'reset' ? 'fa-key' : kind === 'deactivate' ? 'fa-user-slash' : 'fa-trash-can';
+  }
+
   protected confirmTitle(kind: 'reset' | 'deactivate' | 'delete'): string {
     return `utilisateurs.confirmer.${kind}.titre`;
   }

@@ -19,7 +19,9 @@
     @if (loadError(); as message) {
       <div class="picker__state picker__state--error">
         {{ message }}
-        <button type="button" class="link-muted" (click)="list.reload()">{{ 'commun.reessayer' | translate }}</button>
+        <button type="button" class="link-muted" (click)="list.reload()">
+          <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> {{ 'commun.reessayer' | translate }}
+        </button>
       </div>
     } @else if (list.isLoading() && rows().length === 0) {
       <div class="picker__state">{{ 'commun.chargement' | translate }}</div>

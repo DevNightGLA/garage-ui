@@ -40,6 +40,40 @@ validé, un choix passe dans `CLAUDE.md` ou est corrigé.
 | Journal : liste | Maquette : deux champs modifiés résumés sous chaque entrée | Détail chargé à l'ouverture de l'entrée (l'API de liste ne renvoie pas les champs) |
 | Maintenance : aperçu | Maquette : ouvre la page dans la même fenêtre | Nouvel onglet ; rappel de l'intervalle `maintenance_verif_sec` avec un lien vers Paramètres |
 
+## Icônes des boutons
+
+Choisies avec Gregory le 02/12/2026, sur le principe : **une action a une seule icône dans toute l'application**, reprise telle quelle
+sur l'action de ligne, le bouton de page et le bouton de confirmation. Pas d'icône sur les réponses et fermetures de fenêtre ni sur
+les raccourcis de sélecteur. L'icône est dans le gabarit, donc identique sur ordinateur, tablette et smartphone.
+
+| Libellé | Icône | Raison |
+| --- | --- | --- |
+| Annuler, Fermer, Oui, Non | aucune | Réponses de fenêtre ; la croix est déjà dans l'en-tête (maquette identique) |
+| Aujourd'hui, Année en cours | aucune | Raccourcis du calendrier et du sélecteur d'année |
+| Enregistrer, Enregistrer quand même | `fa-floppy-disk` | Maquette : disquette sur tous les « Enregistrer » |
+| Réessayer | `fa-rotate-right` | Déjà sur la page Site en maintenance ; même icône sur tous les écrans |
+| Supprimer, Désactiver, Réinitialiser (mot de passe) | `fa-trash-can`, `fa-user-slash`, `fa-key` | Même icône que l'action de ligne (`Confirm [confirmIcon]`) |
+| Mettre en maintenance | `fa-screwdriver-wrench` | Même icône que le bouton de la page Maintenance |
+| Afficher plus (n) | `fa-chevron-down` | Même sens que « Voir plus » |
+| Se connecter, Se déconnecter | `fa-right-to-bracket`, `fa-right-from-bracket` | Se déconnecter : même icône que le menu latéral |
+| Envoyer le lien | `fa-paper-plane` | Envoyer = avion en papier partout |
+| Modifier (actions de ligne, boutons Modèles, récapitulatif utilisateur) | `fa-pen`, et `fa-eye` en consultation, en style plein | La maquette code `fa-solid fa-pen` / `fa-solid fa-eye` ; Utilisateurs et Modèles utilisaient `fa-pen-to-square` en style fin, alignés le 02/12/2026 (`fa-pen-to-square` reste celui du menu « Message libre ») |
+| Quitter l'aperçu | `fa-arrow-left` | Revient à la page Maintenance, comme les liens « Retour » |
+| Accès administrateur | `fa-user-shield` | Ferme la session : ne doit pas ressembler à Se connecter ni à Se déconnecter |
+| n autre(s) avis | `fa-arrow-up-right-from-square` | Ouvre un autre écran, comme « Ouvrir » sur les remarques du tableau de bord |
+
+Écart avec la maquette : seul « Enregistrer » y porte déjà une icône ; les autres libellés de ce tableau n'en ont pas dans la maquette.
+
+Confirmations (décidé le 02/12/2026) : garages, locataires, locations et déconnexion gardent « Non / Oui » sans icône (maquette Garages, RG-LOC-31).
+Les comptes utilisateurs et la maintenance gardent « Annuler » + verbe + icône (maquette Utilisateurs). Les deux modèles coexistent volontairement.
+
+Suppression d'un loyer ou d'une remarque (décidé le 02/12/2026) : la maquette supprime d'un clic, sans confirmation ; une fenêtre « Non / Oui » est ajoutée
+(« Supprimer ce loyer ? », montant et début rappelés ; « Supprimer cette remarque ? »), sur le modèle des suppressions de garage, locataire et location.
+Les erreurs du back s'affichent comme avant, dans l'écran après la fermeture de la fenêtre.
+
+Pendant l'enregistrement (décidé le 02/12/2026) : comme dans la maquette, un spinner remplace la disquette et le libellé devient « Enregistrement… »
+(classe partagée `.btn__spin`, bouton désactivé avec `aria-busy`). Les autres boutons qui attendent le back (Se connecter, Envoyer, confirmations) n'en ont pas encore.
+
 ## Corrections faites en passant
 
 - Un clic dans l'éditeur riche (fenêtre des remarques) activait le bouton Gras : le champ était dans un `<label>`. Corrigé par `FormField [group]`.

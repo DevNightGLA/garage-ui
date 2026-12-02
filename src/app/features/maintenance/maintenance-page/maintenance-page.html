@@ -1,7 +1,9 @@
 @if (loadError(); as message) {
   <div class="card mn__card" role="alert">
     <p class="message-error">{{ message }}</p>
-    <button type="button" class="btn btn--secondary" (click)="state.reload()">{{ 'commun.reessayer' | translate }}</button>
+    <button type="button" class="btn btn--secondary" (click)="state.reload()">
+      <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> {{ 'commun.reessayer' | translate }}
+    </button>
   </div>
 } @else if (state.hasValue()) {
   <div class="mn">
@@ -76,6 +78,7 @@
     [title]="'maintenance.admin.confirmerTitre' | translate"
     [message]="'maintenance.admin.confirmerTexte' | translate"
     [confirmLabel]="'maintenance.admin.confirmerBouton' | translate"
+    confirmIcon="fa-screwdriver-wrench"
     [pending]="pending()"
     [error]="confirmError()"
     (confirmed)="change(true)"

@@ -106,7 +106,7 @@
         [attr.aria-label]="(droits.canEdit() ? 'utilisateurs.action.modifier' : 'utilisateurs.action.visualiser') | translate"
         (click)="openForm(user)"
       >
-        <i class="fa-regular" [class.fa-pen-to-square]="droits.canEdit()" [class.fa-eye]="!droits.canEdit()" aria-hidden="true"></i>
+        <i class="fa-solid" [class.fa-pen]="droits.canEdit()" [class.fa-eye]="!droits.canEdit()" aria-hidden="true"></i>
       </button>
       @if (droits.canEdit()) {
         @let resetNo = resetBlocked(user);
@@ -170,6 +170,7 @@
     [title]="confirmTitle(current.kind) | translate"
     [message]="'utilisateurs.confirmer.' + current.kind + '.message' | translate: { nom: fullName(current.user) }"
     [confirmLabel]="'utilisateurs.confirmer.' + current.kind + '.bouton' | translate"
+    [confirmIcon]="confirmIcon(current.kind)"
     [pending]="pendingBusy()"
     [error]="pendingError()"
     (confirmed)="confirmPending()"

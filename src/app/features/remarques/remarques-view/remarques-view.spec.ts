@@ -442,9 +442,14 @@ describe('RemarquesView', () => {
   });
 
   describe('suppression (Admin, RG-REM-07)', () => {
-    it('supprime la remarque, recharge la liste et prévient l\'écran', async () => {
+    it('demande confirmation, supprime la remarque, recharge la liste et prévient l\'écran', async () => {
       await open('ADMIN', [probleme(), remarque()]);
       click(items()[1].querySelector('.fa-trash-can')!.closest('button'));
+      expect(text(root.querySelector('app-confirm .modal__title'))).toBe('Supprimer cette remarque ?');
+      expect(text(root.querySelector('app-confirm .modal__body'))).toContain('Cette action est définitive');
+      http.expectNone((r) => r.method === 'DELETE');
+      click(root.querySelector('app-confirm .modal__foot .btn--primary'));
+      expect(root.querySelector('app-confirm')).toBeNull();
       http
         .expectOne((r) => r.method === 'DELETE' && r.url === '/api/remarques/1')
         .flush(null, { status: 204, statusText: 'No Content' });
@@ -453,9 +458,19 @@ describe('RemarquesView', () => {
       expect(changed).toBe(1);
     });
 
+    it('n\'envoie rien quand on répond Non', async () => {
+      await open('ADMIN', [probleme()]);
+      click(root.querySelector('.rem .fa-trash-can')!.closest('button'));
+      click(root.querySelector('app-confirm .modal__foot .btn--secondary'));
+      expect(root.querySelector('app-confirm')).toBeNull();
+      http.expectNone((r) => r.method === 'DELETE');
+      expect(items()).toHaveLength(1);
+    });
+
     it('affiche l\'erreur du back quand la suppression échoue', async () => {
       await open('ADMIN', [probleme()]);
       click(root.querySelector('.rem .fa-trash-can')!.closest('button'));
+      click(root.querySelector('app-confirm .modal__foot .btn--primary'));
       http.expectOne((r) => r.method === 'DELETE').flush(
         { code: 'ACCES_REFUSE', message: 'Droits insuffisants pour cette action.', details: [] },
         { status: 403, statusText: 'Forbidden' },

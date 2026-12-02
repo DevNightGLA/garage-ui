@@ -69,6 +69,7 @@ export interface TimelineItem {
     @if (remaining() > 0) {
       <div class="tl__more">
         <button type="button" class="btn btn--secondary" [disabled]="loading()" (click)="more.emit()">
+          <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
           {{ 'commun.afficherPlus' | translate: { n: remaining() } }}
         </button>
       </div>

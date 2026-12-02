@@ -24,8 +24,11 @@
     </button>
     @if (!readOnly()) {
       <button type="submit" form="modele-form" class="btn btn--primary" [disabled]="pending()" [attr.aria-busy]="pending()">
-        <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>
-        {{ (pending() ? 'commun.enregistrement' : 'commun.enregistrer') | translate }}
+        @if (pending()) {
+          <span class="btn__spin" aria-hidden="true"></span>{{ 'commun.enregistrement' | translate }}
+        } @else {
+          <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>{{ 'commun.enregistrer' | translate }}
+        }
       </button>
     }
   </div>

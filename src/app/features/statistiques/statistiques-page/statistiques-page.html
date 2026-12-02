@@ -26,7 +26,9 @@
   @if (loadError(); as message) {
     <p class="st-card__state st-card__state--error" role="alert">
       {{ message }}
-      <button type="button" class="link-muted" (click)="stats.reload()">{{ 'commun.reessayer' | translate }}</button>
+      <button type="button" class="link-muted" (click)="stats.reload()">
+        <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> {{ 'commun.reessayer' | translate }}
+      </button>
     </p>
   } @else if (data(); as d) {
     @switch (view) {

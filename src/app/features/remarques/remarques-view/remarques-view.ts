@@ -4,6 +4,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { toApiError } from '../../../core/api/api-error';
 import { ErrorMessageService } from '../../../core/api/error-message-service';
 import { screenRights } from '../../../core/rights/screen-rights';
+import { Confirm } from '../../../shared/confirm/confirm';
 import { isoToDisplay } from '../../../shared/date-input/date-utils';
 import { BadgeTone, StatusBadge } from '../../../shared/status-badge/status-badge';
 import { Tooltip } from '../../../shared/tooltip/tooltip';
@@ -28,7 +29,7 @@ const EMPTY_PARAGRAPHS_END = /(<p>(<br\s*\/?>|\s)*<\/p>\s*)+$/i;
  */
 @Component({
   selector: 'app-remarques-view',
-  imports: [TranslatePipe, StatusBadge, Tooltip, RemarqueForm, ResolutionForm],
+  imports: [TranslatePipe, Confirm, StatusBadge, Tooltip, RemarqueForm, ResolutionForm],
   templateUrl: './remarques-view.html',
   styleUrl: './remarques-view.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -46,6 +47,8 @@ export class RemarquesView {
   protected readonly form = signal<{ remarque: RemarqueDTO | null } | null>(null);
   protected readonly resolution = signal<RemarqueDTO | null>(null);
   protected readonly actionError = signal<string | null>(null);
+  /** Remarque dont la suppression attend la confirmation. */
+  protected readonly deleting = signal<RemarqueDTO | null>(null);
 
   protected readonly list = rxResource({
     params: () => this.cible(),
@@ -103,6 +106,16 @@ export class RemarquesView {
       next: () => this.refresh(),
       error: (err: unknown) => this.actionError.set(this.errors.text(toApiError(err))),
     });
+  }
+
+  protected askDelete(remarque: RemarqueDTO): void {
+    this.actionError.set(null);
+    this.deleting.set(remarque);
+  }
+
+  protected confirmDelete(remarque: RemarqueDTO): void {
+    this.deleting.set(null);
+    this.remove(remarque);
   }
 
   protected remove(remarque: RemarqueDTO): void {

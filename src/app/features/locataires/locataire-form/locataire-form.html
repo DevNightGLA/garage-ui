@@ -57,8 +57,13 @@
       {{ 'commun.annuler' | translate }}
     </button>
     @if (!readOnly()) {
-      <button type="submit" form="locataire-form" class="btn btn--primary" [disabled]="pending()">
-        {{ (duplicate() ? 'locataires.form.enregistrerQuandMeme' : 'commun.enregistrer') | translate }}
+      <button type="submit" form="locataire-form" class="btn btn--primary" [disabled]="pending()" [attr.aria-busy]="pending()">
+        @if (pending()) {
+          <span class="btn__spin" aria-hidden="true"></span>{{ 'commun.enregistrement' | translate }}
+        } @else {
+          <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>
+          {{ (duplicate() ? 'locataires.form.enregistrerQuandMeme' : 'commun.enregistrer') | translate }}
+        }
       </button>
     }
   </div>

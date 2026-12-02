@@ -163,9 +163,16 @@ describe('LoyersHistory', () => {
       expect(buttons(0)).toHaveLength(1);
     });
 
-    it('supprime un loyer à venir puis recharge et prévient l\'écran', async () => {
-      await open('ADMIN', [loyer({ id: 9, etat: 'A_VENIR', supprimable: true, motifSuppression: null })]);
+    it('demande confirmation avec le montant et le début, puis supprime, recharge et prévient l\'écran', async () => {
+      await open('ADMIN', [loyer({ id: 9, montant: 95, dateDebut: '2026-11-01', etat: 'A_VENIR', supprimable: true, motifSuppression: null })]);
       click(buttons(0)[1]);
+      expect(text(root.querySelector('app-confirm .modal__title'))).toBe('Supprimer ce loyer ?');
+      expect(text(root.querySelector('app-confirm .modal__body'))).toBe(
+        'Cette action est définitive : le loyer de 95,00 € à partir du 01/11/2026 sera supprimé.',
+      );
+      http.expectNone((r) => r.method === 'DELETE');
+      click(root.querySelector('app-confirm .modal__foot .btn--primary'));
+      expect(root.querySelector('app-confirm')).toBeNull();
       http.expectOne((r) => r.method === 'DELETE' && r.url === '/api/loyers/9').flush(null, { status: 204, statusText: 'No Content' });
       render();
       http.expectOne(isLoyers).flush(pageOf([loyer()], 1, 0, 5));
@@ -174,9 +181,18 @@ describe('LoyersHistory', () => {
       expect(root.querySelector('.message-warning')).toBeNull();
     });
 
+    it('n\'envoie rien quand on répond Non', async () => {
+      await open('ADMIN', [loyer({ id: 9, etat: 'A_VENIR', supprimable: true, motifSuppression: null })]);
+      click(buttons(0)[1]);
+      click(root.querySelector('app-confirm .modal__foot .btn--secondary'));
+      expect(root.querySelector('app-confirm')).toBeNull();
+      http.expectNone((r) => r.method === 'DELETE');
+    });
+
     it('affiche dans un encadré l\'erreur du back à la suppression', async () => {
       await open('ADMIN', [loyer({ id: 9, etat: 'A_VENIR', supprimable: true, motifSuppression: null })]);
       click(buttons(0)[1]);
+      click(root.querySelector('app-confirm .modal__foot .btn--primary'));
       const message = 'Modification et suppression impossibles : un paiement anticipé est déjà enregistré pour novembre 2026. Annulez d\'abord ce paiement dans l\'écran Paiements.';
       http.expectOne((r) => r.method === 'DELETE').flush(
         { code: 'LOY_PAIEMENT_ANTICIPE', message, details: [] },
