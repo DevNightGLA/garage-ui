@@ -7,6 +7,7 @@ import { Tooltip } from '../shared/tooltip/tooltip';
 import { Utilisateur } from '../core/auth/auth.models';
 import { RightsService } from '../core/rights/rights-service';
 import { NAV, NavEntry, NavGroup, NavItem, isGroup, itemOfUrl } from './nav-items';
+import { NOTICES } from './notices';
 
 /** « marie.dupont » → « MD », « admin » → « AD ». */
 export function initials(login: string): string {
@@ -87,6 +88,12 @@ export class Sidebar {
   protected readonly name = computed(() => {
     const current = this.user();
     return current ? displayName(current) : '';
+  });
+
+  /** Notice d'utilisation du profil connecté, `null` si elle n'existe pas encore. */
+  protected readonly notice = computed(() => {
+    const role = this.user()?.role;
+    return (role && NOTICES[role]) ?? null;
   });
 
   protected isOpen(group: NavGroup): boolean {

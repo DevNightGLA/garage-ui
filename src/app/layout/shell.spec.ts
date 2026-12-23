@@ -159,6 +159,18 @@ describe('Shell', () => {
     expect(kidLabels()).toEqual(['Liste des garages', 'Historique des loyers', 'Historique des locations']);
   });
 
+  it('propose la notice d\'utilisation du profil connecté, et rien pour un profil sans notice', async () => {
+    await open('/garages', 'LOCATAIRE');
+    const link = root.querySelector<HTMLAnchorElement>('a.sb__action')!;
+    expect(link.textContent!.trim()).toBe('Notice d’utilisation');
+    expect(link.getAttribute('href')).toBe('/notices/notice-locataire.pdf');
+    expect(link.getAttribute('download')).toBe('notice-locataire.pdf');
+
+    signInAs('GESTIONNAIRE');
+    harness.detectChanges();
+    expect(root.querySelector('a.sb__action')).toBeNull();
+  });
+
   it('un groupe se replie et se déplie au clic', async () => {
     await open('/garages');
     const group = root.querySelector<HTMLElement>('.sb__group')!;

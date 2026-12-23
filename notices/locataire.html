@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Notice d’utilisation · Locataire</title>
+    <link rel="stylesheet" href="../node_modules/@fortawesome/fontawesome-free/css/fontawesome.min.css" />
+    <link rel="stylesheet" href="../node_modules/@fortawesome/fontawesome-free/css/solid.min.css" />
+    <link rel="stylesheet" href="notice.css" />
+  </head>
+  <body>
+    <section class="page couverture">
+      <div class="couverture__marque"><i class="fa-solid fa-warehouse"></i>Gestion de garages</div>
+      <div class="couverture__titre">
+        <h1>Notice<br />d’utilisation</h1>
+        <div class="couverture__profil">Locataire</div>
+        <p>Vos garages, vos loyers et vos paiements, expliqués écran par écran.</p>
+      </div>
+      <dl class="couverture__version">
+        <div>
+          <dt>Version du programme</dt>
+          <dd data-version></dd>
+        </div>
+        <div>
+          <dt>Édition</dt>
+          <dd>Décembre 2026</dd>
+        </div>
+      </dl>
+      <svg class="couverture__dessin" viewBox="0 0 794 330" aria-hidden="true">
+        <rect y="262" width="794" height="68" fill="#2b3759" />
+        <g fill="#fff" opacity="0.55">
+          <rect x="60" y="292" width="90" height="6" rx="3" />
+          <rect x="260" y="292" width="90" height="6" rx="3" />
+          <rect x="460" y="292" width="90" height="6" rx="3" />
+          <rect x="660" y="292" width="90" height="6" rx="3" />
+        </g>
+        <g>
+          <path d="M77 92 L167 40 L257 92 V262 H77 Z" fill="#fff" />
+          <path d="M67 98 L167 40 L267 98" fill="none" stroke="#344767" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="99" y="132" width="136" height="130" rx="6" fill="#e4e8f3" />
+          <g stroke="#b9c4dc" stroke-width="3">
+            <line x1="99" y1="152" x2="235" y2="152" />
+            <line x1="99" y1="172" x2="235" y2="172" />
+            <line x1="99" y1="192" x2="235" y2="192" />
+            <line x1="99" y1="212" x2="235" y2="212" />
+            <line x1="99" y1="232" x2="235" y2="232" />
+          </g>
+          <rect x="153" y="240" width="28" height="7" rx="3.5" fill="#344767" />
+          <rect x="139" y="86" width="56" height="30" rx="8" fill="#cb0c9f" />
+          <text x="167" y="107" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">G01</text>
+        </g>
+        <g>
+          <path d="M307 92 L397 40 L487 92 V262 H307 Z" fill="#fff" />
+          <path d="M297 98 L397 40 L497 98" fill="none" stroke="#344767" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="329" y="132" width="136" height="130" rx="6" fill="#e4e8f3" />
+          <g stroke="#b9c4dc" stroke-width="3">
+            <line x1="329" y1="152" x2="465" y2="152" />
+            <line x1="329" y1="172" x2="465" y2="172" />
+            <line x1="329" y1="192" x2="465" y2="192" />
+            <line x1="329" y1="212" x2="465" y2="212" />
+            <line x1="329" y1="232" x2="465" y2="232" />
+          </g>
+          <rect x="383" y="240" width="28" height="7" rx="3.5" fill="#344767" />
+          <rect x="369" y="86" width="56" height="30" rx="8" fill="#cb0c9f" />
+          <text x="397" y="107" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">G02</text>
+        </g>
+        <g>
+          <path d="M537 92 L627 40 L717 92 V262 H537 Z" fill="#fff" />
+          <path d="M527 98 L627 40 L727 98" fill="none" stroke="#344767" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="559" y="132" width="136" height="130" rx="6" fill="#e4e8f3" />
+          <g stroke="#b9c4dc" stroke-width="3">
+            <line x1="559" y1="152" x2="695" y2="152" />
+            <line x1="559" y1="172" x2="695" y2="172" />
+            <line x1="559" y1="192" x2="695" y2="192" />
+            <line x1="559" y1="212" x2="695" y2="212" />
+            <line x1="559" y1="232" x2="695" y2="232" />
+          </g>
+          <rect x="613" y="240" width="28" height="7" rx="3.5" fill="#344767" />
+          <rect x="599" y="86" width="56" height="30" rx="8" fill="#cb0c9f" />
+          <text x="627" y="107" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">G03</text>
+        </g>
+      </svg>
+    </section>
+
+    <section class="page">
+      <header class="entete">
+        <i class="fa-solid fa-list-ul"></i>
+        <div>
+          <small>Sommaire</small>
+          <h2>Table des matières</h2>
+        </div>
+      </header>
+      <nav>
+        <ol class="toc">
+          <li>
+            <a class="toc__chapitre" href="#essentiel"
+              ><span class="num"><i class="fa-solid fa-star"></i></span><span>L’essentiel en une page</span><span class="toc__points"></span
+              ><span class="toc__page">3</span></a
+            ><a class="toc__section" href="#essentiel"
+              ><span>Ce que vous pouvez faire</span><span class="toc__points"></span><span class="toc__page">3</span></a
+            ><a class="toc__section" href="#essentiel"
+              ><span>Ce qui passe par votre gestionnaire</span><span class="toc__points"></span><span class="toc__page">3</span></a
+            ><a class="toc__section" href="#essentiel"
+              ><span>Je cherche…</span><span class="toc__points"></span><span class="toc__page">3</span></a
+            >
+          </li>
+          <li>
+            <a class="toc__chapitre" href="#connexion"
+              ><span class="num">1</span><span>Se connecter</span><span class="toc__points"></span><span class="toc__page">4</span></a
+            ><a class="toc__section" href="#connexion"
+              ><span>La première fois</span><span class="toc__points"></span><span class="toc__page">4</span></a
+            ><a class="toc__section" href="#connexion"
+              ><span>À chaque visite</span><span class="toc__points"></span><span class="toc__page">4</span></a
+            ><a class="toc__section" href="#connexion"
+              ><span>Mot de passe oublié</span><span class="toc__points"></span><span class="toc__page">4</span></a
+            >
+          </li>
+          <li>
+            <a class="toc__chapitre" href="#reperes"
+              ><span class="num">2</span><span>Se repérer dans l’application</span><span class="toc__points"></span
+              ><span class="toc__page">5</span></a
+            >
+          </li>
+          <li>
+            <a class="toc__chapitre" href="#garages"
+              ><span class="num">3</span><span>Vos garages</span><span class="toc__points"></span><span class="toc__page">6</span></a
+            ><a class="toc__section" href="#garages"
+              ><span>Les statuts</span><span class="toc__points"></span><span class="toc__page">6</span></a
+            ><a class="toc__section" href="#garages"
+              ><span>Le menu Historique</span><span class="toc__points"></span><span class="toc__page">6</span></a
+            >
+          </li>
+          <li>
+            <a class="toc__chapitre" href="#loyers"
+              ><span class="num">4</span><span>Historique des loyers</span><span class="toc__points"></span
+              ><span class="toc__page">7</span></a
+            ><a class="toc__section" href="#loyers"
+              ><span>Les états</span><span class="toc__points"></span><span class="toc__page">7</span></a
+            >
+          </li>
+          <li>
+            <a class="toc__chapitre" href="#locations"
+              ><span class="num">5</span><span>Vos locations</span><span class="toc__points"></span><span class="toc__page">8</span></a
+            ><a class="toc__section" href="#locations"
+              ><span>La fiche d’une location</span><span class="toc__points"></span><span class="toc__page">8</span></a
+            ><a class="toc__section" href="#locations"
+              ><span>Retrouver une ancienne location</span><span class="toc__points"></span><span class="toc__page">8</span></a
+            ><a class="toc__section" href="#locations"
+              ><span>Voir les locations d’un seul garage</span><span class="toc__points"></span><span class="toc__page">8</span></a
+            >
+          </li>
+          <li>
+            <a class="toc__chapitre" href="#paiements"
+              ><span class="num">6</span><span>Vos paiements</span><span class="toc__points"></span><span class="toc__page">9</span></a
+            ><a class="toc__section" href="#statuts"
+              ><span>Les statuts de paiement</span><span class="toc__points"></span><span class="toc__page">10</span></a
+            ><a class="toc__section" href="#statuts"
+              ><span>Un loyer en retard</span><span class="toc__points"></span><span class="toc__page">10</span></a
+            ><a class="toc__section" href="#statuts"
+              ><span>Le détail des versements</span><span class="toc__points"></span><span class="toc__page">10</span></a
+            ><a class="toc__section" href="#statuts"
+              ><span>Un paiement manque ou semble faux ?</span><span class="toc__points"></span><span class="toc__page">10</span></a
+            >
+          </li>
+          <li>
+            <a class="toc__chapitre" href="#listes"
+              ><span class="num">7</span><span>Listes et smartphone</span><span class="toc__points"></span
+              ><span class="toc__page">11</span></a
+            ><a class="toc__section" href="#listes"
+              ><span>Chercher, trier, combiner</span><span class="toc__points"></span><span class="toc__page">11</span></a
+            ><a class="toc__section" href="#listes"
+              ><span>Sur smartphone</span><span class="toc__points"></span><span class="toc__page">11</span></a
+            >
+          </li>
+          <li>
+            <a class="toc__chapitre" href="#aide"
+              ><span class="num">8</span><span>Mot de passe et questions</span><span class="toc__points"></span
+              ><span class="toc__page">12</span></a
+            ><a class="toc__section" href="#aide"
+              ><span>Changer votre mot de passe</span><span class="toc__points"></span><span class="toc__page">12</span></a
+            ><a class="toc__section" href="#aide"
+              ><span>En cas de problème</span><span class="toc__points"></span><span class="toc__page">12</span></a
+            >
+          </li>
+        </ol>
+      </nav>
+      <div class="pied"><span>Gestion de garages · Notice du Locataire</span><span>2</span></div>
+    </section>
+
+    <section class="page">
+      <header class="entete" id="essentiel">
+        <i class="fa-solid fa-star"></i>
+        <div>
+          <small>Pour commencer</small>
+          <h2>L’essentiel en une page</h2>
+        </div>
+      </header>
+      <p class="intro">
+        Votre espace vous permet de <b>consulter</b> tout ce qui concerne vos garages, à tout moment, sur ordinateur, tablette ou
+        smartphone. Vous n’y voyez que votre propre dossier.
+      </p>
+      <div class="colonnes">
+        <div class="carte">
+          <i class="fa-solid fa-eye"></i>
+          <h3>Ce que vous pouvez faire</h3>
+          <ul>
+            <li><i class="fa-solid fa-check"></i>Voir les garages que vous louez ou avez loués</li>
+            <li><i class="fa-solid fa-check"></i>Connaître votre loyer actuel, passé et à venir</li>
+            <li><i class="fa-solid fa-check"></i>Vérifier vos dates de location et vos clés</li>
+            <li><i class="fa-solid fa-check"></i>Suivre vos paiements mois par mois</li>
+            <li><i class="fa-solid fa-check"></i>Changer votre mot de passe</li>
+          </ul>
+        </div>
+        <div class="carte">
+          <i class="fa-solid fa-user-tie"></i>
+          <h3>Ce qui passe par votre gestionnaire</h3>
+          <ul>
+            <li><i class="fa-solid fa-xmark"></i>Payer en ligne : l’application affiche les paiements, elle ne les encaisse pas</li>
+            <li><i class="fa-solid fa-xmark"></i>Modifier un loyer, une date ou un nombre de clés</li>
+            <li><i class="fa-solid fa-xmark"></i>Commencer ou terminer une location</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <h3>Je cherche…</h3>
+        <table>
+          <tr>
+            <td><b>Combien je dois ce mois-ci</b></td>
+            <td>Paiements, carte « Attendu » et colonne « Montant »</td>
+          </tr>
+          <tr>
+            <td><b>Si mon paiement est arrivé</b></td>
+            <td>Paiements, colonne « Statut »</td>
+          </tr>
+          <tr>
+            <td><b>Si mon loyer va changer</b></td>
+            <td>Garages &gt; Historique des loyers, ligne « À venir »</td>
+          </tr>
+          <tr>
+            <td><b>Depuis quand je loue un garage</b></td>
+            <td>Locations, colonne « Début »</td>
+          </tr>
+          <tr>
+            <td><b>Combien de clés j’ai reçues</b></td>
+            <td>Locations, colonne « Clés »</td>
+          </tr>
+          <tr>
+            <td><b>Quand se termine ma location</b></td>
+            <td>Locations, colonne « Fin » (vide : pas de date prévue)</td>
+          </tr>
+          <tr>
+            <td><b>Ce qu’il me reste à payer</b></td>
+            <td>Paiements, mention « Reste » sous le montant</td>
+          </tr>
+          <tr>
+            <td><b>L’adresse de mon garage</b></td>
+            <td>Garages &gt; Historique des loyers, à côté du numéro</td>
+          </tr>
+        </table>
+      </div>
+      <div class="pied"><span>Gestion de garages · Notice du Locataire</span><span>3</span></div>
+    </section>
+
+    <section class="page">
+      <header class="entete" id="connexion">
+        <i class="fa-solid fa-right-to-bracket"></i>
+        <div>
+          <small>Chapitre 1</small>
+          <h2>Se connecter</h2>
+        </div>
+      </header>
+      <div class="colonnes colonnes--image colonnes--etroite">
+        <div class="etapes">
+          <h3>La première fois</h3>
+          <p>
+            Vous recevez un <b>identifiant</b> et un <b>mot de passe temporaire</b>. Connectez-vous avec eux : l’application vous demande
+            aussitôt de choisir votre propre mot de passe.
+          </p>
+          <div class="etape">
+            <span class="num">1</span>
+            <div>Retapez le mot de passe temporaire.</div>
+          </div>
+          <div class="etape">
+            <span class="num">2</span>
+            <div>Choisissez le vôtre. La longueur minimale est indiquée sous le champ.</div>
+          </div>
+          <div class="etape">
+            <span class="num">3</span>
+            <div>Saisissez-le une seconde fois, puis cliquez sur <b>Enregistrer</b>.</div>
+          </div>
+        </div>
+        <figure class="ecran">
+          <img src="captures/locataire/mot-de-passe-temporaire.png" alt="Choix d’un nouveau mot de passe" /><span
+            class="num"
+            style="--x: 4; --y: 36"
+            >1</span
+          ><span class="num" style="--x: 4; --y: 50.5">2</span><span class="num" style="--x: 4; --y: 70">3</span>
+        </figure>
+      </div>
+      <div class="colonnes colonnes--image colonnes--etroite">
+        <div class="etapes">
+          <h3>À chaque visite</h3>
+          <div class="etape">
+            <span class="num">1</span>
+            <div>Saisissez votre <b>identifiant</b>.</div>
+          </div>
+          <div class="etape">
+            <span class="num">2</span>
+            <div>Saisissez votre <b>mot de passe</b>. L’icône en forme d’œil l’affiche en clair.</div>
+          </div>
+          <div class="etape">
+            <span class="num">3</span>
+            <div>Cliquez sur <b>Se connecter</b>.</div>
+          </div>
+          <p>L’application rouvre la dernière page consultée sur cet appareil.</p>
+        </div>
+        <figure class="ecran">
+          <img src="captures/locataire/connexion.png" alt="Écran de connexion" /><span class="num" style="--x: 4; --y: 40.5">1</span
+          ><span class="num" style="--x: 4; --y: 61.5">2</span><span class="num" style="--x: 4; --y: 85">3</span>
+        </figure>
+      </div>
+      <div class="colonnes colonnes--image colonnes--etroite">
+        <div class="etapes">
+          <h3>Mot de passe oublié</h3>
+          <p>Sur l’écran de connexion, cliquez sur <b>Mot de passe oublié ?</b></p>
+          <div class="etape">
+            <span class="num">1</span>
+            <div>Saisissez votre identifiant.</div>
+          </div>
+          <div class="etape">
+            <span class="num">2</span>
+            <div>Cliquez sur <b>Envoyer le lien</b>.</div>
+          </div>
+          <div class="etape">
+            <span class="num">3</span>
+            <div>
+              Ouvrez l’e-mail reçu et choisissez un nouveau mot de passe. Le lien est valable <b>1 heure</b> et ne sert qu’une fois.
+            </div>
+          </div>
+        </div>
+        <figure class="ecran">
+          <img src="captures/locataire/mot-de-passe-oublie.png" alt="Demande d’un lien de réinitialisation" /><span
+            class="num"
+            style="--x: 4; --y: 52"
+            >1</span
+          ><span class="num" style="--x: 4; --y: 67.5">2</span>
+        </figure>
+      </div>
+      <div class="pied"><span>Gestion de garages · Notice du Locataire</span><span>4</span></div>
+    </section>
+
+    <section class="page">
+      <header class="entete" id="reperes">
+        <i class="fa-solid fa-compass"></i>
+        <div>
+          <small>Chapitre 2</small>
+          <h2>Se repérer dans l’application</h2>
+        </div>
+      </header>
+      <p class="intro">Tous les écrans ont la même organisation : le menu à gauche, le contenu à droite.</p>
+      <figure class="ecran">
+        <img src="captures/locataire/ecran.png" alt="L’écran complet avec ses repères" /><span class="num" style="--x: 24.6; --y: 7.2"
+          >1</span
+        ><span class="num" style="--x: 90.8; --y: 7.2">2</span><span class="num" style="--x: 24.2; --y: 17.5">3</span
+        ><span class="num" style="--x: 64.3; --y: 20">4</span><span class="num" style="--x: 62.8; --y: 28.4">5</span
+        ><span class="num" style="--x: 81.1; --y: 38.9">6</span><span class="num" style="--x: 1.5; --y: 77">7</span
+        ><span class="num" style="--x: 1.5; --y: 89.7">8</span>
+      </figure>
+      <div class="etapes etapes--deux">
+        <div class="etape">
+          <span class="num">1</span>
+          <div><b>Bouton du menu</b> : le réduit à une colonne d’icônes, ou le rouvre.</div>
+        </div>
+        <div class="etape">
+          <span class="num">2</span>
+          <div><b>Langue</b> : français ou anglais. Votre choix est mémorisé.</div>
+        </div>
+        <div class="etape">
+          <span class="num">3</span>
+          <div><b>Menu</b> : Garages (avec ses trois pages), Locations et Paiements.</div>
+        </div>
+        <div class="etape">
+          <span class="num">4</span>
+          <div><b>Filtres</b> : le nombre entre parenthèses indique combien de lignes ils contiennent.</div>
+        </div>
+        <div class="etape">
+          <span class="num">5</span>
+          <div><b>Recherche</b> : tapez quelques lettres, la liste se réduit.</div>
+        </div>
+        <div class="etape">
+          <span class="num">6</span>
+          <div><b>En-têtes de colonne</b> : un clic trie la liste.</div>
+        </div>
+        <div class="etape">
+          <span class="num">7</span>
+          <div><b>Votre compte</b> : votre nom et votre profil.</div>
+        </div>
+        <div class="etape">
+          <span class="num">8</span>
+          <div><b>Notice, mot de passe, déconnexion</b> : cette notice se télécharge ici.</div>
+        </div>
+      </div>
+      <div class="astuce">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <div>Sur un appareil partagé, terminez toujours par <b>Se déconnecter</b>, puis confirmez avec <b>Oui</b>.</div>
+      </div>
+      <div class="pied"><span>Gestion de garages · Notice du Locataire</span><span>5</span></div>
+    </section>
+
+    <section class="page">
+      <header class="entete" id="garages">
+        <i class="fa-solid fa-warehouse"></i>
+        <div>
+          <small>Chapitre 3</small>
+          <h2>Vos garages</h2>
+        </div>
+      </header>
+      <p class="intro"><b>Garages &gt; Liste des garages</b> réunit les garages que vous louez et ceux que vous avez loués.</p>
+      <figure class="ecran">
+        <img src="captures/locataire/garages.png" alt="Liste des garages" /><span class="num" style="--x: 16.2; --y: 29">1</span
+        ><span class="num" style="--x: 33.6; --y: 29">2</span><span class="num" style="--x: 67.5; --y: 29">3</span
+        ><span class="num" style="--x: 78.6; --y: 48">4</span><span class="num" style="--x: 97.4; --y: 48">5</span>
+      </figure>
+      <div class="etapes etapes--deux">
+        <div class="etape">
+          <span class="num">1</span>
+          <div><b>Clés</b> et <b>Réserve</b> : clés existantes, et clés gardées par le gestionnaire.</div>
+        </div>
+        <div class="etape">
+          <span class="num">2</span>
+          <div><b>Loyer</b> : montant mensuel en vigueur aujourd’hui.</div>
+        </div>
+        <div class="etape">
+          <span class="num">3</span>
+          <div><b>Statut</b> du garage, expliqué ci-dessous.</div>
+        </div>
+        <div class="etape">
+          <span class="num">4</span>
+          <div><b>Historique</b> : ouvre celui des loyers ou des locations.</div>
+        </div>
+        <div class="etape">
+          <span class="num">5</span>
+          <div><b>Visualiser</b> : ouvre la fiche du garage, en lecture seule.</div>
+        </div>
+      </div>
+      <div class="colonnes">
+        <div>
+          <h3>Les statuts</h3>
+          <table>
+            <tr>
+              <td><span class="badge badge--vert">Loué</span></td>
+              <td>Une location est en cours.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge--bleu">Libre</span></td>
+              <td>Le garage n’est plus loué.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge--orange">Indisponible</span></td>
+              <td>Il ne peut pas être loué, par exemple pour travaux.</td>
+            </tr>
+          </table>
+        </div>
+        <div>
+          <h3>
+            Le menu Historique <span class="bouton"><i class="fa-solid fa-ellipsis"></i></span>
+          </h3>
+          <figure class="ecran" style="overflow: hidden; height: 34mm; margin-top: 2mm">
+            <img
+              src="captures/locataire/garages-menu.png"
+              alt="Menu Historique ouvert"
+              style="width: 172mm; max-width: none; margin-left: -87mm"
+            />
+          </figure>
+        </div>
+      </div>
+      <div class="astuce">
+        <i class="fa-solid fa-circle-info"></i>
+        <div>
+          Un garage que vous avez quitté reste dans la liste. S’il est loué à quelqu’un d’autre, il est affiché <b>Loué</b>, sans le nom de
+          son locataire.
+        </div>
+      </div>
+      <div class="pied"><span>Gestion de garages · Notice du Locataire</span><span>6</span></div>
+    </section>
+
+    <section class="page">
+      <header class="entete" id="loyers">
+        <i class="fa-solid fa-coins"></i>
+        <div>
+          <small>Chapitre 4</small>
+          <h2>Historique des loyers</h2>
+        </div>
+      </header>
+      <p class="intro">
+        Tous les montants d’un garage, du plus récent au plus ancien. C’est ici que vous voyez <b>à l’avance</b> un changement de loyer.
+      </p>
+      <figure class="ecran">
+        <img
+          src="captures/locataire/historique-loyers.png"
+          alt="Historique des loyers du garage G01"
+          style="aspect-ratio: 1696/1110; object-fit: cover; object-position: top"
+        /><span class="num" style="--x: 14; --y: 7.1">1</span><span class="num" style="--x: 31.5; --y: 23">2</span
+        ><span class="num" style="--x: 31.5; --y: 63">3</span>
+      </figure>
+      <div class="etapes">
+        <div class="etape">
+          <span class="num">1</span>
+          <div><b>Choisissez un garage</b> dans la colonne de gauche.</div>
+        </div>
+        <div class="etape">
+          <span class="num">2</span>
+          <div><b>Son résumé</b> : adresse, statut, loyer actuel et locataire actuel.</div>
+        </div>
+        <div class="etape">
+          <span class="num">3</span>
+          <div><b>Ses loyers</b> : montant, dates de début et de fin, état.</div>
+        </div>
+      </div>
+      <div>
+        <h3>Les états</h3>
+        <table>
+          <tr>
+            <td style="width: 32mm"><span class="badge badge--bleu">À venir</span></td>
+            <td>Nouveau loyer déjà prévu. Il s’appliquera à partir de sa date de début.</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge--vert">En vigueur</span></td>
+            <td>Loyer appliqué aujourd’hui.</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge--gris">Clôturé</span></td>
+            <td>Ancien loyer, remplacé par le suivant.</td>
+          </tr>
+        </table>
+      </div>
+      <div class="astuce">
+        <i class="fa-solid fa-lightbulb"></i>
+        <div>
+          <b>Dans l’exemple</b> : le loyer du G01 est de 90 € jusqu’au 31/01/2027, puis de 95 € à partir du 01/02/2027. Les consignes
+          affichées sous le tableau s’adressent au gestionnaire.
+        </div>
+      </div>
+      <div class="pied"><span>Gestion de garages · Notice du Locataire</span><span>7</span></div>
+    </section>
+
+    <section class="page">
+      <header class="entete" id="locations">
+        <i class="fa-solid fa-file-signature"></i>
+        <div>
+          <small>Chapitre 5</small>
+          <h2>Vos locations</h2>
+        </div>
+      </header>
+      <p class="intro">Le menu <b>Locations</b> répond à trois questions : quel garage, depuis quand, avec combien de clés.</p>
+      <figure class="ecran">
+        <img src="captures/locataire/locations.png" alt="Liste des locations actives" /><span class="num" style="--x: 43; --y: 7">1</span
+        ><span class="num" style="--x: 52.8; --y: 40">2</span><span class="num" style="--x: 79; --y: 32.5">3</span
+        ><span class="num" style="--x: 97; --y: 55.5">4</span>
+      </figure>
+      <div class="etapes etapes--deux">
+        <div class="etape">
+          <span class="num">1</span>
+          <div><b>Filtres</b> : actives, à venir ou terminées.</div>
+        </div>
+        <div class="etape">
+          <span class="num">2</span>
+          <div><b>Début</b> et <b>Fin</b> : une fin vide signifie que la location n’a pas d’échéance.</div>
+        </div>
+        <div class="etape">
+          <span class="num">3</span>
+          <div><b>Clés</b> : le nombre de clés qui vous ont été remises.</div>
+        </div>
+        <div class="etape">
+          <span class="num">4</span>
+          <div><b>Visualiser</b> : ouvre la fiche ci-dessous.</div>
+        </div>
+      </div>
+      <div class="colonnes colonnes--image">
+        <div class="etapes">
+          <div>
+            <h3>La fiche d’une location</h3>
+            <p>Les champs sont grisés : la fiche se consulte, elle ne se modifie pas. Fermez-la avec <b>Annuler</b> ou la croix.</p>
+          </div>
+          <div>
+            <h3>Retrouver une ancienne location</h3>
+            <p>
+              Cliquez sur <b>Terminées</b>. Deux dates apparaissent pour ne garder que les locations <b>finies</b> pendant cette période.
+            </p>
+          </div>
+          <div>
+            <h3>Voir les locations d’un seul garage</h3>
+            <p>Ouvrez <b>Garages &gt; Historique des locations</b> et choisissez le garage. Seules vos propres locations s’affichent.</p>
+          </div>
+        </div>
+        <figure class="ecran"><img src="captures/locataire/location.png" alt="Fiche d’une location en lecture seule" /></figure>
+      </div>
+      <div class="pied"><span>Gestion de garages · Notice du Locataire</span><span>8</span></div>
+    </section>
+
+    <section class="page">
+      <header class="entete" id="paiements">
+        <i class="fa-solid fa-euro-sign"></i>
+        <div>
+          <small>Chapitre 6</small>
+          <h2>Vos paiements</h2>
+        </div>
+      </header>
+      <p class="intro">Le menu <b>Paiements</b> affiche <b>un mois à la fois</b>, avec une ligne par garage loué.</p>
+      <figure class="ecran" style="width: 164mm; align-self: center">
+        <img src="captures/locataire/paiements.png" alt="Paiements du mois de décembre 2026" /><span class="num" style="--x: 25; --y: 5"
+          >1</span
+        ><span class="num" style="--x: 29.5; --y: 14.5">2</span><span class="num" style="--x: 50; --y: 38">3</span
+        ><span class="num" style="--x: 35.3; --y: 81">4</span><span class="num" style="--x: 72.2; --y: 59">5</span
+        ><span class="num" style="--x: 97.8; --y: 81.2">6</span>
+      </figure>
+      <div class="etapes etapes--deux">
+        <div class="etape">
+          <span class="num">1</span>
+          <div><b>Mois affiché</b> : cliquez pour en choisir un autre, passé ou futur.</div>
+        </div>
+        <div class="etape">
+          <span class="num">2</span>
+          <div><b>Résumé du mois</b> : attendu, encaissé (virement et espèces) et en retard.</div>
+        </div>
+        <div class="etape">
+          <span class="num">3</span>
+          <div><b>Filtres</b> par statut de paiement.</div>
+        </div>
+        <div class="etape">
+          <span class="num">4</span>
+          <div><b>Montant</b> du loyer et, pour un paiement partiel, le <b>reste</b> à payer.</div>
+        </div>
+        <div class="etape">
+          <span class="num">5</span>
+          <div><b>Statut</b> du paiement, expliqué page suivante.</div>
+        </div>
+        <div class="etape">
+          <span class="num">6</span>
+          <div>
+            <b>Détail des versements</b> <span class="bouton"><i class="fa-solid fa-list"></i></span> : visible dès qu’un paiement a été
+            reçu.
+          </div>
+        </div>
+      </div>
+      <div class="astuce">
+        <i class="fa-solid fa-clock"></i>
+        <div>
+          Un paiement apparaît lorsque votre gestionnaire l’a <b>enregistré</b>. Il peut donc s’écouler un peu de temps entre votre virement
+          et son affichage.
+        </div>
+      </div>
+      <div class="pied"><span>Gestion de garages · Notice du Locataire</span><span>9</span></div>
+    </section>
+
+    <section class="page">
+      <header class="entete" id="statuts">
+        <i class="fa-solid fa-euro-sign"></i>
+        <div>
+          <small>Chapitre 6 (suite)</small>
+          <h2>Comprendre vos paiements</h2>
+        </div>
+      </header>
+      <div>
+        <h3>Les statuts</h3>
+        <table>
+          <tr>
+            <td style="width: 32mm"><span class="badge badge--vert">Payé</span></td>
+            <td>Le loyer du mois est entièrement réglé.</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge--orange">Partiel</span></td>
+            <td>Une partie est réglée. Le reste à payer est écrit sous le montant, en rouge s’il est en retard.</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge--orange">À payer</span></td>
+            <td>Rien n’a encore été enregistré, et l’échéance n’est pas dépassée.</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge--rouge">À payer</span></td>
+            <td>Rien n’a été enregistré et le paiement est <b>en retard</b>.</td>
+          </tr>
+        </table>
+      </div>
+      <div>
+        <h3>Un loyer en retard</h3>
+        <p>
+          Un loyer est en retard quand son mois est terminé, ou plus tôt si votre gestionnaire a fixé un jour limite. Ici, celui de novembre
+          n’a pas été payé pour le G12 :
+        </p>
+        <figure class="ecran" style="margin-top: 2.5mm; width: 154mm">
+          <img src="captures/locataire/retard.png" alt="Loyer de novembre en retard, badge À payer rouge" />
+        </figure>
+      </div>
+      <div class="colonnes" style="grid-template-columns: 1fr 84mm; align-items: center; gap: 8mm">
+        <div class="etapes">
+          <h3>Le détail des versements</h3>
+          <p>
+            Un loyer peut être réglé en plusieurs fois. Cliquez sur <span class="bouton"><i class="fa-solid fa-list"></i></span> pour voir :
+          </p>
+          <div class="etape">
+            <span class="num">1</span>
+            <div>le montant <b>dû</b>, <b>reçu</b> et le <b>reste dû</b> ;</div>
+          </div>
+          <div class="etape">
+            <span class="num">2</span>
+            <div>chaque versement, avec sa date et son montant ;</div>
+          </div>
+          <div class="etape">
+            <span class="num">3</span>
+            <div>son mode de paiement, représenté par une icône.</div>
+          </div>
+          <p>
+            <i class="fa-solid fa-credit-card" style="color: var(--titre)"></i> <b>Virement</b> &nbsp;&nbsp;
+            <i class="fa-solid fa-coins" style="color: var(--titre)"></i> <b>Espèces</b>
+          </p>
+        </div>
+        <figure class="ecran">
+          <img src="captures/locataire/versements.png" alt="Détail des versements du garage G12" /><span
+            class="num"
+            style="--x: 2.6; --y: 36"
+            >1</span
+          ><span class="num" style="--x: 2.6; --y: 66.5">2</span><span class="num" style="--x: 53; --y: 66.5">3</span>
+        </figure>
+      </div>
+      <div class="astuce">
+        <i class="fa-solid fa-lightbulb"></i>
+        <div><b>Dans l’exemple</b> : 30 € reçus en espèces et 20 € par virement, sur 90 €. Il reste 40 €.</div>
+      </div>
+      <div class="carte carte--fond">
+        <h3>Un paiement manque ou semble faux ?</h3>
+        <p>
+          Vérifiez d’abord que le bon <b>mois</b> est affiché et que le filtre est sur <b>Tous</b>. Si l’écart persiste, contactez votre
+          gestionnaire avec la date, le montant et le numéro du garage. Un versement ne peut être corrigé que de son côté.
+        </p>
+      </div>
+      <div class="pied"><span>Gestion de garages · Notice du Locataire</span><span>10</span></div>
+    </section>
+
+    <section class="page">
+      <header class="entete" id="listes">
+        <i class="fa-solid fa-mobile-screen"></i>
+        <div>
+          <small>Chapitre 7</small>
+          <h2>Listes et smartphone</h2>
+        </div>
+      </header>
+      <div class="colonnes colonnes--trois">
+        <div class="carte">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <h3>Chercher</h3>
+          <p>Tapez par exemple « G12 ». Effacez le texte pour retrouver toute la liste.</p>
+        </div>
+        <div class="carte">
+          <i class="fa-solid fa-sort"></i>
+          <h3>Trier</h3>
+          <p>Un clic sur un en-tête trie par ordre croissant, un deuxième décroissant, un troisième annule.</p>
+        </div>
+        <div class="carte">
+          <i class="fa-solid fa-layer-group"></i>
+          <h3>Combiner</h3>
+          <p>Triez plusieurs colonnes à la suite. <b>Annuler les tris</b> remet l’ordre de départ.</p>
+        </div>
+      </div>
+      <h3>Sur smartphone</h3>
+      <div class="telephones">
+        <div class="telephone">
+          <img src="captures/locataire/mobile-paiements.png" alt="Les paiements sur smartphone" /><span class="num" style="--x: 0; --y: 7"
+            >1</span
+          ><span class="num" style="--x: 100; --y: 73.5">2</span><span class="num" style="--x: 0; --y: 84">3</span>
+        </div>
+        <div class="telephone"><img src="captures/locataire/mobile-menu.png" alt="Le menu ouvert sur smartphone" /></div>
+      </div>
+      <div class="etapes">
+        <div class="etape">
+          <span class="num">1</span>
+          <div>Ce bouton ouvre le <b>menu</b> (image de droite). Touchez à côté pour le refermer.</div>
+        </div>
+        <div class="etape">
+          <span class="num">2</span>
+          <div><b>Trier</b> remplace le clic sur les en-têtes de colonne.</div>
+        </div>
+        <div class="etape">
+          <span class="num">3</span>
+          <div>Chaque ligne de tableau devient une <b>carte</b>. Faites défiler pour voir la suite.</div>
+        </div>
+      </div>
+      <div class="astuce">
+        <i class="fa-solid fa-circle-info"></i>
+        <div>
+          Rien à installer : ouvrez la même adresse que sur ordinateur. S’il manque un écran, c’est que l’administrateur l’a réservé à
+          d’autres appareils.
+        </div>
+      </div>
+      <div class="pied"><span>Gestion de garages · Notice du Locataire</span><span>11</span></div>
+    </section>
+
+    <section class="page">
+      <header class="entete" id="aide">
+        <i class="fa-solid fa-circle-question"></i>
+        <div>
+          <small>Chapitre 8</small>
+          <h2>Mot de passe et questions</h2>
+        </div>
+      </header>
+      <div class="colonnes colonnes--image">
+        <div class="etapes">
+          <h3>Changer votre mot de passe</h3>
+          <div class="etape">
+            <span class="num">1</span>
+            <div>En bas du menu, cliquez sur <b>Modifier mon mot de passe</b>.</div>
+          </div>
+          <div class="etape">
+            <span class="num">2</span>
+            <div>Saisissez l’actuel, puis deux fois le nouveau.</div>
+          </div>
+          <div class="etape">
+            <span class="num">3</span>
+            <div>Cliquez sur <b>Enregistrer</b>.</div>
+          </div>
+          <p>Les champs marqués d’un <b style="color: #d40505">*</b> sont obligatoires. S’il en manque un, il est entouré de rouge.</p>
+        </div>
+        <figure class="ecran"><img src="captures/locataire/mot-de-passe.png" alt="Fenêtre Modifier mon mot de passe" /></figure>
+      </div>
+      <div>
+        <h3>En cas de problème</h3>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 66mm">Vous voyez</th>
+              <th>Que faire</th>
+            </tr>
+          </thead>
+          <tr>
+            <td><b>Login ou mot de passe incorrect.</b></td>
+            <td>Vérifiez les majuscules ou voyez « Mot de passe oublié », page 4.</td>
+          </tr>
+          <tr>
+            <td><b>Ce compte est désactivé.</b></td>
+            <td>Contactez votre gestionnaire.</td>
+          </tr>
+          <tr>
+            <td><b>Votre session a expiré.</b> ou <b>Votre session a été fermée.</b></td>
+            <td>Reconnectez-vous. C’est une protection normale après un certain temps ; vos données sont intactes.</td>
+          </tr>
+          <tr>
+            <td><b>Site en maintenance</b></td>
+            <td>Patientez : la page vérifie seule le retour du site. Le bouton « Réessayer » le vérifie tout de suite.</td>
+          </tr>
+          <tr>
+            <td><b>Aucun résultat.</b></td>
+            <td>Effacez la recherche et changez de filtre ou de mois.</td>
+          </tr>
+          <tr>
+            <td>Aucun e-mail de réinitialisation</td>
+            <td>Regardez dans les courriers indésirables, puis demandez à votre gestionnaire l’adresse enregistrée pour votre compte.</td>
+          </tr>
+        </table>
+      </div>
+      <div class="carte carte--fond">
+        <h3>Une question sur votre dossier ?</h3>
+        <p>
+          Loyer, clés, fin de location ou paiement : votre gestionnaire est votre interlocuteur. Indiquez-lui toujours le
+          <b>numéro du garage</b>.
+        </p>
+      </div>
+      <div class="pied"><span>Gestion de garages · Notice du Locataire</span><span>12</span></div>
+    </section>
+  </body>
+</html>

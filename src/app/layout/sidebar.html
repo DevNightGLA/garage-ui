@@ -67,6 +67,19 @@
     </div>
   }
   <hr class="sb__line sb__line--thin" />
+  @if (notice(); as file) {
+    <a
+      class="sb__action"
+      [href]="'/notices/' + file"
+      [download]="file"
+      type="application/pdf"
+      hreflang="fr"
+      [appTooltip]="collapsed() ? ('nav.notice' | translate) : null"
+    >
+      <span class="sb__action-icon"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>
+      <span class="sb__label">{{ 'nav.notice' | translate }}</span>
+    </a>
+  }
   <button
     type="button"
     class="sb__action"

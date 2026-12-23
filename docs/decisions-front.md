@@ -92,6 +92,12 @@ pas celui du filtre affiché, la liste bascule sur le filtre du nouveau statut, 
 | Paiements, paiement d'une ligne | RG-PAI-11 : un paiement fait passer la ligne à Partiel ou Payé ; rien sur l'onglet affiché | La liste bascule sur le filtre du statut renvoyé (À payer → Payé ou Partiel), page 1 ; depuis « Tous », ou si le statut ne change pas (Partiel → Partiel), elle reste et garde sa page. La recherche reste : la ligne y répondait déjà. Coût : enchaîner plusieurs paiements depuis « À payer » oblige à revenir sur l'onglet. L'annulation d'un versement (fenêtre du détail, qui reste ouverte) ne fait pas basculer la liste |
 | Avis de loyer et relances, envoi et contact manuel | Maquette : l'écran reste sur l'onglet « À envoyer » / « À relancer » | Après un envoi groupé (au moins un message parti) ou un contact manuel (« Marquer comme informé / relancé »), la liste bascule sur « Envoyés » / « Relancés », page 1 ; un envoi qui ne part pour personne recharge seulement. La recherche reste. Même coût que Paiements pour qui traite les lignes une à une |
 
+## Notices d'utilisation (23/12/2026)
+
+Une notice PDF par profil, au bas du menu ; le lien suit le profil connecté et n'apparaît pas pour un profil sans notice. Réalisées une par une :
+Locataire (fait), puis Gestionnaire et Admin. Le PDF est un fichier statique du front (`public/notices`), en français seulement : il ne contient
+aucune donnée réelle, mais son adresse est accessible sans connexion. Sources et génération : `notices/README.md`.
+
 ## Corrections faites en passant
 
 - Colonne Remarques des écrans Garages et Locataires (23/12/2026) : masquée sans le droit `REM` voir. Le profil Locataire voyait un bouton que l'API
