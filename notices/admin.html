@@ -1,0 +1,1514 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Notice d’utilisation · Administrateur</title>
+    <link
+      rel="stylesheet"
+      href="../node_modules/@fortawesome/fontawesome-free/css/fontawesome.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="../node_modules/@fortawesome/fontawesome-free/css/regular.min.css"
+    />
+    <link rel="stylesheet" href="../node_modules/@fortawesome/fontawesome-free/css/solid.min.css" />
+    <link rel="stylesheet" href="notice.css" />
+  </head>
+  <body>
+    <section class="page couverture">
+      <img class="couverture__dessin" src="couverture.svg" alt="" />
+      <div class="couverture__marque"><i class="fa-solid fa-warehouse"></i>Gestion de garages</div>
+      <div class="couverture__titre">
+        <h1>Notice<br />d’utilisation</h1>
+        <div class="couverture__profil">Administrateur</div>
+        <p>Les comptes, les droits et les réglages,<br />en plus de la gestion quotidienne.</p>
+      </div>
+      <dl class="couverture__version">
+        <div>
+          <dt>Version du programme</dt>
+          <dd data-version></dd>
+        </div>
+        <div>
+          <dt>Édition</dt>
+          <dd>Décembre 2026</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="page">
+      <header class="entete">
+        <i class="fa-solid fa-list-ul"></i>
+        <div>
+          <small>Sommaire</small>
+          <h2>Table des matières</h2>
+        </div>
+      </header>
+      <nav>
+        <ol class="toc toc--deux">
+          <li>
+            <a class="toc__chapitre" href="#essentiel"
+              ><span class="num"><i class="fa-solid fa-star"></i></span
+              ><span>L’essentiel en une page</span><span class="toc__points"></span
+              ><span class="toc__page"></span></a
+            ><a class="toc__section" href="#essentiel"
+              ><span>Je veux…</span><span class="toc__points"></span><span class="toc__page"></span
+            ></a>
+          </li>
+          <li>
+            <a class="toc__chapitre" href="#connexion"
+              ><span class="num"></span><span>Se connecter</span><span class="toc__points"></span
+              ><span class="toc__page"></span></a
+            ><a class="toc__section" href="#connexion"
+              ><span>La première fois</span><span class="toc__points"></span
+              ><span class="toc__page"></span></a
+            ><a class="toc__section" href="#connexion"
+              ><span>Mot de passe oublié</span><span class="toc__points"></span
+              ><span class="toc__page"></span
+            ></a>
+          </li>
+          <li>
+            <a class="toc__chapitre" href="#reperes"
+              ><span class="num"></span><span>Se repérer dans l’application</span
+              ><span class="toc__points"></span><span class="toc__page"></span
+            ></a>
+          </li>
+          <li>
+            <a class="toc__chapitre" href="#utilisateurs"
+              ><span class="num"></span><span>Les utilisateurs</span
+              ><span class="toc__points"></span><span class="toc__page"></span></a
+            ><a class="toc__section" href="#utilisateurs"
+              ><span>Quel profil choisir&nbsp;?</span><span class="toc__points"></span
+              ><span class="toc__page"></span></a
+            ><a class="toc__section" href="#utilisateur-nouveau"
+              ><span>Créer un utilisateur</span><span class="toc__points"></span
+              ><span class="toc__page"></span></a
+            ><a class="toc__section" href="#utilisateur-gerer"
+              ><span>Les actions d’une ligne</span><span class="toc__points"></span
+              ><span class="toc__page"></span></a
+            ><a class="toc__section" href="#utilisateur-gerer"
+              ><span>Mot de passe perdu</span><span class="toc__points"></span
+              ><span class="toc__page"></span></a
+            ><a class="toc__section" href="#utilisateur-gerer"
+              ><span>Départ d’une personne</span><span class="toc__points"></span
+              ><span class="toc__page"></span
+            ></a>
+          </li>
+          <li>
+            <a class="toc__chapitre" href="#droits"
+              ><span class="num"></span><span>Droits d’accès</span><span class="toc__points"></span
+              ><span class="toc__page"></span></a
+            ><a class="toc__section" href="#droits"
+              ><span>Lire les cases</span><span class="toc__points"></span
+              ><span class="toc__page"></span></a
+            ><a class="toc__section" href="#droits-actions"
+              ><span>Actions autorisées</span><span class="toc__points"></span
+              ><span class="toc__page"></span></a
+            ><a class="toc__section" href="#droits-actions"
+              ><span>Accès selon l’appareil</span><span class="toc__points"></span
+              ><span class="toc__page"></span
+            ></a>
+          </li>
+          <li>
+            <a class="toc__chapitre" href="#parametres"
+              ><span class="num"></span><span>Paramètres</span><span class="toc__points"></span
+              ><span class="toc__page"></span></a
+            ><a class="toc__section" href="#parametres"
+              ><span>Paramètres métier</span><span class="toc__points"></span
+              ><span class="toc__page"></span></a
+            ><a class="toc__section" href="#parametres-application"
+              ><span>Expéditeur</span><span class="toc__points"></span
+              ><span class="toc__page"></span></a
+            ><a class="toc__section" href="#parametres-application"
+              ><span>Affichage</span><span class="toc__points"></span
+              ><span class="toc__page"></span></a
+            ><a class="toc__section" href="#parametres-application"
+              ><span>Sécurité</span><span class="toc__points"></span><span class="toc__page"></span
+            ></a>
+          </li>
+          <li>
+            <a class="toc__chapitre" href="#modeles"
+              ><span class="num"></span><span>Modèles de messages</span
+              ><span class="toc__points"></span><span class="toc__page"></span></a
+            ><a class="toc__section" href="#modeles"
+              ><span>Modifier un modèle</span><span class="toc__points"></span
+              ><span class="toc__page"></span
+            ></a>
+          </li>
+          <li>
+            <a class="toc__chapitre" href="#journal"
+              ><span class="num"></span><span>Journal d’audit</span><span class="toc__points"></span
+              ><span class="toc__page"></span></a
+            ><a class="toc__section" href="#journal-chercher"
+              ><span>Recherche par critères</span><span class="toc__points"></span
+              ><span class="toc__page"></span></a
+            ><a class="toc__section" href="#journal-chercher"
+              ><span>Exemples</span><span class="toc__points"></span><span class="toc__page"></span
+            ></a>
+          </li>
+          <li>
+            <a class="toc__chapitre" href="#maintenance"
+              ><span class="num"></span><span>Maintenance</span><span class="toc__points"></span
+              ><span class="toc__page"></span></a
+            ><a class="toc__section" href="#maintenance"
+              ><span>Rouvrir le site</span><span class="toc__points"></span
+              ><span class="toc__page"></span
+            ></a>
+          </li>
+          <li>
+            <a class="toc__chapitre" href="#tableau"
+              ><span class="num"></span><span>Tableau de bord</span><span class="toc__points"></span
+              ><span class="toc__page"></span
+            ></a>
+          </li>
+          <li>
+            <a class="toc__chapitre" href="#garages"
+              ><span class="num"></span><span>Vos garages</span><span class="toc__points"></span
+              ><span class="toc__page"></span></a
+            ><a class="toc__section" href="#garage-fiche"
+              ><span>Créer, modifier, supprimer</span><span class="toc__points"></span
+              ><span class="toc__page"></span
+            ></a>
+          </li>
+          <li>
+            <a class="toc__chapitre" href="#loyers"
+              ><span class="num"></span><span>Historique des loyers</span
+              ><span class="toc__points"></span><span class="toc__page"></span></a
+            ><a class="toc__section" href="#loyers"
+              ><span>Changer un loyer</span><span class="toc__points"></span
+              ><span class="toc__page"></span></a
+            ><a class="toc__section" href="#loyers-regles"
+              ><span>Historique des locations</span><span class="toc__points"></span
+              ><span class="toc__page"></span
+            ></a>
+          </li>
+          <li>
+            <a class="toc__chapitre" href="#locataires"
+              ><span class="num"></span><span>Vos locataires</span><span class="toc__points"></span
+              ><span class="toc__page"></span></a
+            ><a class="toc__section" href="#locataire-fiche"
+              ><span>Créer, modifier, supprimer</span><span class="toc__points"></span
+              ><span class="toc__page"></span
+            ></a>
+          </li>
+          <li>
+            <a class="toc__chapitre" href="#chronologie"
+              ><span class="num"></span><span>Chronologie d’un locataire</span
+              ><span class="toc__points"></span><span class="toc__page"></span
+            ></a>
+          </li>
+          <li>
+            <a class="toc__chapitre" href="#locations"
+              ><span class="num"></span><span>Vos locations</span><span class="toc__points"></span
+              ><span class="toc__page"></span></a
+            ><a class="toc__section" href="#location-nouvelle"
+              ><span>Louer un garage</span><span class="toc__points"></span
+              ><span class="toc__page"></span></a
+            ><a class="toc__section" href="#location-fin"
+              ><span>Terminer une location</span><span class="toc__points"></span
+              ><span class="toc__page"></span
+            ></a>
+          </li>
+          <li>
+            <a class="toc__chapitre" href="#paiements"
+              ><span class="num"></span><span>Vos paiements</span><span class="toc__points"></span
+              ><span class="toc__page"></span></a
+            ><a class="toc__section" href="#paiement"
+              ><span>Enregistrer, annuler</span><span class="toc__points"></span
+              ><span class="toc__page"></span
+            ></a>
+          </li>
+          <li>
+            <a class="toc__chapitre" href="#remarques"
+              ><span class="num"></span><span>Remarques</span><span class="toc__points"></span
+              ><span class="toc__page"></span
+            ></a>
+          </li>
+          <li>
+            <a class="toc__chapitre" href="#avis"
+              ><span class="num"></span><span>Avis de loyer</span><span class="toc__points"></span
+              ><span class="toc__page"></span
+            ></a>
+          </li>
+          <li>
+            <a class="toc__chapitre" href="#relances"
+              ><span class="num"></span><span>Relances d’impayés</span
+              ><span class="toc__points"></span><span class="toc__page"></span
+            ></a>
+          </li>
+          <li>
+            <a class="toc__chapitre" href="#message-libre"
+              ><span class="num"></span><span>Message libre</span><span class="toc__points"></span
+              ><span class="toc__page"></span
+            ></a>
+          </li>
+          <li>
+            <a class="toc__chapitre" href="#statistiques"
+              ><span class="num"></span><span>Statistiques</span><span class="toc__points"></span
+              ><span class="toc__page"></span
+            ></a>
+          </li>
+          <li>
+            <a class="toc__chapitre" href="#listes"
+              ><span class="num"></span><span>Listes, dates et smartphone</span
+              ><span class="toc__points"></span><span class="toc__page"></span
+            ></a>
+          </li>
+          <li>
+            <a class="toc__chapitre" href="#aide"
+              ><span class="num"></span><span>Mot de passe et questions</span
+              ><span class="toc__points"></span><span class="toc__page"></span></a
+            ><a class="toc__section" href="#aide"
+              ><span>Quand on vous appelle</span><span class="toc__points"></span
+              ><span class="toc__page"></span
+            ></a>
+          </li>
+        </ol>
+      </nav>
+      <div class="pied">
+        <span>Gestion de garages · Notice de l’Administrateur</span><span></span>
+      </div>
+    </section>
+
+    <section class="page">
+      <header class="entete" id="essentiel">
+        <i class="fa-solid fa-star"></i>
+        <div>
+          <small>Pour commencer</small>
+          <h2>L’essentiel en une page</h2>
+        </div>
+      </header>
+      <p class="intro">
+        Vous avez tous les droits&nbsp;: ceux du Gestionnaire pour le travail quotidien, et le menu
+        <b>Configuration</b>, qui vous est réservé par défaut.
+      </p>
+      <div class="colonnes">
+        <div class="carte">
+          <h3>Ce que vous êtes seul à faire</h3>
+          <ul>
+            <li><i class="fa-solid fa-check"></i>Créer, désactiver et supprimer les comptes</li>
+            <li><i class="fa-solid fa-check"></i>Régler les droits de chaque profil</li>
+            <li><i class="fa-solid fa-check"></i>Régler l’application et les modèles d’e-mails</li>
+            <li><i class="fa-solid fa-check"></i>Consulter le journal d’audit</li>
+            <li><i class="fa-solid fa-check"></i>Mettre le site en maintenance</li>
+          </ul>
+        </div>
+        <div class="carte">
+          <h3>Ce que même vous ne pouvez pas faire</h3>
+          <ul>
+            <li><i class="fa-solid fa-xmark"></i>Effacer ou modifier le journal d’audit</li>
+            <li>
+              <i class="fa-solid fa-xmark"></i>Supprimer un garage, un locataire ou une location qui
+              a un historique
+            </li>
+            <li>
+              <i class="fa-solid fa-xmark"></i>Retrouver un mot de passe&nbsp;: il se réinitialise
+            </li>
+            <li><i class="fa-solid fa-xmark"></i>Désactiver ou supprimer votre propre compte</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <h3>Je veux…</h3>
+        <table>
+          <tr>
+            <td style="width: 70mm"><b>Donner un accès à quelqu’un</b></td>
+            <td>
+              Utilisateurs, «&nbsp;Nouvel utilisateur&nbsp;» (<a
+                class="renvoi"
+                href="#utilisateur-nouveau"
+                >page</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td><b>Débloquer un mot de passe oublié</b></td>
+            <td>
+              Utilisateurs, bouton <span class="bouton"><i class="fa-solid fa-key"></i></span> (<a
+                class="renvoi"
+                href="#utilisateur-gerer"
+                >page</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td><b>Retirer un accès</b></td>
+            <td>
+              Utilisateurs, bouton
+              <span class="bouton"><i class="fa-solid fa-user-slash"></i></span> (<a
+                class="renvoi"
+                href="#utilisateur-gerer"
+                >page</a
+              >)
+            </td>
+          </tr>
+          <tr>
+            <td><b>Limiter ce que voit un profil</b></td>
+            <td>Droits d’accès (<a class="renvoi" href="#droits">page</a>)</td>
+          </tr>
+          <tr>
+            <td><b>Fixer le jour où un loyer est en retard</b></td>
+            <td>
+              Paramètres &gt; Paiements et impayés (<a class="renvoi" href="#parametres">page</a>)
+            </td>
+          </tr>
+          <tr>
+            <td><b>Changer le texte d’un e-mail</b></td>
+            <td>Modèles de messages (<a class="renvoi" href="#modeles">page</a>)</td>
+          </tr>
+          <tr>
+            <td><b>Savoir qui a fait quoi</b></td>
+            <td>Journal d’audit (<a class="renvoi" href="#journal">page</a>)</td>
+          </tr>
+          <tr>
+            <td><b>Louer, encaisser, relancer</b></td>
+            <td>
+              La gestion quotidienne, à partir du tableau de bord (<a class="renvoi" href="#tableau"
+                >page</a
+              >)
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="astuce">
+        <i class="fa-solid fa-route"></i>
+        <div>
+          <b>Au démarrage</b>&nbsp;: renseignez l’expéditeur et l’organisation dans Paramètres,
+          relisez les modèles d’e-mails, vérifiez les droits, puis créez les comptes.
+        </div>
+      </div>
+      <div class="pied">
+        <span>Gestion de garages · Notice de l’Administrateur</span><span></span>
+      </div>
+    </section>
+
+    <section class="page">
+      <header class="entete" id="connexion">
+        <i class="fa-solid fa-right-to-bracket"></i>
+        <div>
+          <small>Chapitre</small>
+          <h2>Se connecter</h2>
+        </div>
+      </header>
+      <div class="colonnes" style="grid-template-columns: 1fr 56mm; align-items: center; gap: 8mm">
+        <div class="etapes">
+          <h3>La première fois</h3>
+          <p>
+            Si votre compte a été créé par un autre administrateur, il vous remet un
+            <b>identifiant</b> et un <b>mot de passe temporaire</b>. À la première connexion,
+            l’application vous demande de choisir le vôtre.
+          </p>
+          <div class="etape">
+            <span class="num">1</span>
+            <div>Retapez le mot de passe temporaire.</div>
+          </div>
+          <div class="etape">
+            <span class="num">2</span>
+            <div>Choisissez le vôtre. La longueur minimale est indiquée sous le champ.</div>
+          </div>
+          <div class="etape">
+            <span class="num">3</span>
+            <div>Saisissez-le une seconde fois, puis cliquez sur <b>Enregistrer</b>.</div>
+          </div>
+        </div>
+        <figure class="ecran">
+          <img
+            src="captures/gestionnaire/mot-de-passe-temporaire.png"
+            alt="Choix d’un nouveau mot de passe"
+          /><span class="num" style="--x: 4; --y: 36">1</span
+          ><span class="num" style="--x: 4; --y: 50.5">2</span
+          ><span class="num" style="--x: 4; --y: 70">3</span>
+        </figure>
+      </div>
+      <div class="colonnes" style="grid-template-columns: 1fr 56mm; align-items: center; gap: 8mm">
+        <div class="etapes">
+          <h3>À chaque visite</h3>
+          <div class="etape">
+            <span class="num">1</span>
+            <div>Saisissez votre <b>identifiant</b>.</div>
+          </div>
+          <div class="etape">
+            <span class="num">2</span>
+            <div>
+              Saisissez votre <b>mot de passe</b>. L’icône en forme d’œil l’affiche en clair.
+            </div>
+          </div>
+          <div class="etape">
+            <span class="num">3</span>
+            <div>Cliquez sur <b>Se connecter</b>.</div>
+          </div>
+          <p>L’application rouvre la dernière page consultée sur cet appareil.</p>
+        </div>
+        <figure class="ecran">
+          <img src="captures/admin/connexion.png" alt="Écran de connexion" /><span
+            class="num"
+            style="--x: 4; --y: 40.5"
+            >1</span
+          ><span class="num" style="--x: 4; --y: 61.5">2</span
+          ><span class="num" style="--x: 4; --y: 85">3</span>
+        </figure>
+      </div>
+      <div class="carte carte--fond">
+        <h3>Mot de passe oublié</h3>
+        <p>
+          Sur l’écran de connexion, cliquez sur <b>Mot de passe oublié&nbsp;?</b>, saisissez votre
+          identifiant, puis <b>Envoyer le lien</b>. L’e-mail reçu contient un lien valable
+          <b>1 heure</b>, utilisable une seule fois.
+        </p>
+      </div>
+      <div class="astuce">
+        <i class="fa-solid fa-user-shield"></i>
+        <div>
+          Gardez <b>deux comptes administrateurs</b> actifs, au nom de deux personnes&nbsp;: si
+          l’une perd son accès, l’autre peut réinitialiser son mot de passe.
+        </div>
+      </div>
+      <div class="pied">
+        <span>Gestion de garages · Notice de l’Administrateur</span><span></span>
+      </div>
+    </section>
+
+    <section class="page">
+      <header class="entete" id="reperes">
+        <i class="fa-solid fa-compass"></i>
+        <div>
+          <small>Chapitre</small>
+          <h2>Se repérer dans l’application</h2>
+        </div>
+      </header>
+      <p class="intro">
+        Tous les écrans ont la même organisation&nbsp;: le menu à gauche, le contenu à droite.
+      </p>
+      <figure class="ecran" style="width: 166mm; align-self: center">
+        <img src="captures/admin/ecran.png" alt="L’écran complet avec ses repères" /><span
+          class="num"
+          style="--x: 27.2; --y: 0.3"
+          >1</span
+        ><span class="num" style="--x: 90.5; --y: 5.3">2</span
+        ><span class="num" style="--x: 0.5; --y: 12.8">3</span
+        ><span class="num" style="--x: 0.5; --y: 52.5">4</span
+        ><span class="num" style="--x: 62.7; --y: 40.4">5</span
+        ><span class="num" style="--x: 80.2; --y: 40.4">6</span
+        ><span class="num" style="--x: 97.8; --y: 48.2">7</span
+        ><span class="num" style="--x: 0.5; --y: 83">8</span>
+      </figure>
+      <div class="etapes etapes--deux">
+        <div class="etape">
+          <span class="num">1</span>
+          <div><b>Bouton du menu</b>&nbsp;: le réduit à une colonne d’icônes, ou le rouvre.</div>
+        </div>
+        <div class="etape">
+          <span class="num">2</span>
+          <div><b>Langue</b>&nbsp;: français ou anglais. Votre choix est mémorisé.</div>
+        </div>
+        <div class="etape">
+          <span class="num">3</span>
+          <div><b>Menu</b>&nbsp;: un clic sur un groupe montre ou cache ses pages.</div>
+        </div>
+        <div class="etape">
+          <span class="num">4</span>
+          <div><b>Configuration</b>&nbsp;: vos écrans d’administrateur.</div>
+        </div>
+        <div class="etape">
+          <span class="num">5</span>
+          <div><b>Recherche</b>&nbsp;: tapez quelques lettres, la liste se réduit.</div>
+        </div>
+        <div class="etape">
+          <span class="num">6</span>
+          <div><b>Nouvel…</b>&nbsp;: crée un élément.</div>
+        </div>
+        <div class="etape">
+          <span class="num">7</span>
+          <div><b>Actions</b> de la ligne. Au survol, une info-bulle nomme chaque bouton.</div>
+        </div>
+        <div class="etape">
+          <span class="num">8</span>
+          <div><b>Votre compte</b>, puis la notice, le mot de passe et la déconnexion.</div>
+        </div>
+      </div>
+      <div class="astuce">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <div>
+          Terminez par <b>Se déconnecter</b> sur un appareil partagé&nbsp;: votre compte ouvre tout.
+        </div>
+      </div>
+      <div class="pied">
+        <span>Gestion de garages · Notice de l’Administrateur</span><span></span>
+      </div>
+    </section>
+
+    <section class="page">
+      <header class="entete" id="utilisateurs">
+        <i class="fa-solid fa-users-gear"></i>
+        <div>
+          <small>Chapitre</small>
+          <h2>Les utilisateurs</h2>
+        </div>
+      </header>
+      <p class="intro">
+        <b>Configuration &gt; Utilisateurs</b>&nbsp;: une personne, un compte, un profil.
+      </p>
+      <figure class="ecran" style="width: 146mm; align-self: center">
+        <img src="captures/admin/utilisateurs.png" alt="Liste des utilisateurs" /><span
+          class="num"
+          style="--x: 12.8; --y: -1.6"
+          >1</span
+        ><span class="num" style="--x: 29.8; --y: 20.1">2</span
+        ><span class="num" style="--x: 80.9; --y: 26.2">3</span
+        ><span class="num" style="--x: 52.5; --y: 30.2">4</span
+        ><span class="num" style="--x: 76.8; --y: 30.2">5</span
+        ><span class="num" style="--x: 90.3; --y: 30.2">6</span>
+      </figure>
+      <div class="etapes etapes--deux">
+        <div class="etape">
+          <span class="num">1</span>
+          <div><b>Profils</b>&nbsp;: un clic filtre la liste, un second annule.</div>
+        </div>
+        <div class="etape">
+          <span class="num">2</span>
+          <div><b>Filtres</b>&nbsp;: comptes actifs, désactivés ou tous.</div>
+        </div>
+        <div class="etape">
+          <span class="num">3</span>
+          <div><b>Nouvel utilisateur</b>&nbsp;: voir page suivante.</div>
+        </div>
+        <div class="etape">
+          <span class="num">4</span>
+          <div><b>Dernière connexion</b>&nbsp;: utile pour repérer un compte inutilisé.</div>
+        </div>
+        <div class="etape">
+          <span class="num">5</span>
+          <div><b>Statut</b> du compte. Un compte désactivé est grisé.</div>
+        </div>
+        <div class="etape">
+          <span class="num">6</span>
+          <div>
+            <b>Actions</b>&nbsp;: gérer le compte. Votre ligne porte la mention «&nbsp;Vous&nbsp;».
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3>Quel profil choisir&nbsp;?</h3>
+        <table>
+          <tr>
+            <td style="width: 32mm"><b>Admin</b></td>
+            <td>Tout, y compris le menu Configuration.</td>
+          </tr>
+          <tr>
+            <td><b>Gestionnaire</b></td>
+            <td>
+              La gestion quotidienne&nbsp;: garages, locataires, locations, paiements et messages.
+            </td>
+          </tr>
+          <tr>
+            <td><b>Locataire</b></td>
+            <td>Ses propres garages, locations, loyers et paiements, en consultation.</td>
+          </tr>
+          <tr>
+            <td><b>Consultant</b></td>
+            <td>Les mêmes écrans que le Gestionnaire, sans rien modifier.</td>
+          </tr>
+        </table>
+      </div>
+      <div class="pied">
+        <span>Gestion de garages · Notice de l’Administrateur</span><span></span>
+      </div>
+    </section>
+
+    <section class="page">
+      <header class="entete" id="utilisateur-nouveau">
+        <i class="fa-solid fa-user-plus"></i>
+        <div>
+          <small>Chapitre (suite)</small>
+          <h2>Créer un utilisateur</h2>
+        </div>
+      </header>
+      <p>
+        Cliquez sur <b>Nouvel utilisateur</b>. La création se fait en quatre étapes&nbsp;;
+        <b>Précédent</b> permet de revenir en arrière.
+      </p>
+      <div class="colonnes">
+        <div>
+          <figure class="ecran" style="width: 68mm; align-self: center">
+            <img src="captures/admin/utilisateur-connexion.png" alt="Étape Connexion" />
+          </figure>
+          <h3 style="margin-top: 3mm">Identité, puis connexion</h3>
+          <p>
+            Nom et prénom, puis e-mail et <b>login</b>&nbsp;: de 3 à 30 caractères, définitif.
+            Chaque compte a sa propre adresse e-mail.
+          </p>
+        </div>
+        <div>
+          <figure class="ecran" style="width: 68mm; align-self: center">
+            <img src="captures/admin/utilisateur-profil.png" alt="Étape Profil" />
+          </figure>
+          <h3 style="margin-top: 3mm">Profil</h3>
+          <p>
+            Pour un <b>Locataire</b>, choisissez aussi sa <b>fiche</b>&nbsp;: c’est elle qui
+            détermine ce qu’il voit. Une fiche, un seul compte.
+          </p>
+        </div>
+        <div>
+          <figure class="ecran" style="width: 68mm; align-self: center">
+            <img src="captures/admin/utilisateur-recapitulatif.png" alt="Étape Récapitulatif" />
+          </figure>
+          <h3 style="margin-top: 3mm">Récapitulatif</h3>
+          <p>
+            Relisez, corrigez avec <b>Modifier</b>, puis cliquez sur <b>Créer l’utilisateur</b>.
+          </p>
+        </div>
+        <div>
+          <figure class="ecran" style="width: 68mm; align-self: center">
+            <img
+              src="captures/admin/utilisateur-mot-de-passe.png"
+              alt="Mot de passe temporaire du nouveau compte"
+            />
+          </figure>
+          <h3 style="margin-top: 3mm">Mot de passe temporaire</h3>
+          <p>Cliquez sur <b>Copier</b> et transmettez-le à la personne, avec son login.</p>
+        </div>
+      </div>
+      <div class="astuce">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <div>
+          Le mot de passe temporaire <b>ne s’affiche qu’une fois</b> et l’application ne l’envoie
+          pas. S’il est perdu, réinitialisez-le.
+        </div>
+      </div>
+      <div class="pied">
+        <span>Gestion de garages · Notice de l’Administrateur</span><span></span>
+      </div>
+    </section>
+
+    <section class="page">
+      <header class="entete" id="utilisateur-gerer">
+        <i class="fa-solid fa-user-pen"></i>
+        <div>
+          <small>Chapitre (suite)</small>
+          <h2>Gérer un compte</h2>
+        </div>
+      </header>
+      <div>
+        <h3>Les actions d’une ligne</h3>
+        <table>
+          <tr>
+            <td style="width: 50mm">
+              <span class="bouton"><i class="fa-solid fa-pen"></i></span> <b>Modifier</b>
+            </td>
+            <td>Nom, prénom, e-mail et profil. Le login ne change jamais.</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="bouton"><i class="fa-solid fa-key"></i></span> <b>Réinitialiser</b>
+            </td>
+            <td>Génère un nouveau mot de passe temporaire. L’ancien cesse de fonctionner.</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="bouton"><i class="fa-solid fa-user-slash"></i></span> <b>Désactiver</b>
+            </td>
+            <td>
+              La personne ne peut plus rien faire, même si elle est déjà connectée. Le compte est
+              conservé.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="bouton"><i class="fa-solid fa-user-check"></i></span> <b>Réactiver</b>
+            </td>
+            <td>Rend l’accès aussitôt, avec le même mot de passe.</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="bouton"><i class="fa-solid fa-trash-can"></i></span> <b>Supprimer</b>
+            </td>
+            <td>Efface le compte, seulement s’il n’a aucune activité enregistrée.</td>
+          </tr>
+        </table>
+      </div>
+      <div class="colonnes" style="grid-template-columns: 1fr 74mm; align-items: center; gap: 8mm">
+        <div class="etapes">
+          <h3>Quelqu’un a perdu son mot de passe</h3>
+          <div class="etape">
+            <span class="num">1</span>
+            <div>
+              Cliquez sur <span class="bouton"><i class="fa-solid fa-key"></i></span> à la ligne de
+              la personne.
+            </div>
+          </div>
+          <div class="etape">
+            <span class="num">2</span>
+            <div>Confirmez avec <b>Réinitialiser</b>.</div>
+          </div>
+          <div class="etape">
+            <span class="num">3</span>
+            <div>Copiez le mot de passe temporaire et transmettez-le.</div>
+          </div>
+          <p>Un nouveau mot de passe lui est demandé à la connexion suivante.</p>
+        </div>
+        <figure class="ecran">
+          <img
+            src="captures/admin/utilisateur-reinitialiser.png"
+            alt="Confirmation de la réinitialisation"
+          />
+        </figure>
+      </div>
+      <div class="carte carte--fond">
+        <h3>Quelqu’un quitte l’équipe</h3>
+        <p>
+          <b>Désactivez</b> son compte plutôt que de le supprimer&nbsp;: son nom reste lisible dans
+          le journal d’audit, et le compte peut être réactivé. La suppression convient à un compte
+          créé par erreur.
+        </p>
+      </div>
+      <div class="carte carte--fond">
+        <h3>Pourquoi le bouton est-il grisé&nbsp;?</h3>
+        <ul>
+          <li>
+            <i class="fa-solid fa-xmark"></i><b>C’est votre compte</b>&nbsp;: vous ne pouvez ni le
+            désactiver, ni le supprimer, ni changer son profil. Votre mot de passe se change en bas
+            du menu.
+          </li>
+          <li>
+            <i class="fa-solid fa-xmark"></i><b>Le compte est désactivé</b>&nbsp;: réactivez-le
+            avant de réinitialiser son mot de passe.
+          </li>
+        </ul>
+        <p style="margin-top: 1.5mm">Il reste toujours au moins un administrateur actif.</p>
+      </div>
+      <div class="pied">
+        <span>Gestion de garages · Notice de l’Administrateur</span><span></span>
+      </div>
+    </section>
+
+    <section class="page">
+      <header class="entete" id="droits">
+        <i class="fa-solid fa-user-lock"></i>
+        <div>
+          <small>Chapitre</small>
+          <h2>Droits d’accès</h2>
+        </div>
+      </header>
+      <p class="intro">
+        <b>Configuration &gt; Droits d’accès</b>&nbsp;: ce que chaque profil voit, et ce qu’il peut
+        faire. Un droit vaut pour <b>tous</b> les comptes du profil.
+      </p>
+      <figure class="ecran" style="width: 138mm; align-self: center">
+        <img src="captures/admin/droits-ecrans.png" alt="Accès aux écrans par profil" /><span
+          class="num"
+          style="--x: 67.6; --y: 5.2"
+          >1</span
+        ><span class="num" style="--x: 17; --y: 24.2">2</span
+        ><span class="num" style="--x: 0.3; --y: 50.3">3</span
+        ><span class="num" style="--x: 58.4; --y: 37.3">4</span>
+      </figure>
+      <div class="etapes etapes--deux">
+        <div class="etape">
+          <span class="num">1</span>
+          <div><b>Trois onglets</b>&nbsp;: les écrans, les actions, les appareils.</div>
+        </div>
+        <div class="etape">
+          <span class="num">2</span>
+          <div><b>Nombre d’écrans</b> ouverts à chaque profil.</div>
+        </div>
+        <div class="etape">
+          <span class="num">3</span>
+          <div><b>Section</b> du menu à régler.</div>
+        </div>
+        <div class="etape">
+          <span class="num">4</span>
+          <div>
+            <b>Cases</b>&nbsp;: un clic donne ou retire l’accès. La colonne Admin est verrouillée.
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3>Lire les cases</h3>
+        <table>
+          <tr>
+            <td style="width: 14mm">
+              <span class="bouton"><i class="fa-solid fa-check"></i></span>
+            </td>
+            <td>L’écran est ouvert au profil.</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="bouton"><i class="fa-solid fa-user-check"></i></span>
+            </td>
+            <td>Ouvert, mais limité aux données du locataire connecté.</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="bouton"><i class="fa-solid fa-xmark"></i></span>
+            </td>
+            <td>Fermé&nbsp;: l’écran disparaît du menu.</td>
+          </tr>
+        </table>
+      </div>
+      <div class="carte carte--fond">
+        <h3>Réservés à l’Admin</h3>
+        <p>
+          Le <b>Journal d’audit</b> et la <b>Maintenance</b> ne peuvent être ouverts à aucun autre
+          profil. Les autres écrans de Configuration peuvent l’être, mais réfléchissez-y&nbsp;:
+          ouvrir les <b>Utilisateurs</b> ou les <b>Droits d’accès</b> donne beaucoup de pouvoir.
+        </p>
+      </div>
+      <div class="pied">
+        <span>Gestion de garages · Notice de l’Administrateur</span><span></span>
+      </div>
+    </section>
+
+    <section class="page">
+      <header class="entete" id="droits-actions">
+        <i class="fa-solid fa-user-lock"></i>
+        <div>
+          <small>Chapitre (suite)</small>
+          <h2>Actions et appareils</h2>
+        </div>
+      </header>
+      <div class="colonnes" style="grid-template-columns: 1fr 104mm; align-items: center; gap: 8mm">
+        <div class="etapes">
+          <h3>Actions autorisées</h3>
+          <div class="etape">
+            <span class="num">1</span>
+            <div>Choisissez le <b>profil</b>.</div>
+          </div>
+          <div class="etape">
+            <span class="num">2</span>
+            <div>Cochez ou décochez une <b>action</b>&nbsp;: ajouter, modifier, supprimer.</div>
+          </div>
+          <div class="etape">
+            <span class="num">3</span>
+            <div>
+              Une <b>pastille orange</b> marque chaque changement&nbsp;; leur nombre s’affiche ici.
+            </div>
+          </div>
+          <div class="etape">
+            <span class="num">4</span>
+            <div><b>Enregistrer</b> applique tout, <b>Annuler</b> abandonne tout.</div>
+          </div>
+        </div>
+        <figure class="ecran">
+          <img
+            src="captures/admin/droits-actions.png"
+            alt="Actions autorisées du Gestionnaire"
+          /><span class="num" style="--x: 48.5; --y: 15.8">1</span
+          ><span class="num" style="--x: 91.6; --y: 30">2</span
+          ><span class="num" style="--x: 33.5; --y: 92.8">3</span
+          ><span class="num" style="--x: 67.5; --y: 92.8">4</span>
+        </figure>
+      </div>
+      <div class="astuce">
+        <i class="fa-solid fa-floppy-disk"></i>
+        <div>
+          Tant que vous n’avez pas enregistré, <b>rien ne change</b>. Ensuite, le droit s’applique
+          aussitôt&nbsp;; la personne déjà connectée recharge la page pour voir son menu à jour.
+        </div>
+      </div>
+      <div class="colonnes" style="grid-template-columns: 1fr 104mm; align-items: center; gap: 8mm">
+        <div>
+          <h3>Accès selon l’appareil</h3>
+          <p>
+            Choisissez les écrans disponibles sur <b>tablette</b> et sur <b>smartphone</b>.
+            L’ordinateur garde toujours tout.
+          </p>
+          <p style="margin-top: 2mm">
+            Au départ, les écrans de Configuration sont fermés sur smartphone, sauf Droits d’accès,
+            qui reste ouvert partout.
+          </p>
+          <p style="margin-top: 2mm">
+            Ce réglage vaut pour <b>tous les profils</b>, y compris le vôtre.
+          </p>
+        </div>
+        <figure class="ecran">
+          <img src="captures/admin/droits-appareils.png" alt="Accès selon l’appareil" />
+        </figure>
+      </div>
+      <div class="carte carte--fond">
+        <h3>Un exemple&nbsp;: le Gestionnaire ne doit plus supprimer</h3>
+        <p>
+          Onglet <b>Actions autorisées</b>, profil <b>Gestionnaire</b>&nbsp;: décochez
+          <b>Supprimer</b> à chaque écran, section par section, puis enregistrez une seule fois.
+          Dans Paiements, cette case correspond à l’annulation d’un versement.
+        </p>
+      </div>
+      <div class="pied">
+        <span>Gestion de garages · Notice de l’Administrateur</span><span></span>
+      </div>
+    </section>
+
+    <section class="page">
+      <header class="entete" id="parametres">
+        <i class="fa-solid fa-sliders"></i>
+        <div>
+          <small>Chapitre</small>
+          <h2>Paramètres</h2>
+        </div>
+      </header>
+      <p class="intro">
+        <b>Configuration &gt; Paramètres</b>&nbsp;: les règles et les réglages communs à tous.
+      </p>
+      <figure class="ecran" style="width: 136mm; align-self: center">
+        <img src="captures/admin/parametres.png" alt="Paramètres des paiements et impayés" /><span
+          class="num"
+          style="--x: 54.5; --y: 7.1"
+          >1</span
+        ><span class="num" style="--x: 63.5; --y: 27.8">2</span
+        ><span class="num" style="--x: 1; --y: 68.4">3</span
+        ><span class="num" style="--x: 77.5; --y: 88.7">4</span>
+      </figure>
+      <div class="etapes etapes--deux">
+        <div class="etape">
+          <span class="num">1</span>
+          <div><b>Métier</b> ou <b>Application</b>&nbsp;: deux familles de réglages.</div>
+        </div>
+        <div class="etape">
+          <span class="num">2</span>
+          <div><b>Catégorie</b> affichée.</div>
+        </div>
+        <div class="etape">
+          <span class="num">3</span>
+          <div><b>Réglage</b>, avec son explication.</div>
+        </div>
+        <div class="etape">
+          <span class="num">4</span>
+          <div><b>Enregistrer</b>&nbsp;: une catégorie à la fois.</div>
+        </div>
+      </div>
+      <div class="astuce">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <div>Changer d’onglet ou de catégorie <b>abandonne</b> ce qui n’est pas enregistré.</div>
+      </div>
+      <div>
+        <h3>Paramètres métier</h3>
+        <table>
+          <tr>
+            <td style="width: 46mm"><b>Organisation</b></td>
+            <td>
+              Nom, adresse, téléphone et compte IBAN, repris dans les e-mails par les variables
+              {entreprise}, {coordonnees} et {iban}.
+            </td>
+          </tr>
+          <tr>
+            <td><b>Numéro de garage</b></td>
+            <td>
+              Préfixe et nombre de chiffres du numéro proposé. «&nbsp;G&nbsp;» et 2 donnent G05.
+            </td>
+          </tr>
+          <tr>
+            <td><b>Durée minimale</b></td>
+            <td>Durée d’une location, en mois, contrôlée quand on saisit sa date de fin.</td>
+          </tr>
+          <tr>
+            <td><b>Jour limite de paiement</b></td>
+            <td>
+              Après ce jour, un loyer du mois en cours non payé est en retard. Avec 31, il ne l’est
+              que le mois suivant.
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="pied">
+        <span>Gestion de garages · Notice de l’Administrateur</span><span></span>
+      </div>
+    </section>
+
+    <section class="page">
+      <header class="entete" id="parametres-application">
+        <i class="fa-solid fa-sliders"></i>
+        <div>
+          <small>Chapitre (suite)</small>
+          <h2>Paramètres de l’application</h2>
+        </div>
+      </header>
+      <div>
+        <h3>Expéditeur</h3>
+        <table>
+          <tr>
+            <td style="width: 50mm"><b>Nom de l’expéditeur</b></td>
+            <td>Nom affiché dans les e-mails, repris par la variable {expediteur}.</td>
+          </tr>
+          <tr>
+            <td><b>Adresse d’envoi</b></td>
+            <td>Adresse depuis laquelle partent les e-mails aux locataires.</td>
+          </tr>
+          <tr>
+            <td><b>Adresse de réponse</b></td>
+            <td>Reçoit les réponses des locataires. Vide&nbsp;: l’adresse d’envoi.</td>
+          </tr>
+          <tr>
+            <td><b>Copie cachée</b></td>
+            <td>Reçoit une copie de chaque e-mail envoyé aux locataires. Facultative.</td>
+          </tr>
+        </table>
+      </div>
+      <div>
+        <h3>Affichage</h3>
+        <table>
+          <tr>
+            <td style="width: 50mm"><b>Lignes par page</b></td>
+            <td>De 5 à 50 pour les listes, de 3 à 20 pour les historiques et les cartes.</td>
+          </tr>
+          <tr>
+            <td><b>Langue par défaut</b></td>
+            <td>Appliquée tant qu’une personne n’a pas choisi la sienne.</td>
+          </tr>
+          <tr>
+            <td><b>Menu replié</b></td>
+            <td>État du menu à la première ouverture.</td>
+          </tr>
+        </table>
+      </div>
+      <div>
+        <h3>Sécurité</h3>
+        <table>
+          <tr>
+            <td style="width: 50mm"><b>Déconnexion après inactivité</b></td>
+            <td>En minutes, jusqu’à 240. Avec 0, personne n’est déconnecté.</td>
+          </tr>
+          <tr>
+            <td><b>Longueur du mot de passe</b></td>
+            <td>
+              De 6 à 32 caractères au minimum. S’applique au prochain changement, pas aux mots de
+              passe existants.
+            </td>
+          </tr>
+          <tr>
+            <td><b>Vérification du site</b></td>
+            <td>Délai, en secondes, entre deux vérifications de la page de maintenance.</td>
+          </tr>
+        </table>
+      </div>
+      <div class="carte carte--fond">
+        <h3>Avant de changer l’adresse d’envoi</h3>
+        <p>
+          Une adresse mal écrite ou non autorisée peut empêcher les e-mails de partir. Après un
+          changement, indiquez votre adresse en <b>copie cachée</b>&nbsp;: si vous recevez la copie
+          du premier envoi, tout fonctionne.
+        </p>
+      </div>
+      <div class="astuce">
+        <i class="fa-solid fa-shield-halved"></i>
+        <div>
+          Si des personnes utilisent un appareil partagé, réglez la déconnexion sur
+          <b>15 à 30 minutes</b>.
+        </div>
+      </div>
+      <div class="pied">
+        <span>Gestion de garages · Notice de l’Administrateur</span><span></span>
+      </div>
+    </section>
+
+    <section class="page">
+      <header class="entete" id="modeles">
+        <i class="fa-solid fa-file-lines"></i>
+        <div>
+          <small>Chapitre</small>
+          <h2>Modèles de messages</h2>
+        </div>
+      </header>
+      <p class="intro">
+        <b>Configuration &gt; Modèles de messages</b>&nbsp;: le texte des e-mails envoyés par les
+        avis de loyer et les relances.
+      </p>
+      <div class="colonnes">
+        <div>
+          <figure class="ecran">
+            <img src="captures/admin/modeles.png" alt="Les trois modèles et la signature" />
+          </figure>
+        </div>
+        <div>
+          <h3>Quatre textes</h3>
+          <p><b>Avis de loyer</b>&nbsp;: annonce un nouveau montant.</p>
+          <p style="margin-top: 2mm"><b>Impayé total</b>&nbsp;: rien n’a été payé.</p>
+          <p style="margin-top: 2mm"><b>Paiement partiel</b>&nbsp;: il reste une somme due.</p>
+          <p style="margin-top: 2mm">
+            <b>Signature</b>&nbsp;: ajoutée en bas de chaque e-mail, message libre compris. Ne la
+            répétez pas dans les modèles.
+          </p>
+        </div>
+      </div>
+      <div class="colonnes" style="grid-template-columns: 1fr 84mm; align-items: center; gap: 8mm">
+        <div class="etapes">
+          <h3>Modifier un modèle</h3>
+          <p>Cliquez sur <b>Modifier</b> à droite du modèle.</p>
+          <div class="etape">
+            <span class="num">1</span>
+            <div>Changez l’<b>objet</b> de l’e-mail.</div>
+          </div>
+          <div class="etape">
+            <span class="num">2</span>
+            <div>Écrivez le <b>message</b>, avec mise en forme si besoin.</div>
+          </div>
+          <div class="etape">
+            <span class="num">3</span>
+            <div>
+              Insérez une <b>variable</b>&nbsp;: cliquez dans le texte, puis sur la variable.
+            </div>
+          </div>
+          <p>
+            Le changement vaut pour les prochains envois. Les e-mails déjà partis restent tels
+            quels.
+          </p>
+        </div>
+        <figure class="ecran">
+          <img src="captures/admin/modele-avis.png" alt="Modèle de l’avis de loyer" /><span
+            class="num"
+            style="--x: 1.5; --y: 20.3"
+            >1</span
+          ><span class="num" style="--x: 1.5; --y: 34.1">2</span
+          ><span class="num" style="--x: 1.5; --y: 81">3</span>
+        </figure>
+      </div>
+      <div class="carte carte--fond">
+        <h3>Les variables</h3>
+        <p>
+          À l’envoi, {garage} devient par exemple «&nbsp;G01&nbsp;» et {nouveau_loyer} le montant du
+          nouveau loyer. Ne modifiez pas le texte entre accolades&nbsp;: une variable mal écrite
+          n’est pas remplacée.
+        </p>
+      </div>
+      <div class="pied">
+        <span>Gestion de garages · Notice de l’Administrateur</span><span></span>
+      </div>
+    </section>
+
+    <section class="page">
+      <header class="entete" id="journal">
+        <i class="fa-solid fa-clipboard-list"></i>
+        <div>
+          <small>Chapitre</small>
+          <h2>Journal d’audit</h2>
+        </div>
+      </header>
+      <p class="intro">
+        <b>Configuration &gt; Journal d’audit</b>&nbsp;: qui a créé, modifié ou supprimé quoi, et
+        quand. Personne ne peut l’effacer.
+      </p>
+      <figure class="ecran" style="width: 136mm; align-self: center">
+        <img
+          src="captures/admin/journal.png"
+          alt="Journal d’audit avec une modification ouverte"
+        /><span class="num" style="--x: 51.6; --y: 3.7">1</span
+        ><span class="num" style="--x: 0.3; --y: 11">2</span
+        ><span class="num" style="--x: 32.1; --y: 24.9">3</span
+        ><span class="num" style="--x: 29.6; --y: 48.9">4</span
+        ><span class="num" style="--x: 29.6; --y: 60.5">5</span
+        ><span class="num" style="--x: 60.5; --y: 88.7">6</span>
+      </figure>
+      <div class="etapes etapes--deux">
+        <div class="etape">
+          <span class="num">1</span>
+          <div>
+            <b>Trois façons de chercher</b>&nbsp;: par utilisateur, par concept ou par critères.
+          </div>
+        </div>
+        <div class="etape">
+          <span class="num">2</span>
+          <div><b>Toute l’activité</b>, ou celle d’une seule personne.</div>
+        </div>
+        <div class="etape">
+          <span class="num">3</span>
+          <div><b>Filtres</b>&nbsp;: type d’action, dates, texte et ordre.</div>
+        </div>
+        <div class="etape">
+          <span class="num">4</span>
+          <div><b>Opération</b>&nbsp;: un clic ouvre son détail.</div>
+        </div>
+        <div class="etape">
+          <span class="num">5</span>
+          <div><b>Avant</b> et <b>après</b>&nbsp;: l’ancienne valeur est barrée.</div>
+        </div>
+        <div class="etape">
+          <span class="num">6</span>
+          <div><b>Historique</b> complet de cet élément, depuis sa création.</div>
+        </div>
+      </div>
+      <div class="astuce">
+        <i class="fa-solid fa-circle-info"></i>
+        <div>
+          La liste est vide au départ&nbsp;: cliquez sur <b>Générer l’historique</b>. Si vous
+          changez un filtre ensuite, cliquez sur <b>Régénérer l’historique</b>.
+        </div>
+      </div>
+      <div class="pied">
+        <span>Gestion de garages · Notice de l’Administrateur</span><span></span>
+      </div>
+    </section>
+
+    <section class="page">
+      <header class="entete" id="journal-chercher">
+        <i class="fa-solid fa-clipboard-list"></i>
+        <div>
+          <small>Chapitre (suite)</small>
+          <h2>Chercher dans le journal</h2>
+        </div>
+      </header>
+      <div class="colonnes" style="grid-template-columns: 1fr 104mm; align-items: center; gap: 8mm">
+        <div>
+          <h3>Une recherche par critères</h3>
+          <p>
+            L’onglet <b>Par critères</b> vous guide&nbsp;: la <b>période</b>, <b>par qui</b>,
+            <b>sur quoi</b>, puis la <b>validation</b>, qui annonce le nombre d’opérations trouvées.
+          </p>
+          <p style="margin-top: 2mm">Une étape laissée vide signifie «&nbsp;tout&nbsp;».</p>
+          <p style="margin-top: 2mm">Cliquez enfin sur <b>Afficher le fil conducteur</b>.</p>
+        </div>
+        <figure class="ecran">
+          <img src="captures/admin/journal-criteres.png" alt="Recherche par critères" />
+        </figure>
+      </div>
+      <div>
+        <h3>Exemples</h3>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 62mm">Question</th>
+              <th>Où chercher</th>
+            </tr>
+          </thead>
+          <tr>
+            <td><b>Un loyer a changé, par qui&nbsp;?</b></td>
+            <td>Par concept, «&nbsp;Loyer&nbsp;». Cherchez le numéro du garage.</td>
+          </tr>
+          <tr>
+            <td><b>Un versement a disparu</b></td>
+            <td>Par concept, «&nbsp;Versement&nbsp;», action «&nbsp;Suppressions&nbsp;».</td>
+          </tr>
+          <tr>
+            <td><b>Qu’a fait cette personne hier&nbsp;?</b></td>
+            <td>
+              Par utilisateur, son nom, avec la date dans «&nbsp;Du&nbsp;» et «&nbsp;Au&nbsp;».
+            </td>
+          </tr>
+          <tr>
+            <td><b>Toute l’histoire d’une fiche</b></td>
+            <td>
+              Ouvrez une de ses opérations, puis «&nbsp;Historique de cet enregistrement&nbsp;».
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="colonnes">
+        <div class="carte carte--fond">
+          <h3>Ce qui est enregistré</h3>
+          <p>
+            Les garages, loyers, locataires, locations, échéances, versements, remarques,
+            utilisateurs et paramètres, modèles d’e-mails compris.
+          </p>
+        </div>
+        <div class="carte carte--fond">
+          <h3>Ce qui ne l’est pas</h3>
+          <p>
+            Les simples consultations, les connexions et les changements de <b>droits d’accès</b>.
+            Un mot de passe modifié est signalé, jamais affiché.
+          </p>
+        </div>
+      </div>
+      <div class="astuce">
+        <i class="fa-solid fa-link"></i>
+        <div>
+          «&nbsp;<b>n enregistrements liés</b>&nbsp;»&nbsp;: une seule action a produit plusieurs
+          opérations. Un nouveau loyer, par exemple, termine aussi le précédent.
+        </div>
+      </div>
+      <div class="pied">
+        <span>Gestion de garages · Notice de l’Administrateur</span><span></span>
+      </div>
+    </section>
+
+    <section class="page">
+      <header class="entete" id="maintenance">
+        <i class="fa-solid fa-screwdriver-wrench"></i>
+        <div>
+          <small>Chapitre</small>
+          <h2>Maintenance</h2>
+        </div>
+      </header>
+      <p class="intro">
+        <b>Configuration &gt; Maintenance</b>&nbsp;: fermez l’application à tous, sauf aux
+        administrateurs, le temps d’une intervention.
+      </p>
+      <figure class="ecran" style="width: 110mm; align-self: center">
+        <img src="captures/admin/maintenance.png" alt="Écran Maintenance" /><span
+          class="num"
+          style="--x: 62.7; --y: 8.3"
+          >1</span
+        ><span class="num" style="--x: 40.5; --y: 27.2">2</span
+        ><span class="num" style="--x: 78; --y: 49.7">3</span>
+      </figure>
+      <div class="etapes">
+        <div class="etape">
+          <span class="num">1</span>
+          <div><b>Mettre le site en maintenance</b>, puis confirmer.</div>
+        </div>
+        <div class="etape">
+          <span class="num">2</span>
+          <div><b>Prévisualiser</b> la page que verront les utilisateurs.</div>
+        </div>
+        <div class="etape">
+          <span class="num">3</span>
+          <div><b>Accès</b> de chaque profil pendant la maintenance.</div>
+        </div>
+      </div>
+      <div class="colonnes">
+        <div>
+          <figure class="ecran">
+            <img
+              src="captures/admin/maintenance-confirmer.png"
+              alt="Confirmation de la mise en maintenance"
+            />
+          </figure>
+        </div>
+        <div>
+          <h3>Ce qui se passe</h3>
+          <p>
+            Les autres profils sont <b>déconnectés aussitôt</b> et une saisie en cours est
+            perdue&nbsp;: prévenez-les avant.
+          </p>
+          <p style="margin-top: 2mm">
+            Leurs comptes et les données ne changent pas. Leur page vérifie seule le retour du site.
+          </p>
+        </div>
+      </div>
+      <div class="carte carte--fond">
+        <h3>Rouvrir le site</h3>
+        <p>
+          Cliquez sur <b>Réactiver le site</b>&nbsp;: l’accès revient tout de suite, sans
+          confirmation. Si vous avez été déconnecté entre-temps, cliquez sur
+          <b>Accès administrateur</b> sous la page de maintenance.
+        </p>
+      </div>
+      <div class="pied">
+        <span>Gestion de garages · Notice de l’Administrateur</span><span></span>
+      </div>
+    </section>
+
+    <template data-reprise="gestionnaire#tableau"></template>
+
+    <template data-reprise="gestionnaire#garages"></template>
+
+    <template data-reprise="gestionnaire#garage-fiche"></template>
+
+    <template data-reprise="gestionnaire#loyers"></template>
+
+    <template data-reprise="gestionnaire#loyers-regles"></template>
+
+    <template data-reprise="gestionnaire#locataires"></template>
+
+    <template data-reprise="gestionnaire#locataire-fiche"></template>
+
+    <template data-reprise="gestionnaire#chronologie"></template>
+
+    <template data-reprise="gestionnaire#locations"></template>
+
+    <template data-reprise="gestionnaire#location-nouvelle"></template>
+
+    <template data-reprise="gestionnaire#location-fin"></template>
+
+    <template data-reprise="gestionnaire#paiements"></template>
+
+    <template data-reprise="gestionnaire#paiement"></template>
+
+    <template data-reprise="gestionnaire#remarques"></template>
+
+    <template data-reprise="gestionnaire#avis"></template>
+
+    <template data-reprise="gestionnaire#relances"></template>
+
+    <template data-reprise="gestionnaire#message-libre"></template>
+
+    <template data-reprise="gestionnaire#statistiques"></template>
+
+    <template data-reprise="gestionnaire#listes"></template>
+
+    <section class="page">
+      <header class="entete" id="aide">
+        <i class="fa-solid fa-circle-question"></i>
+        <div>
+          <small>Chapitre</small>
+          <h2>Mot de passe et questions</h2>
+        </div>
+      </header>
+      <div class="colonnes" style="grid-template-columns: 1fr 62mm; align-items: center; gap: 8mm">
+        <div class="etapes">
+          <h3>Changer votre mot de passe</h3>
+          <p>En bas du menu, cliquez sur <b>Modifier mon mot de passe</b>.</p>
+          <div class="etape">
+            <span class="num">1</span>
+            <div>Saisissez votre mot de passe <b>actuel</b>.</div>
+          </div>
+          <div class="etape">
+            <span class="num">2</span>
+            <div>Choisissez le <b>nouveau</b>.</div>
+          </div>
+          <div class="etape">
+            <span class="num">3</span>
+            <div>Saisissez-le une seconde fois, puis cliquez sur <b>Enregistrer</b>.</div>
+          </div>
+        </div>
+        <figure class="ecran">
+          <img
+            src="captures/gestionnaire/mot-de-passe.png"
+            alt="Fenêtre Modifier mon mot de passe"
+          /><span class="num" style="--x: 2; --y: 33">1</span
+          ><span class="num" style="--x: 2; --y: 50.5">2</span
+          ><span class="num" style="--x: 2; --y: 74">3</span>
+        </figure>
+      </div>
+      <div>
+        <h3>Quand on vous appelle</h3>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 70mm">On vous dit</th>
+              <th>Que vérifier</th>
+            </tr>
+          </thead>
+          <tr>
+            <td>«&nbsp;Je ne peux plus me connecter&nbsp;»</td>
+            <td>
+              Utilisateurs&nbsp;: le compte est-il actif&nbsp;? Sinon, réactivez-le. S’il l’est,
+              réinitialisez le mot de passe.
+            </td>
+          </tr>
+          <tr>
+            <td>«&nbsp;Accès refusé&nbsp;» ou un bouton manque</td>
+            <td>Droits d’accès&nbsp;: vérifiez le profil de la personne, l’écran et l’action.</td>
+          </tr>
+          <tr>
+            <td>«&nbsp;L’écran n’est pas disponible sur smartphone&nbsp;»</td>
+            <td>Droits d’accès &gt; Accès selon l’appareil.</td>
+          </tr>
+          <tr>
+            <td>«&nbsp;Mon locataire ne voit pas son garage&nbsp;»</td>
+            <td>
+              Utilisateurs, «&nbsp;Modifier&nbsp;»&nbsp;: son compte est-il relié à la bonne
+              fiche&nbsp;?
+            </td>
+          </tr>
+          <tr>
+            <td>«&nbsp;L’e-mail n’est pas arrivé&nbsp;»</td>
+            <td>
+              Vérifiez l’adresse sur la fiche, l’expéditeur dans Paramètres, puis le dossier des
+              indésirables.
+            </td>
+          </tr>
+          <tr>
+            <td>«&nbsp;Je suis déconnecté tout le temps&nbsp;»</td>
+            <td>Paramètres &gt; Sécurité&nbsp;: délai d’inactivité trop court.</td>
+          </tr>
+        </table>
+      </div>
+      <div class="carte carte--fond">
+        <h3>Chaque profil a sa notice</h3>
+        <p>
+          Gestionnaire, Locataire et Consultant trouvent la leur en bas du menu, sous «&nbsp;Notice
+          d’utilisation&nbsp;». Conseillez-la avec le premier mot de passe.
+        </p>
+      </div>
+      <div class="pied">
+        <span>Gestion de garages · Notice de l’Administrateur</span><span></span>
+      </div>
+    </section>
+  </body>
+</html>

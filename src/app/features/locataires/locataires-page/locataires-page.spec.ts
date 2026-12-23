@@ -170,6 +170,15 @@ describe('LocatairesPage', () => {
       expect(second.querySelector('.remarques__n')).toBeNull();
     });
 
+    it('masque la colonne Remarques quand l\'Admin retire le droit de les voir (RG-DRO-10)', async () => {
+      await open('GESTIONNAIRE');
+      expect(root.querySelector('app-remarques-button')).not.toBeNull();
+      revokeRight('REM', { peutVoir: false });
+      await settle();
+      expect(root.querySelector('app-remarques-button')).toBeNull();
+      expect(text(root.querySelector('thead'))).not.toContain('Remarques');
+    });
+
     it('affiche les filtres avec leurs compteurs, « Actuels » actif par défaut', async () => {
       await open('ADMIN');
       const buttons = Array.from(root.querySelectorAll('.fb__btn'));

@@ -1,0 +1,486 @@
+/*
+ * Mise en page commune des notices : une section .page = une feuille A4, aux couleurs de l'application.
+ * Pas d'ombre floue (box-shadow) : Aperçu, sur macOS, les affiche comme des rectangles gris.
+ */
+@font-face {
+  font-family: 'Open Sans';
+  font-weight: 300 800;
+  src: url('../src/styles/fonts/OpenSans-latin-normal.woff2') format('woff2');
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+:root {
+  --marque: linear-gradient(310deg, #7928ca, #ff0080);
+  --titre: #344767;
+  --texte: #4d5e7c;
+  --doux: #66738d;
+  --rose: #cb0c9f;
+  --fond: #f8f9fa;
+  --trait: #e9ecef;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font:
+    400 10.2pt/1.55 'Open Sans',
+    sans-serif;
+  color: var(--texte);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+b,
+strong {
+  font-weight: 700;
+  color: var(--titre);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 7mm;
+  width: 210mm;
+  height: 297mm;
+  padding: 15mm 16mm 20mm;
+  overflow: hidden;
+  break-after: page;
+}
+
+.page:last-child {
+  break-after: auto;
+}
+
+/* --- Couverture --- */
+.couverture {
+  gap: 0;
+  padding: 24mm 22mm 0;
+  background: #141a30;
+  color: #fff;
+}
+
+.couverture__marque {
+  display: flex;
+  align-items: center;
+  gap: 4mm;
+  font-size: 13pt;
+  font-weight: 600;
+}
+
+.couverture__marque i {
+  display: grid;
+  place-items: center;
+  width: 13mm;
+  height: 13mm;
+  border-radius: 3.5mm;
+  background: var(--marque);
+  font-size: 15pt;
+}
+
+.couverture__titre {
+  margin-top: 30mm;
+}
+
+.couverture h1 {
+  font-size: 52pt;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.couverture__profil {
+  display: inline-block;
+  margin-top: 9mm;
+  padding: 2mm 7mm;
+  border-radius: 20mm;
+  background: var(--marque);
+  font-size: 17pt;
+  font-weight: 700;
+}
+
+.couverture__titre p {
+  margin-top: 8mm;
+  font-size: 13pt;
+}
+
+.couverture__version {
+  display: flex;
+  gap: 16mm;
+  margin-top: 11mm;
+}
+
+.couverture__version dt {
+  font-size: 9.5pt;
+}
+
+.couverture__version dd {
+  font-size: 15pt;
+  font-weight: 700;
+}
+
+/* Dessin commun à toutes les notices : il remplit la page, sous les textes. */
+.couverture__dessin {
+  position: absolute;
+  inset: 0;
+  width: 210mm;
+  height: 297mm;
+}
+
+.couverture > :not(.couverture__dessin) {
+  position: relative;
+}
+
+/* --- Titres et pied de page --- */
+.entete {
+  display: flex;
+  align-items: center;
+  gap: 4mm;
+}
+
+.entete > i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 13mm;
+  height: 13mm;
+  border-radius: 3.5mm;
+  background: var(--marque);
+  font-size: 14pt;
+  color: #fff;
+}
+
+.entete small {
+  display: block;
+  font-size: 7.6pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rose);
+}
+
+h2 {
+  font-size: 19pt;
+  line-height: 1.2;
+  color: var(--titre);
+}
+
+h3 {
+  margin-bottom: 1.2mm;
+  font-size: 11.5pt;
+  line-height: 1.3;
+  color: var(--titre);
+}
+
+.intro {
+  font-size: 11.2pt;
+}
+
+.pied {
+  position: absolute;
+  right: 16mm;
+  bottom: 9mm;
+  left: 16mm;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 2.5mm;
+  border-top: 0.3mm solid var(--trait);
+  font-size: 7.6pt;
+  color: var(--doux);
+}
+
+/* --- Blocs --- */
+.colonnes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5mm;
+}
+
+.colonnes--trois {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.colonnes--image {
+  grid-template-columns: 1fr 66mm;
+  align-items: center;
+  gap: 8mm;
+}
+
+.colonnes--etroite {
+  grid-template-columns: 1fr 56mm;
+}
+
+.carte {
+  padding: 4.5mm 5mm;
+  border: 0.3mm solid var(--trait);
+  border-radius: 3.5mm;
+  background: #fff;
+}
+
+.carte--fond {
+  border-color: transparent;
+  background: var(--fond);
+}
+
+.carte > i {
+  margin-bottom: 2mm;
+  font-size: 13pt;
+  color: var(--rose);
+}
+
+ul {
+  list-style: none;
+}
+
+li {
+  position: relative;
+  padding-left: 5.5mm;
+}
+
+li + li {
+  margin-top: 1.2mm;
+}
+
+li > i:first-child {
+  position: absolute;
+  top: 1.1mm;
+  left: 0;
+  font-size: 8.5pt;
+  color: #0f8a2a;
+}
+
+li > i.fa-xmark {
+  color: #d40505;
+}
+
+.astuce {
+  display: flex;
+  gap: 3.5mm;
+  padding: 3.5mm 4.5mm;
+  border-left: 1.1mm solid var(--rose);
+  border-radius: 0 3mm 3mm 0;
+  background: #fdf2fa;
+}
+
+.astuce > i {
+  margin-top: 0.9mm;
+  font-size: 11pt;
+  color: var(--rose);
+}
+
+/* Étapes et repères numérotés : le même rond dans le texte et sur l'image */
+.etapes {
+  display: grid;
+  gap: 2.8mm;
+}
+
+.etapes--deux {
+  grid-template-columns: 1fr 1fr;
+  column-gap: 7mm;
+}
+
+.etape {
+  display: flex;
+  gap: 3mm;
+}
+
+.num {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 5.8mm;
+  height: 5.8mm;
+  border-radius: 50%;
+  background: var(--marque);
+  font-size: 8pt;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+}
+
+/* --- Copies d'écran --- */
+.ecran {
+  position: relative;
+  border: 0.3mm solid #d9dee6;
+  border-radius: 3.5mm;
+}
+
+.ecran img {
+  display: block;
+  width: 100%;
+  border-radius: 3.2mm;
+}
+
+.ecran .num,
+.telephone .num {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  border: 0.5mm solid #fff;
+  width: 6.6mm;
+  height: 6.6mm;
+  transform: translate(-50%, -50%);
+}
+
+.telephones {
+  display: flex;
+  justify-content: center;
+  gap: 9mm;
+}
+
+.telephone {
+  position: relative;
+  width: 52mm;
+  padding: 1.8mm;
+  border-radius: 7mm;
+  background: var(--titre);
+}
+
+.telephone img {
+  display: block;
+  width: 100%;
+  border-radius: 5.4mm;
+}
+
+/* --- Tableaux, badges et boutons de l'application --- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  padding: 0 3mm 1.8mm 0;
+  font-size: 7.6pt;
+  letter-spacing: 0.05em;
+  text-align: left;
+  text-transform: uppercase;
+  color: var(--doux);
+}
+
+td {
+  padding: 2.1mm 3mm 2.1mm 0;
+  border-top: 0.3mm solid var(--trait);
+  vertical-align: top;
+}
+
+.badge {
+  display: inline-block;
+  min-width: 23mm;
+  padding: 0.7mm 2.5mm;
+  border-radius: 1.6mm;
+  font-size: 7.2pt;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.badge--vert {
+  background: linear-gradient(to top left, #0c7a25, #62bd1d);
+}
+
+.badge--bleu {
+  background: linear-gradient(to top left, #2152ff, #21d4fd);
+}
+
+.badge--orange {
+  background: linear-gradient(to top left, #f53939, #fbcf33);
+}
+
+.badge--rouge {
+  background: linear-gradient(to top left, #d40505, #f2566f);
+}
+
+.badge--gris {
+  background: linear-gradient(to top left, #626753, #7f846f);
+}
+
+.bouton {
+  display: inline-grid;
+  place-items: center;
+  width: 5.4mm;
+  height: 5.4mm;
+  border: 0.3mm solid var(--rose);
+  border-radius: 1.4mm;
+  font-size: 7.5pt;
+  color: var(--rose);
+  line-height: 1;
+  vertical-align: middle;
+}
+
+/* --- Table des matières --- */
+.toc li {
+  padding: 0;
+}
+
+.toc {
+  list-style: none;
+}
+
+.toc li + li {
+  margin-top: 4.6mm;
+}
+
+.toc a {
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+}
+
+.toc__chapitre {
+  font-size: 11.5pt;
+  font-weight: 700;
+  color: var(--titre);
+}
+
+.toc__section {
+  margin-top: 0.8mm;
+  padding-left: 8.8mm;
+}
+
+.toc__points {
+  flex: 1;
+  border-bottom: 0.4mm dotted #b9c4dc;
+}
+
+.toc__page {
+  min-width: 6mm;
+  font-weight: 700;
+  text-align: right;
+  color: var(--rose);
+}
+
+.toc--deux {
+  columns: 2;
+  column-gap: 10mm;
+}
+
+.toc--deux li {
+  break-inside: avoid;
+}
+
+.toc--deux li + li {
+  margin-top: 4mm;
+}
+
+.toc--deux .toc__chapitre {
+  font-size: 10.6pt;
+}
+
+/* Renvoi à une autre page : son numéro est calculé par generer.mjs. */
+.renvoi {
+  color: inherit;
+}

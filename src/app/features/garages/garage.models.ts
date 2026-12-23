@@ -25,7 +25,8 @@ export interface GarageDTO {
   statutModifiable: GarageStatutModifiable;
   loyerCourant: number | null;
   locataire: LocataireRef | null;
-  nbRemarques: number;
+  /** `null` sans le droit de voir les remarques. */
+  nbRemarques: number | null;
 }
 
 /** Champs envoyés à la création (`POST`) ; `loyerMontant` et `loyerDateDebut` ne sont jamais renvoyés. */

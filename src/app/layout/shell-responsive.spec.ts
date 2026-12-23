@@ -105,7 +105,7 @@ describe('Shell : tablette et smartphone', () => {
   it('smartphone : ouvrir le mot de passe ou la déconnexion referme le tiroir', async () => {
     await open(true);
     await click(burger());
-    await click(root.querySelectorAll<HTMLButtonElement>('.sb__action')[0]);
+    await click(root.querySelectorAll<HTMLButtonElement>('button.sb__action')[0]);
     expect(sidebar().classList.contains('is-open')).toBe(false);
     expect(root.querySelector('app-change-password')).not.toBeNull();
   });

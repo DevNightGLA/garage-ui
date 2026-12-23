@@ -159,6 +159,20 @@ describe('Shell', () => {
     expect(kidLabels()).toEqual(['Liste des garages', 'Historique des loyers', 'Historique des locations']);
   });
 
+  it('propose la notice d\'utilisation du profil connecté', async () => {
+    await open('/garages', 'LOCATAIRE');
+    const link = root.querySelector<HTMLAnchorElement>('a.sb__action')!;
+    expect(link.textContent!.trim()).toBe('Notice d’utilisation');
+    expect(link.getAttribute('href')).toBe('/notices/notice-locataire.pdf');
+    expect(link.getAttribute('download')).toBe('notice-locataire.pdf');
+
+    for (const profil of ['GESTIONNAIRE', 'CONSULTANT', 'ADMIN'] as const) {
+      signInAs(profil);
+      harness.detectChanges();
+      expect(root.querySelector('a.sb__action')!.getAttribute('href')).toBe(`/notices/notice-${profil.toLowerCase()}.pdf`);
+    }
+  });
+
   it('un groupe se replie et se déplie au clic', async () => {
     await open('/garages');
     const group = root.querySelector<HTMLElement>('.sb__group')!;
@@ -210,7 +224,7 @@ describe('Shell', () => {
 
   it('ouvre la fenêtre de changement de mot de passe', async () => {
     await open('/garages');
-    const actions = Array.from(root.querySelectorAll<HTMLButtonElement>('.sb__action'));
+    const actions = Array.from(root.querySelectorAll<HTMLButtonElement>('button.sb__action'));
     actions[0].click();
     await harness.fixture.whenStable();
     expect(root.querySelector('app-change-password .modal__title')!.textContent).toBe('Modifier mon mot de passe');
@@ -223,7 +237,7 @@ describe('Shell', () => {
   it('demande confirmation avant de déconnecter, puis revient à la connexion', async () => {
     await open('/garages');
     sessionStorage.setItem('gg-token', 'jeton-1');
-    const actions = Array.from(root.querySelectorAll<HTMLButtonElement>('.sb__action'));
+    const actions = Array.from(root.querySelectorAll<HTMLButtonElement>('button.sb__action'));
 
     actions[1].click();
     await harness.fixture.whenStable();

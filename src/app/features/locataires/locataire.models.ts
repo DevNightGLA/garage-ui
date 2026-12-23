@@ -24,7 +24,8 @@ export interface LocataireDTO {
   solde: Solde | null;
   /** Numéros des garages actuellement loués, dans l'ordre naturel. */
   garages: string[];
-  nbRemarques: number;
+  /** `null` sans le droit de voir les remarques. */
+  nbRemarques: number | null;
 }
 
 /** Champs envoyés à la création et à la modification : les champs calculés sont ignorés par l'API. */
