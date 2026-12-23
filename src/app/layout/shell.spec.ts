@@ -168,6 +168,10 @@ describe('Shell', () => {
 
     signInAs('GESTIONNAIRE');
     harness.detectChanges();
+    expect(root.querySelector('a.sb__action')!.getAttribute('href')).toBe('/notices/notice-gestionnaire.pdf');
+
+    signInAs('CONSULTANT');
+    harness.detectChanges();
     expect(root.querySelector('a.sb__action')).toBeNull();
   });
 
@@ -222,7 +226,7 @@ describe('Shell', () => {
 
   it('ouvre la fenêtre de changement de mot de passe', async () => {
     await open('/garages');
-    const actions = Array.from(root.querySelectorAll<HTMLButtonElement>('.sb__action'));
+    const actions = Array.from(root.querySelectorAll<HTMLButtonElement>('button.sb__action'));
     actions[0].click();
     await harness.fixture.whenStable();
     expect(root.querySelector('app-change-password .modal__title')!.textContent).toBe('Modifier mon mot de passe');
@@ -235,7 +239,7 @@ describe('Shell', () => {
   it('demande confirmation avant de déconnecter, puis revient à la connexion', async () => {
     await open('/garages');
     sessionStorage.setItem('gg-token', 'jeton-1');
-    const actions = Array.from(root.querySelectorAll<HTMLButtonElement>('.sb__action'));
+    const actions = Array.from(root.querySelectorAll<HTMLButtonElement>('button.sb__action'));
 
     actions[1].click();
     await harness.fixture.whenStable();

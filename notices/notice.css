@@ -69,7 +69,7 @@ a {
 .couverture {
   gap: 0;
   padding: 24mm 22mm 0;
-  background: var(--marque);
+  background: #141a30;
   color: #fff;
 }
 
@@ -87,9 +87,8 @@ a {
   width: 13mm;
   height: 13mm;
   border-radius: 3.5mm;
-  background: #fff;
+  background: var(--marque);
   font-size: 15pt;
-  color: var(--rose);
 }
 
 .couverture__titre {
@@ -108,10 +107,9 @@ a {
   margin-top: 9mm;
   padding: 2mm 7mm;
   border-radius: 20mm;
-  background: #fff;
+  background: var(--marque);
   font-size: 17pt;
   font-weight: 700;
-  color: var(--rose);
 }
 
 .couverture__titre p {
@@ -122,9 +120,7 @@ a {
 .couverture__version {
   display: flex;
   gap: 16mm;
-  margin-top: 13mm;
-  padding-top: 6mm;
-  border-top: 0.3mm solid rgba(255, 255, 255, 0.5);
+  margin-top: 11mm;
 }
 
 .couverture__version dt {
@@ -136,11 +132,16 @@ a {
   font-weight: 700;
 }
 
+/* Dessin commun à toutes les notices : il remplit la page, sous les textes. */
 .couverture__dessin {
   position: absolute;
-  bottom: 0;
-  left: 0;
+  inset: 0;
   width: 210mm;
+  height: 297mm;
+}
+
+.couverture > :not(.couverture__dessin) {
+  position: relative;
 }
 
 /* --- Titres et pied de page --- */
@@ -460,4 +461,21 @@ td {
   font-weight: 700;
   text-align: right;
   color: var(--rose);
+}
+
+.toc--deux {
+  columns: 2;
+  column-gap: 10mm;
+}
+
+.toc--deux li {
+  break-inside: avoid;
+}
+
+.toc--deux li + li {
+  margin-top: 4mm;
+}
+
+.toc--deux .toc__chapitre {
+  font-size: 10.6pt;
 }

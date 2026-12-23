@@ -6,4 +6,5 @@ import { Role } from '../core/auth/auth.models';
  */
 export const NOTICES: Partial<Record<Role, string>> = {
   LOCATAIRE: 'notice-locataire.pdf',
+  GESTIONNAIRE: 'notice-gestionnaire.pdf',
 };
