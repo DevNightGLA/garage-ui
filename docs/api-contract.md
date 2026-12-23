@@ -207,7 +207,7 @@ Les paramètres de recherche d'une liste (ici `statut` et `q`) sont reçus côt�
   "nbRemarques": 1
 }
 ```
-`loyerCourant` et `locataire` valent `null` si aucun loyer n'est en vigueur ou si le garage n'est pas loué. `statut` est le statut affiché ; `statutModifiable` est la valeur stockée, proposée dans le formulaire (verrouillée tant que le garage est `LOUE`, RG-GAR-03).
+`loyerCourant` et `locataire` valent `null` si aucun loyer n'est en vigueur ou si le garage n'est pas loué. Pour un compte Locataire, `locataire` vaut aussi `null` quand le garage est loué par quelqu'un d'autre (garage qu'il a quitté, RG-DRO-06) : `statut` reste `LOUE`, et ni `q` ni le tri `locataire` ne tiennent compte du nom masqué. `nbRemarques` vaut `null` sans le droit `REM` voir (ici et dans `LocataireDTO`), et le tri `nbRemarques` est alors ignoré. `statut` est le statut affiché ; `statutModifiable` est la valeur stockée, proposée dans le formulaire (verrouillée tant que le garage est `LOUE`, RG-GAR-03).
 
 | Méthode et chemin | Détail | Droit |
 | --- | --- | --- |
@@ -330,7 +330,7 @@ Comme pour les garages et les locataires, les paramètres de recherche (`statut`
 | `GET /api/locations/compteurs?q=` | `{ "A_VENIR": 1, "ACTIVE": 7, "TERMINEE": 2, "TOUS": 10 }`, qui tient compte de `q` (et de `garageId`) mais couvre tous les statuts et ignore les bornes de fin (RG-LST-03) | lecture |
 | `GET /api/locations/{id}` | 404 `LOC_INTROUVABLE` si inconnue | lecture |
 | `GET /api/garages/{id}/locations` | historique du garage (RG-GAR-43) : mêmes filtres et mêmes tris, le garage étant imposé par l'URL ; **sans tri, du plus récent au plus ancien** (`dateDebut` décroissant) ; l'écran demande `size=5`. Une location à venir y est `A_VENIR`. 404 `GAR_INTROUVABLE`. | lecture |
-| `GET /api/garages/{id}/conditions-location?dateDebut=` | aide du formulaire (RG-LOC-14) : `{ nbClesDisponibles, nbClesReserve, loyer }` ; `loyer` à la date de début, `null` s'il n'y en a pas ou si `dateDebut` est absente. Les garages à proposer : `GET /api/garages?statut=LIBRE` (RG-LOC-12) ; le locataire : `GET /api/locataires` (RG-LOC-11). | lecture |
+| `GET /api/garages/{id}/conditions-location?dateDebut=` | aide du formulaire (RG-LOC-14 ; un compte Locataire n'y lit que ses garages, 404 `GAR_INTROUVABLE` sinon) : `{ nbClesDisponibles, nbClesReserve, loyer }` ; `loyer` à la date de début, `null` s'il n'y en a pas ou si `dateDebut` est absente. Les garages à proposer : `GET /api/garages?statut=LIBRE` (RG-LOC-12) ; le locataire : `GET /api/locataires` (RG-LOC-11). | lecture |
 | `POST /api/locations` | `{ locataireId, garageId, dateDebut, nbClesRemises }` ; sans date de fin (une `dateFin` envoyée est ignorée, RG-LOC-15) ; une date de début passée ou future est acceptée. Réponse 201 + `Location`. | écriture |
 | `PUT /api/locations/{id}` | `{ dateDebut, nbClesRemises, dateFin? }` ; locataire et garage figés (ignorés). `dateFin` est réservée aux locations actives ; **un `PUT` sans `dateFin` l'efface** (RG-LOC-26). Le statut qui compte est celui d'avant la modification. | écriture |
 | `DELETE /api/locations/{id}` | locations `ACTIVE` et `A_VENIR` seulement, et sans paiement ; supprime aussi leurs échéances sans versement. Réponse 204. | admin |

@@ -94,4 +94,7 @@ pas celui du filtre affiché, la liste bascule sur le filtre du nouveau statut, 
 
 ## Corrections faites en passant
 
+- Colonne Remarques des écrans Garages et Locataires (23/12/2026) : masquée sans le droit `REM` voir. Le profil Locataire voyait un bouton que l'API
+  refusait (403) ; `?remarques=id` affiche alors la liste.
+- Garage quitté par un locataire puis reloué (23/12/2026) : l'API ne donne plus à l'ancien locataire le nom du locataire actuel ; le garage reste « Loué ».
 - Un clic dans l'éditeur riche (fenêtre des remarques) activait le bouton Gras : le champ était dans un `<label>`. Corrigé par `FormField [group]`.

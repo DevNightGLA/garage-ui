@@ -7,6 +7,7 @@ import { toApiError } from '../../../core/api/api-error';
 import { ErrorMessageService } from '../../../core/api/error-message-service';
 import { SortSpec } from '../../../core/api/list-params';
 import { LanguageService } from '../../../core/language-service';
+import { RightsService } from '../../../core/rights/rights-service';
 import { screenRights } from '../../../core/rights/screen-rights';
 import { Confirm } from '../../../shared/confirm/confirm';
 import { DataTable, DataTableColumn } from '../../../shared/data-table/data-table';
@@ -80,6 +81,7 @@ interface Deletion {
 })
 export class GaragesPage {
   protected readonly droits = screenRights('GAR');
+  private readonly rights = inject(RightsService);
   private readonly api = inject(GarageApi);
   private readonly errors = inject(ErrorMessageService);
   private readonly translate = inject(TranslateService);
@@ -147,11 +149,15 @@ export class GaragesPage {
     ];
   });
 
-  /** Un filtre par statut rend la colonne Statut inutile ; Libre et Indisponible n'ont pas de locataire. */
+  /**
+   * Un filtre par statut rend la colonne Statut inutile ; Libre et Indisponible n'ont pas de locataire. Sans droit de voir
+   * les remarques (profil Locataire), leur colonne disparaît : l'API refuserait de les ouvrir.
+   */
   protected readonly columns = computed(() => {
     const filter = this.filter();
     return COLUMNS.filter(
       (column) =>
+        !(column.key === 'nbRemarques' && !this.rights.can('REM')) &&
         !(column.key === 'statut' && filter !== 'TOUS') &&
         !(column.key === 'locataire' && (filter === 'LIBRE' || filter === 'INDISPONIBLE')),
     );
@@ -183,7 +189,7 @@ export class GaragesPage {
   private readonly router = inject(Router);
   private readonly deepLink = (() => {
     const id = Number(this.route.snapshot.queryParamMap.get('remarques'));
-    if (id) {
+    if (id && this.rights.can('REM')) {
       this.api.get(id).subscribe({ next: (target) => this.remarks.set(target) });
     }
     return id || null;

@@ -6,6 +6,7 @@ import { toApiError } from '../../../core/api/api-error';
 import { ErrorMessageService } from '../../../core/api/error-message-service';
 import { SortSpec } from '../../../core/api/list-params';
 import { LanguageService } from '../../../core/language-service';
+import { RightsService } from '../../../core/rights/rights-service';
 import { screenRights } from '../../../core/rights/screen-rights';
 import { Confirm } from '../../../shared/confirm/confirm';
 import { DataTable, DataTableColumn } from '../../../shared/data-table/data-table';
@@ -63,6 +64,7 @@ interface Deletion {
 })
 export class LocatairesPage {
   protected readonly droits = screenRights('TEN');
+  private readonly rights = inject(RightsService);
   private readonly api = inject(LocataireApi);
   private readonly errors = inject(ErrorMessageService);
   private readonly translate = inject(TranslateService);
@@ -129,11 +131,13 @@ export class LocatairesPage {
     ];
   });
 
-  /** Le statut est redondant avec le filtre sauf pour les actuels (À jour ou En retard) et dans « Tous ». */
+  /** Le statut est redondant avec le filtre sauf pour les actuels (À jour ou En retard) et dans « Tous ». Les remarques demandent le droit de les voir. */
   protected readonly columns = computed(() => {
     const filter = this.filter();
     const showStatut = filter === 'ACTUEL' || filter === 'TOUS';
-    return COLUMNS.filter((column) => column.key !== 'statut' || showStatut);
+    return COLUMNS.filter(
+      (column) => !(column.key === 'statut' && !showStatut) && !(column.key === 'nbRemarques' && !this.rights.can('REM')),
+    );
   });
 
   protected readonly rowKey = (locataire: LocataireDTO) => locataire.id;
@@ -163,7 +167,7 @@ export class LocatairesPage {
   private readonly router = inject(Router);
   private readonly deepLink = (() => {
     const id = Number(this.route.snapshot.queryParamMap.get('remarques'));
-    if (id) {
+    if (id && this.rights.can('REM')) {
       this.api.get(id).subscribe({ next: (target) => this.remarks.set(target) });
     }
     return id || null;

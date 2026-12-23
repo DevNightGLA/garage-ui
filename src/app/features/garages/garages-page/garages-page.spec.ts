@@ -143,6 +143,20 @@ describe('GaragesPage', () => {
       expect(free.querySelector('.remarques__n')).toBeNull();
     });
 
+    it('Locataire : pas de colonne Remarques, faute de droit de les voir (RG-DRO-05)', async () => {
+      await open('LOCATAIRE');
+      expect(text(root.querySelector('thead'))).not.toContain('Remarques');
+      expect(root.querySelector('app-remarques-button')).toBeNull();
+      expect(rowsText()).toHaveLength(2);
+    });
+
+    it('sans le droit de voir les remarques, « ?remarques=id » affiche la liste', async () => {
+      await TestBed.inject(Router).navigateByUrl('/?remarques=1');
+      await open('LOCATAIRE');
+      expect(root.querySelector('app-remarques-view')).toBeNull();
+      expect(rowsText()).toHaveLength(2);
+    });
+
     it('affiche les filtres avec leurs compteurs, « Tous » actif par défaut', async () => {
       await open('ADMIN');
       const buttons = Array.from(root.querySelectorAll('.fb__btn'));
