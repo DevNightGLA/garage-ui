@@ -479,3 +479,8 @@ td {
 .toc--deux .toc__chapitre {
   font-size: 10.6pt;
 }
+
+/* Renvoi à une autre page : son numéro est calculé par generer.mjs. */
+.renvoi {
+  color: inherit;
+}

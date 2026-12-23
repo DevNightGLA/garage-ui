@@ -1,39 +1,19 @@
 // Copies d'écran de la notice du Gestionnaire, dans captures/gestionnaire/. Rien n'est enregistré : les fenêtres sont remplies puis quittées.
-// Prérequis : front sur localhost:4200, back avec les données de démonstration (profil dev) complétées par donnees-gestionnaire.sql.
+// Prérequis : front (SITE, http://localhost:4200 par défaut), back avec les données de démonstration (profil dev) complétées par donnees-gestionnaire.sql.
 // MOT_DE_PASSE=… node notices/capturer-gestionnaire.mjs [chapitre…]   (mot de passe des comptes de démonstration, voir garage-api)
 // Chapitres : acces, pilotage, garages, locataires, locations, paiements, remarques, messages, compte ; tous par défaut.
 import { attendre } from './navigateur.mjs';
 import { CARTE, LIGNES, MODALE, PAGE, ouvrirCaptures } from './outils-captures.mjs';
 
-const { nav, taille, aller, cliquer, capturer, saisir, connexion } =
+const { nav, taille, aller, cliquer, capturer, saisir, connexion, remplir, action } =
   await ouvrirCaptures('gestionnaire');
 const CHARGE = "!document.body.innerText.includes('Chargement')";
 
-/** Remplit un champ de fenêtre d'après son libellé. */
-const remplir = (libelle, valeur) =>
-  nav.evaluer(`(() => {
-    const champ = [...document.querySelectorAll('app-form-field')]
-      .find((f) => f.textContent.trim().startsWith(${JSON.stringify(libelle)})).querySelector('input, select');
-    if (champ.tagName === 'SELECT') {
-      champ.selectedIndex = [...champ.options].findIndex((o) => o.text.trim().startsWith(${JSON.stringify(valeur)}));
-      champ.dispatchEvent(new Event('change', { bubbles: true }));
-    } else {
-      champ.value = ${JSON.stringify(valeur)};
-      champ.dispatchEvent(new Event('input', { bubbles: true }));
-      champ.dispatchEvent(new Event('blur', { bubbles: true }));
-    }
-  })()`);
 /** Écrit au clavier dans l'éditeur riche. */
 const ecrire = async (texte) => {
   await nav.evaluer("document.querySelector('.ql-editor').focus()");
   await nav.envoyer('Input.insertText', { text: texte });
   await attendre(200);
-};
-/** Clique une action de la ligne qui contient le texte. */
-const action = async (ligne, rang) => {
-  await nav.evaluer(`[...document.querySelectorAll('tbody tr')].find((tr) => tr.textContent.includes(${JSON.stringify(ligne)}))
-    .querySelectorAll('.actions button')[${rang}].click()`);
-  await attendre(500);
 };
 
 const chapitres = {

@@ -2,7 +2,8 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { attendre, ouvrirNavigateur } from './navigateur.mjs';
 
-const SITE = 'http://localhost:4200';
+/** Adresse de l'application à photographier : une instance jetable, jamais celle qui contient de vraies données. */
+export const SITE = process.env.SITE ?? 'http://localhost:4200';
 const motDePasse = process.env.MOT_DE_PASSE;
 
 export const CARTE = '.auth__card';
@@ -117,5 +118,26 @@ export async function ouvrirCaptures(profil) {
     await saisir('app-password-input input', motDePasse);
   };
 
-  return { nav, taille, aller, cliquer, capturer, saisir, connexion };
+  /** Remplit un champ de fenêtre d'après son libellé. */
+  const remplir = (libelle, valeur) =>
+    nav.evaluer(`(() => {
+      const champ = [...document.querySelectorAll('app-form-field')]
+        .find((f) => f.textContent.trim().startsWith(${JSON.stringify(libelle)})).querySelector('input, select');
+      if (champ.tagName === 'SELECT') {
+        champ.selectedIndex = [...champ.options].findIndex((o) => o.text.trim().startsWith(${JSON.stringify(valeur)}));
+        champ.dispatchEvent(new Event('change', { bubbles: true }));
+      } else {
+        champ.value = ${JSON.stringify(valeur)};
+        champ.dispatchEvent(new Event('input', { bubbles: true }));
+        champ.dispatchEvent(new Event('blur', { bubbles: true }));
+      }
+    })()`);
+  /** Clique une action de la ligne qui contient le texte. */
+  const action = async (ligne, rang) => {
+    await nav.evaluer(`[...document.querySelectorAll('tbody tr')].find((tr) => tr.textContent.includes(${JSON.stringify(ligne)}))
+      .querySelectorAll('.actions button')[${rang}].click()`);
+    await attendre(500);
+  };
+
+  return { nav, taille, aller, cliquer, capturer, saisir, connexion, remplir, action };
 }

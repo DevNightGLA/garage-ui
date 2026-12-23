@@ -94,8 +94,8 @@ pas celui du filtre affiché, la liste bascule sur le filtre du nouveau statut, 
 
 ## Notices d'utilisation (23/12/2026)
 
-Une notice PDF par profil, au bas du menu ; le lien suit le profil connecté et n'apparaît pas pour un profil sans notice. Réalisées une par une :
-Locataire et Gestionnaire (faits), puis Admin. Le PDF est un fichier statique du front (`public/notices`), en français seulement : il ne contient
+Une notice PDF par profil, au bas du menu ; le lien suit le profil connecté et n'apparaît pas pour un profil sans notice. Les quatre
+profils ont la leur ; Admin et Consultant reprennent les pages communes de celle du Gestionnaire. Le PDF est un fichier statique du front (`public/notices`), en français seulement : il ne contient
 aucune donnée réelle, mais son adresse est accessible sans connexion. Sources et génération : `notices/README.md`.
 
 Page de garde (choix de Gregory) : garage éclairé la nuit, même dessin pour tous les profils ; seuls changent le nom du profil et la phrase
